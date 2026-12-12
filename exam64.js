@@ -1,7 +1,7 @@
-/* Ontario M1 Trainer v6.3 — симуляция «M1 — 64 вопроса» (тренировочная модель, не официальный экзамен).
+/* Ontario M1 Trainer v6.4 — симуляция «M1 — 64 вопроса» (тренировочная модель, не официальный экзамен).
  * Движок — чистые функции (браузер и Node): пул, генератор, проверка плана и сессии, отпечаток банка,
  * подсчёт, хранение. Интерфейс — во второй части файла (только браузер).
- * localStorage: пространство m1trainer.v63.exam64.* ; данные v6.2 (m1trainer.v3 и др.) не затрагиваются.
+ * localStorage: пространство m1trainer.v63.exam64.* ; завершённые результаты передаются в общий прогресс m1trainer.v3.
  *
  * ФАКТИЧЕСКИЙ АЛГОРИТМ ВЫБОРА (generateExam):
  *  1. Пул (isEligible): examEligible, не needsReview, статус проверки из EXAM_STATUSES, корректная структура.
@@ -29,7 +29,7 @@
   var BROKEN = 'm1trainer.v63.exam64.broken.', STALE = 'm1trainer.v63.exam64.stale.';
   // Поля банка, входящие в отпечаток: всё, что влияет на экзамен и на показываемый разбор
   var FP_FIELDS = ['id', 'q', 'options', 'correct', 'explanation', 'source', 'examSection', 'conceptId', 'signId',
-    'signFamily', 'topicL2', 'examEligible', 'needsReview', 'verificationStatus', 'status'];
+    'signFamily', 'topicL2', 'examEligible', 'needsReview', 'verificationStatus', 'status', 'v'];
 
   function mulberry32(a) {
     a = a >>> 0;
@@ -301,7 +301,7 @@
     var s = q.verificationStatus || q.status;
     if (s === 'VERIFIED') return 'проверено по официальному руководству MTO';
     if (s === 'CORRECTED_AND_VERIFIED') return 'исправлено и проверено по официальному руководству MTO';
-    if (s === 'VERIFIED_WITH_LIMITATIONS') return 'проверено с ограничениями: нормативные ссылки взяты из вторичных источников, первичный текст e-Laws не проверен';
+    if (s === 'VERIFIED_WITH_LIMITATIONS') return 'проверено с ограничениями; уточнения приведены в источнике и объяснении';
     return 'статус проверки не определён';
   }
   var api = { SECTIONS: SECTIONS, QUOTAS: QUOTAS, TOTAL: TOTAL, PASS: PASS, EXAM_STATUSES: EXAM_STATUSES, SEC_RU: SEC_RU,
@@ -393,6 +393,7 @@
     if (!ex || !ex.submitted) { renderHome('Нет завершённой симуляции.'); return; }
     active = true; view = 'review';
     var sc = E.score(ex, Q);
+    if (window.M1Progress) window.M1Progress.recordExam64(ex, sc);
     var secRows = E.SECTIONS.map(function (s) { return '<tr><td>' + esc(E.SEC_RU[s]) + '</td><td>' + sc.bySection[s] + ' из ' + E.QUOTAS[s] + '</td></tr>'; }).join('');
     var items = ex.order.map(function (id, i) {
       var q = byId[id], a = ex.answers[id], ok = sc.rows[i].ok;

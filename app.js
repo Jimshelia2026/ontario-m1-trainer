@@ -3,7 +3,8 @@
 
   // ---------- Данные ----------
   const ALL = window.M1_QUESTIONS || [];
-  const Q = ALL.filter(q => q.status !== "QUARANTINED");           // только проверенные вопросы
+  const STUDY_STATUSES = new Set(["VERIFIED", "CORRECTED_AND_VERIFIED", "VERIFIED_WITH_LIMITATIONS"]);
+  const Q = ALL.filter(q => q.studyEligible === true && q.needsReview !== true && STUDY_STATUSES.has(q.verificationStatus || q.status) && q.status !== "QUARANTINED");
   const QUAR = ALL.length - Q.length;
   const byId = Object.fromEntries(Q.map(q => [q.id, q]));
   const QV = Object.fromEntries(ALL.map(q => [q.id, q.v || 1]));
@@ -29,7 +30,7 @@
   let S;
   function blank() {
     return {
-      v: 3,
+      v: 3, bankVersion: 64, exam64Recorded: {},
       ui: { mode: "learn", scope: "all", sscope: "all", idx: 0, sidx: 0, lesson: 0, signSub: "learn", pracMode: "seq" },
       stats: {}, sbm: {}, sstats: {}, lessonsDone: {}, signsSeen: {}, lorder: {},
       pr: null, exam: null, examHistory: [], sq: null, sqOk: 0, sqN: 0,
@@ -50,6 +51,7 @@
         const d = JSON.parse(raw);
         S = Object.assign(blank(), d);
         S.ui = Object.assign(blank().ui, d.ui || {});
+        migrateBank(d.bankVersion);
       } catch (e) {
         try { localStorage.setItem(KEY + ".broken." + Date.now(), raw); } catch (_) {}
         S = blank();
@@ -68,6 +70,16 @@
         }
       } catch (e) { storageMsg = "Старые данные не удалось прочитать; начат новый прогресс."; }
     }
+    migrateQuestionVersions();
+    save();
+  }
+  function migrateBank(oldVersion) {
+    if (oldVersion === 64) return;
+    if (S.exam && !S.exam.submitted) S.examHistory.push({ ...S.exam, abandoned: true, reason: "bank-updated" });
+    if (S.pr || S.exam || S.sq) S.notice = "Банк вопросов обновлён: прежние незавершённые задания заменены. История ответов сохранена.";
+    S.pr = null; S.exam = null; S.sq = null; S.bankVersion = 64;
+  }
+  function migrateQuestionVersions() {
     // версии вопросов: при существенном изменении сбрасываем только признаки освоения
     Object.keys(S.stats).forEach(id => {
       const s = S.stats[id];
@@ -75,7 +87,6 @@
       const cur = QV[id];
       if (cur !== undefined && s.qv < cur) { s.streak = 0; s.rightDays = []; s.lvl = 0; s.due = dayNow(); s.qv = cur; }
     });
-    save();
   }
   load();
 
@@ -103,13 +114,24 @@
     if (isDue(id)) return "Пора повторить по расписанию.";
     return "Ответы верные, но освоение ещё не завершено.";
   }
-  function recordAnswer(id, ok) {
+  function recordAnswer(id, ok, persist = true) {
     const s = wr(id), t = dayNow();
     s.seen = true;
     if (ok) { s.c++; s.streak++; s.lvl = Math.min(s.lvl + 1, INTERVALS.length - 1); s.due = t + INTERVALS[s.lvl]; if (!s.rightDays.includes(t)) s.rightDays.push(t); s.rightDays = s.rightDays.slice(-6); }
     else { s.w++; s.streak = 0; s.lvl = 0; s.due = t; s.lastWrong = t; }
-    save();
+    if (persist) save();
   }
+  // Completed exam64 results are counted exactly once in the existing progress store.
+  window.M1Progress = { recordExam64(ex, sc) {
+    if (!ex || !ex.submitted || !sc || !Array.isArray(sc.rows) || sc.rows.length !== 64 || sc.rows.some(row => !byId[row.id])) return false;
+    const key = [ex.bankFingerprint, ex.seed, ex.startedAt].join(":");
+    if (S.exam64Recorded[key]) return false;
+    for (const row of sc.rows) recordAnswer(row.id, row.ok, false);
+    S.exam64Recorded[key] = true;
+    S.examHistory.push({ mode: "exam64", key, date: new Date().toISOString(), submitted: true, abandoned: false, correct: sc.correct, answered: sc.answered, size: 64, passed: sc.passed });
+    save();
+    return true;
+  }};
   function weight(id) {
     const s = rd(id), t = dayNow();
     let w = !s.seen ? 0.6 : (s.due <= t ? 1.0 : 0.15);
@@ -450,7 +472,7 @@
         <button class="btn" data-act="start-due">Повтор на сегодня</button>
         <button class="btn" data-act="export">Экспорт прогресса (JSON)</button>
         <label class="btn" style="cursor:pointer">Импорт прогресса<input type="file" id="importFile" accept="application/json" style="display:none"></label></div>
-      <p class="note">Экспорт и импорт — ручная резервная копия файла. Автоматической синхронизации между устройствами нет.</p>
+      <p class="note">Экспорт и импорт — ручная резервная копия файла. Завершённые симуляции 64 входят в прогресс и экспорт; неотвеченные вопросы при отправке считаются ошибками. Активная симуляция 64 хранится отдельно на этом устройстве. Автоматической синхронизации между устройствами нет.</p>
       <h3>По темам</h3>
       <table><tr><th>Тема</th><th>Вопросов</th><th>Изучено</th><th>Освоено</th><th>Точность</th></tr>${rows}</table></div>`;
   }
@@ -469,6 +491,7 @@
         if (!window.confirm("Заменить текущий прогресс данными из файла?")) return;
         S = Object.assign(blank(), d.data);
         S.ui = Object.assign(blank().ui, d.data.ui || {});
+        migrateBank(d.data.bankVersion); migrateQuestionVersions();
         save(); render();
       } catch (e) { window.alert("Файл не подходит: нужен экспорт прогресса этой версии."); }
     };
