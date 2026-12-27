@@ -20,7 +20,7 @@ async def main():
     await page.wait_for_timeout(40)
    def chk(name,ok):
     results.append({'viewport':f'{w}x{h}','check':name,'pass':bool(ok)})
-   chk('all scripts',await page.evaluate('window.M1_QUESTIONS.length===336 && window.M1_SIGNS.length===61 && window.M1_LESSONS.length===18'))
+   chk('all scripts',await page.evaluate('window.M1_QUESTIONS.length===368 && window.M1_SIGNS.length===74 && window.M1_LESSONS.length===18'))
    chk('header compact desktop/mobile',await page.locator('header').evaluate('(el)=>el.getBoundingClientRect().height') < (120 if w<720 or h<=500 else 200))
    chk('no horizontal overflow',await page.evaluate('document.documentElement.scrollWidth<=innerWidth'))
    for mode in ['learn','practice','exam','mistakes','signs','progress','lessons','exam64']:
@@ -40,6 +40,7 @@ async def main():
     if w==390:
      # complete every answer through real DOM using the persisted permutations and bank
      for i in range(64):
+      await page.locator("details.jump summary").click()
       await page.locator(f'[data-e64="goto"][data-v="{i}"]').click()
       idx=await page.evaluate("""()=>{let s=JSON.parse(localStorage.getItem('m1trainer.v63.exam64.session')),id=s.order[s.cursor],q=M1_QUESTIONS.find(q=>q.id===id);return s.perms[id].indexOf(q.correct)}""")
       await page.locator(f'[data-e64="pick"][data-v="{idx}"]').click()

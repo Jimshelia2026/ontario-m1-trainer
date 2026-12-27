@@ -35,7 +35,7 @@
   document.addEventListener('click', function (e) {
     if (!mq.matches || !e.target || !e.target.closest) return;
     if (e.target.closest(KEEP_SCROLL)) { window.scrollTo(0, savedY); return; }
-    if (e.target.closest('[data-act],[data-e64],nav button[data-mode]')) {
+    if (e.target.closest('[data-act],button[data-e64],nav button[data-mode]')) {
       var stage = document.getElementById('stage'), hdr = document.querySelector('header');
       if (stage && hdr) window.scrollTo(0, Math.max(0, stage.getBoundingClientRect().top + window.pageYOffset - hdr.offsetHeight - 6));
     }

@@ -1,4 +1,4 @@
-// Ontario M1 Trainer v6.4 — illustrations from the official MTO Driver’s Handbook
+// Ontario M1 Trainer v6.5 — illustrations from the official MTO Driver’s Handbook
 window.M1_CATEGORIES = {
   "general": "Общие знаки (Key signs)",
   "regulatory": "Регулирующие знаки (Regulatory signs)",
@@ -42,10 +42,10 @@ window.M1_SIGNS = [
     "category": "general",
     "en": "Railway crossing (X sign)",
     "nameRu": "Железнодорожный переезд (знак X)",
-    "ru": "Впереди железнодорожные пути, пересекающие дорогу",
+    "ru": "Здесь дорога пересекает железнодорожные пути",
     "response": "Снизьте скорость, посмотрите в обе стороны на поезда и будьте готовы остановиться.",
-    "note": "Знак в форме буквы X, белый с красным контуром.",
-    "source": "Driver's Handbook, «Traffic signs», стр. 118"
+    "note": "Этот крест обозначает сам железнодорожный переезд. Жёлтый ромб предупреждает о переезде заранее.",
+    "source": "MTO Driver’s Handbook, стр. 119"
   },
   {
     "id": "reg-snowmobiles-permitted",
@@ -232,9 +232,9 @@ window.M1_SIGNS = [
     "category": "warning",
     "en": "Chevron (arrowhead) sign: sharp curve",
     "nameRu": "Шеврон: резкий поворот",
-    "ru": "Резкий поворот впереди",
-    "response": "Снизьте скорость и двигайтесь по изгибу дороги, которую указывает знак.",
-    "note": "Знаки шеврон ставятся группами, чтобы показать резкий поворот.",
+    "ru": "Направление дороги на резком повороте",
+    "response": "Шевроны устанавливают группами вдоль резкого поворота. Снизьте скорость заранее и следуйте направлению стрелок.",
+    "note": "Шевроны устанавливают группами вдоль резкого поворота. Снизьте скорость заранее и следуйте направлению стрелок.",
     "source": "Driver's Handbook, «Warning signs», стр. 128"
   },
   {
@@ -433,7 +433,7 @@ window.M1_SIGNS = [
     "en": "Destination signs (direction to towns)",
     "nameRu": "Указатели направлений к городам",
     "ru": "Указатели направлений к городам (Barrie, Orillia, Midland)",
-    "response": "Выбирайте полосу и поворот в соответствии с указанным направлением к нужному городу.",
+    "response": "К Barrie двигайтесь прямо, к Orillia налево, к Midland направо. Стрелки показывают направления, по ним нельзя определить полосу.",
     "note": "Стрелки показывают направление к каждому населённому пункту.",
     "source": "Driver's Handbook, «Information and direction signs», стр. 138"
   },
@@ -616,5 +616,135 @@ window.M1_SIGNS = [
     "response": "Впереди встречные потоки на общей дороге; держитесь правой стороны.",
     "note": "Изображение извлечено из официального Driver’s Handbook.",
     "source": "Driver’s Handbook, стр. 131–132"
+  },
+  {
+    "id": "reg-no-pass",
+    "category": "regulatory",
+    "en": "No passing",
+    "nameRu": "Обгон запрещён",
+    "ru": "Обгон запрещён",
+    "response": "Не обгоняйте на этом участке.",
+    "note": "",
+    "source": "MTO Driver’s Handbook, стр. 122"
+  },
+  {
+    "id": "reg-speed-change",
+    "category": "regulatory",
+    "en": "Speed limit changes ahead",
+    "nameRu": "Впереди меняется ограничение скорости",
+    "ru": "Впереди меняется ограничение скорости",
+    "response": "Подготовьтесь к новому ограничению, проверьте следующий знак.",
+    "note": "",
+    "source": "MTO Driver’s Handbook, стр. 122"
+  },
+  {
+    "id": "reg-hov-buffer",
+    "category": "regulatory",
+    "en": "Do not cross",
+    "nameRu": "Здесь нельзя пересекать буфер полосы HOV",
+    "ru": "Здесь нельзя пересекать буфер полосы HOV",
+    "response": "Дождитесь обозначенного места для въезда или выезда.",
+    "note": "",
+    "source": "MTO Driver’s Handbook, стр. 126"
+  },
+  {
+    "id": "warn-narrow-bridge",
+    "category": "warning",
+    "en": "Narrow bridge",
+    "nameRu": "Впереди узкий мост",
+    "ru": "Впереди узкий мост",
+    "response": "Снизьте скорость и проверьте боковой интервал.",
+    "note": "",
+    "source": "MTO Driver’s Handbook, стр. 127"
+  },
+  {
+    "id": "warn-branch",
+    "category": "warning",
+    "en": "Branch road",
+    "nameRu": "Справа к дороге примыкает боковая дорога",
+    "ru": "Справа к дороге примыкает боковая дорога",
+    "response": "Следите за транспортом справа.",
+    "note": "",
+    "source": "MTO Driver’s Handbook, стр. 127"
+  },
+  {
+    "id": "warn-curve",
+    "category": "warning",
+    "en": "Curve",
+    "nameRu": "Впереди плавный поворот направо",
+    "ru": "Впереди плавный поворот направо",
+    "response": "Выберите безопасную скорость до поворота.",
+    "note": "",
+    "source": "MTO Driver’s Handbook, стр. 128"
+  },
+  {
+    "id": "warn-bend",
+    "category": "warning",
+    "en": "Sharp turn",
+    "nameRu": "Впереди резкий поворот направо",
+    "ru": "Впереди резкий поворот направо",
+    "response": "Снизьте скорость до входа в поворот.",
+    "note": "",
+    "source": "MTO Driver’s Handbook, стр. 128"
+  },
+  {
+    "id": "warn-winding",
+    "category": "warning",
+    "en": "Winding road",
+    "nameRu": "Извилистая дорога",
+    "ru": "Извилистая дорога",
+    "response": "Заранее снизьте скорость перед серией поворотов.",
+    "note": "",
+    "source": "MTO Driver’s Handbook, стр. 128"
+  },
+  {
+    "id": "warn-two-way",
+    "category": "warning",
+    "en": "Two-way traffic",
+    "nameRu": "Впереди встречное движение",
+    "ru": "Впереди встречное движение",
+    "response": "Держитесь справа и следите за встречным транспортом.",
+    "note": "",
+    "source": "MTO Driver’s Handbook, стр. 129"
+  },
+  {
+    "id": "warn-share",
+    "category": "warning",
+    "en": "Share the road",
+    "nameRu": "Нужно оставить пространство велосипедистам и другому транспорту",
+    "ru": "Нужно оставить пространство велосипедистам и другому транспорту",
+    "response": "Соблюдайте безопасный боковой интервал и проявляйте повышенную осторожность.",
+    "note": "",
+    "source": "MTO Driver’s Handbook, стр. 130"
+  },
+  {
+    "id": "warn-rail-ahead",
+    "category": "warning",
+    "en": "Railway crossing ahead",
+    "nameRu": "Впереди железнодорожный переезд",
+    "ru": "Впереди железнодорожный переезд",
+    "response": "Следите за поездами. Линии на знаке показывают угол пересечения путей с дорогой.",
+    "note": "",
+    "source": "MTO Driver’s Handbook, стр. 132"
+  },
+  {
+    "id": "warn-hidden-bus",
+    "category": "warning",
+    "en": "Hidden school bus stop",
+    "nameRu": "Впереди плохо видимая остановка школьного автобуса",
+    "ru": "Впереди плохо видимая остановка школьного автобуса",
+    "response": "Снизьте скорость, следите за детьми и сигналами автобуса.",
+    "note": "",
+    "source": "MTO Driver’s Handbook, стр. 134"
+  },
+  {
+    "id": "tmp-lane-closed",
+    "category": "temporary",
+    "en": "Lane closed for roadwork",
+    "nameRu": "Из-за дорожных работ закрыта правая полоса",
+    "ru": "Из-за дорожных работ закрыта правая полоса",
+    "response": "Соблюдайте ограничение скорости и безопасно перестройтесь в открытую полосу.",
+    "note": "",
+    "source": "MTO Driver’s Handbook, стр. 137"
   }
 ];

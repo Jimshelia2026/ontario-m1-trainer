@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ontario M1 — тренажёр знаний v6.4</title>
+<title>Ontario M1 — тренажёр знаний v6.5</title>
 <style>
   :root {
     --fs: 18px;
@@ -156,9 +156,16 @@
     .e64-nav > .btn { min-height: 48px; }
     .card:has(> .e64-nav) { display: flex; flex-direction: column; }
     .card:has(> .e64-nav) > .e64-nav { order: 1; margin-top: 14px; }
-    .card:has(> .e64-nav) > .grid { order: 2; }
+    .card:has(> .e64-nav) > .jump { order: 2; }
     .card:has(> .e64-nav) > .note { order: 3; }
   }
+  summary { cursor:pointer; padding:14px 4px; font-weight:600; }
+  details {margin-top:10px; overflow-wrap:anywhere}
+  details li {margin-bottom:.75em}
+  .e64-nav [data-e64="skip"] { order:4; grid-column:1/-1 }
+  [data-e64="root"] .opt {min-height:52px}
+  [data-e64="root"] .opt.selected {outline:2px solid var(--blue)}
+  @media(max-width:600px){ .card:has(table){overflow-x:auto} }
 </style>
 </head>
 <body>
@@ -202,11 +209,11 @@
   </div>
   <div id="stage"></div>
 </main>
-<script src="questions.js?v=6.4"></script>
-<script src="signs.js?v=6.4"></script>
-<script src="lessons.js?v=6.4"></script>
-<script src="app.js?v=6.4"></script>
-<script src="exam64.js?v=6.4"></script>
-<script src="mobile-nav.js?v=6.4"></script>
+<script src="questions.js?v=6.5"></script>
+<script src="signs.js?v=6.5"></script>
+<script src="lessons.js?v=6.5"></script>
+<script src="app.js?v=6.5"></script>
+<script src="exam64.js?v=6.5"></script>
+<script src="mobile-nav.js?v=6.5"></script>
 </body>
 </html>

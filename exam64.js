@@ -1,4 +1,4 @@
-/* Ontario M1 Trainer v6.4 — симуляция «M1 — 64 вопроса» (тренировочная модель, не официальный экзамен).
+/* Ontario M1 Trainer v6.5 — симуляция «M1 — 64 вопроса» (тренировочная модель, не официальный экзамен).
  * Движок — чистые функции (браузер и Node): пул, генератор, проверка плана и сессии, отпечаток банка,
  * подсчёт, хранение. Интерфейс — во второй части файла (только браузер).
  * localStorage: пространство m1trainer.v63.exam64.* ; завершённые результаты передаются в общий прогресс m1trainer.v3.
@@ -265,7 +265,13 @@
     try {
       if (ex && typeof ex === 'object' && ex.schema === SCHEMA) {
         if (typeof ex.bankFingerprint !== 'string') return discard(storage, raw, 'invalid', 'нет отпечатка банка вопросов', false);
-        if (ex.bankFingerprint !== bankFingerprint(questions)) return discard(storage, raw, 'bank-changed', 'банк вопросов изменился', ex.submitted === true);
+        // Only migrate this specific pair of releases. Answer indices and IDs are unchanged.
+        var fp=bankFingerprint(questions);
+        if (ex.bankFingerprint==='b336-304fbe98990166cc' && fp==='b368-ee2fa024d08f2bb8') {
+          ex.previousBank=ex.bankFingerprint;
+          ex.bankFingerprint=fp;
+        }
+        if (ex.bankFingerprint !== fp) return discard(storage, raw, 'bank-changed', 'банк вопросов изменился', ex.submitted === true);
       }
       var v = validateSession(ex, questions);
       if (!v.ok) return discard(storage, raw, 'invalid', v.reason, false);
@@ -364,7 +370,7 @@
 
   function renderExam() {
     var ex = sessionOk();
-    if (!ex) { renderHome(); return; }
+    if (!ex || ex.submitted) { renderHome(); return; }
     active = true; view = 'exam';
     var n = E.TOTAL, idx = Math.min(Math.max(0, ex.cursor), n - 1), id = ex.order[idx], q = byId[id], sec = ex.sectionOf[id];
     var answered = Object.keys(ex.answers).length, sel = ex.answers[id];
@@ -374,17 +380,20 @@
     }).join('');
     var img = q.signId ? '<div class="signbox"><img src="assets/signs/' + esc(q.signId) + '.jpg" alt="Дорожный знак из вопроса"></div>' : '';
     var opts = ex.perms[id].map(function (orig, d) {
-      return '<button class="opt ' + (sel === d ? 'selected' : '') + '" data-e64="pick" data-v="' + d + '"><span class="letter">' + 'ABCD'.charAt(d) + '</span><span>' + esc(q.options[orig]) + '</span></button>';
+      return '<button class="opt ' + (sel === d ? 'selected' : '') + '" aria-pressed="' + (sel===d) + '" data-e64="pick" data-v="' + d + '"><span class="letter">' + 'ABCD'.charAt(d) + '</span><span>' + esc(q.options[orig]) + '</span></button>';
     }).join('');
     stage().innerHTML = '<div class="card" data-e64="root">'
       + '<div class="meta"><span>Вопрос ' + (idx + 1) + ' из 64</span><span class="badge">' + esc(E.SEC_RU[sec]) + '</span><span>Отвечено: ' + answered + ' из 64</span></div>'
       + '<div class="progress"><div style="width:' + Math.round(100 * answered / n) + '%"></div></div>'
       + '<div class="q">' + esc(q.q) + '</div>' + img + opts
-      + '<div class="grid">' + grid + '</div>'
+
       + '<div class="row e64-nav"><button class="btn" data-e64="prev" ' + (idx === 0 ? 'disabled' : '') + '>← Назад</button>'
       + '<button class="btn" data-e64="home">На главную</button>'
+      + '<button class="btn" data-e64="skip">К пропущенному</button>' 
       + '<button class="btn primary" data-e64="submit">Отправить тест</button>'
       + '<button class="btn" data-e64="next" ' + (idx >= n - 1 ? 'disabled' : '') + '>Далее →</button></div>'
+      + '<details class="jump"><summary>Номера вопросов · ' + (n-answered) + ' без ответа</summary><div class="grid">' + grid + '</div></details>'
+      + (ex.previousBank?'<p class="note">Попытка перенесена из 6.4. Некоторые формулировки уточнены. Перепроверьте ответы.</p>':'')
       + '<p class="note">Не отвечено: ' + (n - answered) + '. Ответы можно менять до отправки. Правильные ответы не показываются до отправки. Прогресс сохраняется автоматически.</p></div>';
   }
 
@@ -420,27 +429,40 @@
     var seed = Math.floor(Math.random() * 4294967296) >>> 0;
     var gen = E.generateExam(Q, seed);
     if (!gen.ok) { renderHome(gen.error === 'INSUFFICIENT_POOL' ? 'Недостаточно вопросов: ' + gen.shortfall.reason : 'Внутренняя ошибка сборки: ' + (gen.reason || gen.error)); return; }
-    E.writeSession(store, { startedAt: Date.now(), seed: gen.seed, order: gen.order, sectionOf: gen.sectionOf, perms: gen.perms, bankFingerprint: gen.bankFingerprint, answers: {}, cursor: 0, submitted: false });
+    if(!save({ startedAt: Date.now(), seed: gen.seed, order: gen.order, sectionOf: gen.sectionOf, perms: gen.perms, bankFingerprint: gen.bankFingerprint, answers: {}, cursor: 0, submitted: false })) return;
     renderExam();
   }
-  function save(ex) { E.writeSession(store, ex); }
+  function save(ex) {
+    if(E.writeSession(store,ex)) return true;
+    window.alert("Не удалось сохранить симуляцию. Проверьте свободное место и разрешения браузера.");
+    return false;
+  }
+  window.resume64=renderExam;
   function submit() {
     var ex = sessionOk(); if (!ex) return;
     var n = Object.keys(ex.answers).length;
     if (!window.confirm('Отправить тест? Отвечено ' + n + ' из 64. После отправки ответы изменить нельзя.')) return;
-    ex.submitted = true; save(ex);
+    ex.submitted = true; if(!save(ex)) return;
     var sc = E.score(ex, Q);
     E.addHistory(store, { date: new Date().toISOString(), abandoned: false, correct: sc.correct, passed: sc.passed, bankFingerprint: ex.bankFingerprint });
     renderReview();
   }
 
   function handle(action, v) {
+    if (action==='root') return;
     if (action === 'new') return startNew();
     if (action === 'resume') return renderExam();
     if (action === 'review') return renderReview();
     if (action === 'home') return renderHome();
     var ex = sessionOk(); if (!ex || ex.submitted) return renderHome();
     if (action === 'pick') { ex.answers[ex.order[ex.cursor]] = v; save(ex); return renderExam(); }
+    if (action==='skip') {
+      for(var step=1;step<E.TOTAL;step++){
+        var i=(ex.cursor+step)%E.TOTAL;
+        if(ex.answers[ex.order[i]]===undefined) return handle('goto',i);
+      }
+      return window.alert('Других вопросов без ответа нет.');
+    }
     if (action === 'next') { ex.cursor = Math.min(E.TOTAL - 1, ex.cursor + 1); save(ex); return renderExam(); }
     if (action === 'prev') { ex.cursor = Math.max(0, ex.cursor - 1); save(ex); return renderExam(); }
     if (action === 'goto') { ex.cursor = v; save(ex); return renderExam(); }

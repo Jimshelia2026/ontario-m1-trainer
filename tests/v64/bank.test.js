@@ -3,7 +3,7 @@ const root=path.resolve(__dirname,'../..'), win={};
 for(const f of ['questions.js','signs.js','lessons.js'])vm.runInNewContext(fs.readFileSync(path.join(root,f),'utf8'),{window:win});
 const Q=win.M1_QUESTIONS,S=win.M1_SIGNS,L=win.M1_LESSONS,E=require('../../exam64.js'), byId=new Map(Q.map(q=>[q.id,q]));
 test('complete bank, unique IDs, key indices, sources, sign assets and valid metadata',()=>{
- assert.equal(Q.length,336);assert.equal(byId.size,336);assert.equal(S.length,61);assert.equal(new Set(S.map(s=>s.id)).size,61);assert.equal(L.length,18);
+ assert.equal(Q.length,368);assert.equal(byId.size,368);assert.equal(S.length,74);assert.equal(new Set(S.map(s=>s.id)).size,74);assert.equal(L.length,18);
  for(const q of Q){assert(q.q&&q.source&&q.explanation&&q.conceptId&&q.studyEligible);assert.equal(q.options.length,4,q.id);assert.equal(new Set(q.options).size,4,q.id);assert(q.correct>=0&&q.correct<=3,q.id);if(q.signId)assert(S.some(s=>s.id===q.signId),q.id);if(q.examEligible)assert(E.isEligible(q),q.id)}
  for(const s of S){assert(fs.existsSync(path.join(root,'assets/signs',s.id+'.jpg')),s.id);assert(s.source&&s.response)}
  for(const l of L)if(l.diagram)assert(fs.existsSync(path.join(root,l.diagram)),l.id)
