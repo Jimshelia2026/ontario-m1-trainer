@@ -33,7 +33,7 @@ test('sign quiz can drill just one wrong sign',()=>{
  const t=run();nav(t,'signs');t.events.change({target:{id:'signSub',value:'quiz'}});let p=t.get().sq;act(t,'squiz-pick',p.opts.findIndex(x=>!x.isCorrect));nav(t,'mistakes');act(t,'signwrong');assert.equal(t.get().sq.id,p.id);assert.equal(t.get().sq.opts.length,4);
 });
 test('6.4 keeps lesson, practice order and answers during upgrade',()=>{
- const t=run();nav(t,'practice');act(t,'pick',1);const d=t.get();d.bankVersion=64;d.ui.lesson=5;const u=run({'m1trainer.v3':JSON.stringify(d)});assert.deepEqual(u.get().pr,d.pr);assert.equal(u.get().ui.lesson,5);assert.equal(u.get().bankVersion,65)
+ const t=run();nav(t,'practice');act(t,'pick',1);const d=t.get();d.bankVersion=64;d.notice='old notice';d.ui.lesson=5;const u=run({'m1trainer.v3':JSON.stringify(d)});assert.deepEqual(u.get().pr,d.pr);assert.equal(u.get().notice,'');assert.equal(u.get().ui.lesson,5);assert.equal(u.get().bankVersion,65)
 });
 test('64 screen, answer, skip, jump, persistence, finish, review',()=>{
  const t=run(), w=t.w, events={},stage={};

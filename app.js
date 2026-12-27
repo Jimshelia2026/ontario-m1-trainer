@@ -74,7 +74,7 @@
     save();
   }
   function migrateBank(oldVersion) {
-    if (oldVersion === 65 || oldVersion === 64) { S.bankVersion = 65; return; }
+    if (oldVersion === 65 || oldVersion === 64) { S.bankVersion = 65; S.notice = ""; return; }
     if (S.exam && !S.exam.submitted) S.examHistory.push({ ...S.exam, abandoned: true, reason: "bank-updated" });
     if (S.pr || S.exam || S.sq) S.notice = "Банк вопросов обновлён: прежние незавершённые задания заменены. История ответов сохранена.";
     S.pr = null; S.exam = null; S.sq = null; S.bankVersion = 65;
