@@ -290,22 +290,41 @@
 
   // ---------- Симуляция ----------
   function examSize(size) { return size === "short" ? Math.min(10, Q.length) : size === "medium" ? Math.min(20, Q.length) : Q.length; }
-  function startExam(size) {
-    if (S.exam && !S.exam.submitted) {
-      if (!window.confirm("Есть незавершённая симуляция. Начать новую? Незавершённая будет сохранена в истории как прерванная.")) return;
-      S.examHistory.push({ ...S.exam, abandoned: true });
+  let examMenu = false, pendingSize = null;
+  function showExamTop() {
+    const stage = $("#stage"), header = $("header");
+    if (stage.getBoundingClientRect && window.scrollTo) {
+      window.scrollTo(0, Math.max(0, stage.getBoundingClientRect().top + window.scrollY - (header?.offsetHeight || 0) - 8));
     }
+  }
+  function startExam(size, confirmed = false) {
+    if (!["short","medium","full"].includes(size)) return;
+    if (S.exam && !S.exam.submitted) {
+      if (!confirmed) { pendingSize = size; render(); showExamTop(); return; }
+      S.examHistory.push({abandoned:true, date:new Date().toISOString(), size:S.exam.ids.length, answered:Object.keys(S.exam.ans).length});
+    }
+    pendingSize = null;
+    examMenu = false;
     const ids = shuffle(Q.map(q => q.id)).slice(0, examSize(size));
     const order = {};
     ids.forEach(id => { order[id] = shuffle([...Array(byId[id].options.length).keys()]); });
     S.exam = { size, ids, order, ans: {}, i: 0, submitted: false, recorded: false, started: dayNow() };
-    save(); render();
+    save(); render(); showExamTop();
   }
   function renderExam() {
     const el = $("#stage");
-    if (!S.exam) {
+    if (pendingSize && S.exam) {
+      el.innerHTML = `<div class="card" role="region" aria-label="Перезапуск">
+        <h2>Начать заново? Вопросов в новом тесте — ${examSize(pendingSize)}</h2>
+        <p>Сейчас отвечено на ${Object.keys(S.exam.ans).length} из ${S.exam.ids.length}. В истории останется отметка о прерванной попытке. Вернуться к её ответам будет нельзя.</p>
+        <div class="toolbar"><button class="btn" data-act="exam-cancel">Отмена</button>
+        <button class="btn primary" data-act="exam-confirm">Да, начать заново</button></div></div>`;
+      return;
+    }
+    if (!S.exam || examMenu) {
       el.innerHTML = `<div class="card"><h2>Практическая симуляция M1</h2>
-        <p><strong>ПРАКТИЧЕСКАЯ СИМУЛЯЦИЯ M1.</strong> Не официальный экзамен и не настоящие экзаменационные билеты. Количество вопросов, время и проходной балл официального экзамена не заданы и не проверены.</p>
+        ${S.exam ? `<button class="btn primary" data-act="exam-resume">Продолжить с вопроса ${S.exam.i+1} из ${S.exam.ids.length}</button>` : ""}
+        <p>Выберите длину тренировочного теста. Правильные ответы появятся после отправки.</p>
         <div class="toolbar" style="margin:14px 0">
           <button class="btn" data-act="exam-start" data-v="short">Короткая (10)</button>
           <button class="btn" data-act="exam-start" data-v="medium">Средняя (20)</button>
@@ -320,14 +339,22 @@
       <div class="meta"><span>Вопрос ${e.i + 1} из ${n}</span><span>Отвечено: ${answered} из ${n}</span><span>Сохраняется автоматически</span></div>
       <div class="progress"><div style="width:${Math.round(100 * answered / n)}%"></div></div>
       <div class="q">${esc(q.q)}</div>${imgFor(q)}
-      ${e.order[id].map((oi, k) => `<button class="opt ${sel === k ? "selected" : ""}" data-act="exam-pick" data-v="${k}"><span class="letter">${L[k]}</span><span>${esc(q.options[oi])}</span></button>`).join("")}
-      <div class="grid">${e.ids.map((x, i) => `<button class="${e.ans[x] !== undefined ? "answered" : ""} ${i === e.i ? "cur" : ""}" data-act="exam-goto" data-v="${i}">${i + 1}</button>`).join("")}</div>
-      <div class="row">
-        <button class="btn" data-act="exam-prev" ${e.i === 0 ? "disabled" : ""}>← Назад</button>
-        <button class="btn primary" data-act="exam-submit">Отправить тест</button>
-        <button class="btn" data-act="exam-next" ${e.i >= n - 1 ? "disabled" : ""}>Далее →</button></div>
-      <p class="note">Если вы закроете страницу, симуляция продолжится с этого же вопроса.
-        <button class="btn" data-act="exam-restart" style="margin-left:8px">Начать заново (прерванная сохранится в истории)</button></p></div>`;
+      ${e.order[id].map((oi, k) => `<button class="opt ${sel === k ? "selected" : ""}" aria-pressed="${sel === k}" data-act="exam-pick" data-v="${k}"><span class="letter">${L[k]}</span><span>${esc(q.options[oi])}</span></button>`).join("")}
+      <div class="exam-nav">
+        <button class="btn" data-act="exam-prev">${e.i ? "← Назад" : "← К выбору теста"}</button>
+        ${e.i < n-1 ? '<button class="btn primary" data-act="exam-next">Далее →</button>' :
+         '<button class="btn primary" data-act="exam-submit">Отправить тест</button>'}
+      </div>
+      <div class="grid exam-strip" role="group" aria-label="Номера вопросов">${e.ids.map((x, i) =>
+        `<button class="${e.ans[x] !== undefined ? "answered" : ""} ${i === e.i ? "cur" : ""}" aria-current="${i===e.i?'step':'false'}" aria-label="Вопрос ${i+1}${e.ans[x] !== undefined?', есть ответ':''}" data-act="exam-goto" data-v="${i}">${i + 1}</button>`).join("")}</div>
+      <div class="toolbar exam-tools">
+        <form id="examJump"><input id="examNumber" aria-label="Номер вопроса" placeholder="№" type="number" inputmode="numeric" min="1" max="${n}" required>
+        <button type="submit" class="btn">Перейти</button></form>
+        ${e.i<n-1?'<button class="btn" data-act="exam-submit">Отправить тест</button>':""}
+        <button class="btn" data-act="exam-restart">Начать заново</button>
+      </div></div>`;
+    const strip = $(".exam-strip"), current = $(".exam-strip .cur");
+    if (strip && current) strip.scrollLeft = current.offsetLeft - (strip.clientWidth-current.offsetWidth)/2;
   }
   function submitExam() {
     const e = S.exam;
@@ -479,8 +506,9 @@
     }).join("");
     const names={learn:"Обучение",practice:"Практика",signs:"Знаки",lessons:"Уроки",exam:"Симуляция M1",exam64:"Симуляция 64"};
     const cont=names[S.lastMode]||names.learn;
-    const history=S.examHistory.filter(x=>!x.abandoned).slice(-30).reverse().map(x=>{
+    const history=S.examHistory.slice(-30).reverse().map(x=>{
       const date=x.date?new Date(x.date).toLocaleString("ru-RU"):x.started?dayStr(x.started):"Ранее";
+      if(x.abandoned) return `<li>${esc(date)} · прервана · ответов ${Number(x.answered??Object.keys(x.ans||{}).length)} из ${esc(x.ids?.length??x.size)}</li>`;
       const score=x.correct??x.ids?.filter(id=>byId[id] && x.order[id][x.ans[id]]===byId[id].correct).length;
       return `<li>${esc(date)} · ${esc(score??"—")}/${esc(x.ids?.length??x.size)}${x.bySection?' · знаки '+Number(x.bySection.signs)+', правила '+Number(x.bySection.rules)+', мотоцикл '+Number(x.bySection.motorcycle):''}</li>`;
     }).join("");
@@ -551,9 +579,12 @@
       case "pracmode": ui.pracMode = ui.pracMode === "seq" ? "rand" : "seq"; S.pr = null; break;
       case "exam-start": startExam(v); return;
       case "exam-pick": if (S.exam && !S.exam.submitted) { S.exam.ans[S.exam.ids[S.exam.i]] = +v; } break;
-      case "exam-goto": if (S.exam) S.exam.i = +v; break;
-      case "exam-prev": if (S.exam) S.exam.i--; break;
-      case "exam-next": if (S.exam) S.exam.i++; break;
+      case "exam-resume": examMenu=false; break;
+      case "exam-confirm": if(pendingSize) startExam(pendingSize,true); return;
+      case "exam-cancel": pendingSize=null; break;
+      case "exam-goto": if (S.exam && Number.isInteger(+v) && +v>=0 && +v<S.exam.ids.length) S.exam.i=+v; break;
+      case "exam-prev": if (S.exam?.i>0) S.exam.i--; else examMenu=true; break;
+      case "exam-next": if (S.exam && S.exam.i<S.exam.ids.length-1) S.exam.i++; break;
       case "exam-submit": submitExam(); return;
       case "exam-reset": S.exam = null; break;
       case "exam-restart": if (S.exam && !S.exam.submitted) startExam(S.exam.size); return;
@@ -580,6 +611,7 @@
       case "dark": S.dark = !S.dark; applyTheme(); save(); return;
     }
     save(); render();
+    if(a.startsWith("exam-") && a!=="exam-pick") showExamTop();
   }
   function applyTheme() {
     document.documentElement.style.setProperty("--fs", S.fs + "px");
@@ -592,6 +624,7 @@
     $("#banner").innerHTML = parts.join("");
   }
   function render() {
+    if(S.ui.mode!=="exam"){ pendingSize=null; examMenu=false; }
     if(!["mistakes","progress"].includes(S.ui.mode) && S.lastMode!==S.ui.mode){ S.lastMode=S.ui.mode; save(); }
     banners();
     document.querySelectorAll("nav button[data-mode]").forEach(b => b.classList.toggle("active", b.dataset.mode === S.ui.mode));
@@ -625,7 +658,13 @@
     else if (e.target.id === "signSub") { S.ui.signSub = e.target.value; S.sq = null; save(); render(); }
     else if (e.target.id === "importFile" && e.target.files && e.target.files[0]) { importProgress(e.target.files[0]); e.target.value = ""; }
   });
+  document.addEventListener("submit", e => {
+    if(e.target.id!=="examJump") return;
+    e.preventDefault();
+    act("exam-goto",null,Number($("#examNumber").value)-1);
+  });
   document.addEventListener("keydown", e => {
+    if(e.target.tagName==="INPUT" || examMenu || pendingSize) return;
     if (e.target.tagName === "SELECT" || e.ctrlKey || e.metaKey || e.altKey) return;
     const mode = S.ui.mode;
     if (mode === "learn") {

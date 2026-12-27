@@ -30,7 +30,7 @@
 
   // Прокрутка: ответ и отметки не сбрасывают позицию; переход к другому вопросу или разделу — к началу содержимого
   var savedY = 0;
-  var KEEP_SCROLL = '[data-act="pick"],[data-act="squiz-pick"],[data-act="bm"],[data-act="mark"],[data-act="sbm"],[data-act="ldone"],[data-act="fs"],[data-act="dark"],[data-e64="pick"]';
+  var KEEP_SCROLL = '[data-act="exam-pick"],[data-act="pick"],[data-act="squiz-pick"],[data-act="bm"],[data-act="mark"],[data-act="sbm"],[data-act="ldone"],[data-act="fs"],[data-act="dark"],[data-e64="pick"]';
   document.addEventListener('click', function () { savedY = window.pageYOffset; }, true);
   document.addEventListener('click', function (e) {
     if (!mq.matches || !e.target || !e.target.closest) return;

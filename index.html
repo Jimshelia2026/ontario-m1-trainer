@@ -166,6 +166,13 @@
   [data-e64="root"] .opt {min-height:52px}
   [data-e64="root"] .opt.selected {outline:2px solid var(--blue)}
   @media(max-width:600px){ .card:has(table){overflow-x:auto} }
+  .exam-nav {display:flex;justify-content:space-between;gap:8px;margin:14px 0}
+  .exam-nav button {min-height:46px;flex:1}
+  .grid.exam-strip {position:relative;display:flex;flex-wrap:nowrap;overflow-x:auto;padding:6px;gap:7px;margin:0;scrollbar-width:thin}
+  .exam-strip button {flex:0 0 auto;min-width:46px;min-height:44px;padding:4px 7px}
+  .exam-tools {margin-top:12px;flex-wrap:wrap;gap:8px}
+  #examJump {display:flex;gap:6px}
+  #examNumber {width:5em;font:inherit;border:1px solid var(--line);border-radius:8px;padding:6px;background:var(--card);color:var(--text)}
 </style>
 </head>
 <body>
@@ -212,8 +219,8 @@
 <script src="questions.js?v=6.5"></script>
 <script src="signs.js?v=6.5"></script>
 <script src="lessons.js?v=6.5"></script>
-<script src="app.js?v=6.5.1"></script>
+<script src="app.js?v=6.5.2"></script>
 <script src="exam64.js?v=6.5"></script>
-<script src="mobile-nav.js?v=6.5"></script>
+<script src="mobile-nav.js?v=6.5.2"></script>
 </body>
 </html>

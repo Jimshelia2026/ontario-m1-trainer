@@ -45,3 +45,21 @@ test('64 screen, answer, skip, jump, persistence, finish, review',()=>{
  tap('goto',14);tap('home');w.resume64();assert.match(stage.innerHTML,/Вопрос 15 из 64/);
  tap('submit');tap('review');assert.equal(t.get().examHistory.length,1);assert.equal(t.get().log.length,64);
 });
+for(const [size,n] of [['short',10],['medium',20],['full',368]]) test('M1 navigation, restore and restart '+size,()=>{
+ const t=run(); nav(t,'exam');act(t,'exam-start',size);
+ const html=()=>t.els.get('#stage').innerHTML;
+ assert.equal(t.get().exam.ids.length,n);
+ assert(html().indexOf('exam-next')<html().indexOf('exam-strip'));
+ assert.equal(html().match(/data-act="exam-goto"/g).length,n);
+ act(t,'exam-pick',2); const before=t.get().exam;
+ act(t,'exam-next');assert.equal(t.get().exam.i,1);act(t,'exam-prev');assert.deepEqual(t.get().exam,before);
+ act(t,'exam-prev');assert.match(html(),/Продолжить с вопроса/);act(t,'exam-resume');assert.deepEqual(t.get().exam,before);
+ t.els.set('#examNumber',{value:String(n)});t.events.submit({target:{id:'examJump'},preventDefault(){}});
+ assert.equal(t.get().exam.i,n-1);act(t,'exam-next');assert.equal(t.get().exam.i,n-1);
+ const u=run(Object.fromEntries(t.map));assert.equal(u.get().exam.i,n-1);act(u,'exam-goto',0);
+ act(u,'exam-restart');assert.match(u.els.get('#stage').innerHTML,/Да, начать заново/);
+ act(u,'exam-cancel');assert.deepEqual(u.get().exam,before);
+ act(u,'exam-restart');act(u,'exam-confirm');assert.equal(u.get().exam.ids.length,n);
+ assert.deepEqual(u.get().exam.ans,{});assert.equal(u.get().examHistory[0].answered,1);
+ nav(u,'progress');assert.match(u.els.get('#stage').innerHTML,/прервана/);
+});
