@@ -1,33 +1,20 @@
-/* Ontario M1 Trainer v6.5 — симуляция «M1 — 64 вопроса» (тренировочная модель, не официальный экзамен).
+/* Ontario M1 Trainer v6.6.1 — симуляция «M1 — 64 вопроса» (тренировочная модель, не официальный экзамен).
  * Движок — чистые функции (браузер и Node): пул, генератор, проверка плана и сессии, отпечаток банка,
- * подсчёт, хранение. Интерфейс — во второй части файла (только браузер).
- * localStorage: пространство m1trainer.v63.exam64.* ; завершённые результаты передаются в общий прогресс m1trainer.v3.
- *
- * ФАКТИЧЕСКИЙ АЛГОРИТМ ВЫБОРА (generateExam):
- *  1. Пул (isEligible): examEligible, не needsReview, статус проверки из EXAM_STATUSES, корректная структура.
- *  2. Общие концепции между разделами (sign.key-stop, blind-spot-check) получают одного владельца. Перебираются
- *     все назначения; допустимо назначение, при котором каждому разделу хватает концепций (для знаков — с учётом
- *     предела семейства, см. capacityOf). Из допустимых назначений одно выбирается по seed.
- *  3. Внутри раздела — взвешенная выборка без возвращения. Вес концепции = PEN^n, где n — число уже выбранных
- *     концепций той же темы topicL2 (правила, мотоцикл) или того же signFamily (знаки). PEN = 0.75 — мягкое
- *     предпочтение разнообразия; отбор пересчитывает веса после каждого выбора.
- *  4. Для знаков — жёсткий предел SIGN_FAMILY_CAP = 2 знака одного семейства в экзамене. Предел не приводит к
- *     ложному INSUFFICIENT_POOL: допустимость проверяется по capacityOf() (сумма min(2, знаков в семействе)),
- *     а жадный отбор, пропускающий насыщенные семейства, не застревает, пока capacityOf() ≥ квоты.
- *  5. Из каждой выбранной концепции берётся один вопрос (случайно). Порядок вопросов и вариантов — по seed.
+ * подсчёт (0.1%, раздельный учёт ошибок и пропусков, строгая цель по разделам), надёжное хранение,
+ * экспорт/импорт активной сессии из памяти при недоступном localStorage и обратная связь по пропускам.
  */
 (function (root) {
   'use strict';
   var SECTIONS = ['signs', 'rules', 'motorcycle'];
   var QUOTAS = { signs: 20, rules: 20, motorcycle: 24 };
+  var STRICT_TARGETS = { signs: 16, rules: 16, motorcycle: 20 };
   var TOTAL = 64, PASS = 52, SCHEMA = 1;
-  var PEN = 0.75;               // мягкий штраф за повтор темы/семейства (см. пункт 3 алгоритма)
-  var SIGN_FAMILY_CAP = 2;      // жёсткий предел знаков одного семейства (пункт 4)
+  var PEN = 0.75;
+  var SIGN_FAMILY_CAP = 2;
   var EXAM_STATUSES = ['VERIFIED', 'CORRECTED_AND_VERIFIED', 'VERIFIED_WITH_LIMITATIONS'];
   var SEC_RU = { signs: 'Дорожные знаки', rules: 'Правила движения', motorcycle: 'Управление мотоциклом' };
   var KEY = 'm1trainer.v63.exam64.session', HIST = 'm1trainer.v63.exam64.history';
   var BROKEN = 'm1trainer.v63.exam64.broken.', STALE = 'm1trainer.v63.exam64.stale.';
-  // Поля банка, входящие в отпечаток: всё, что влияет на экзамен и на показываемый разбор
   var FP_FIELDS = ['id', 'q', 'options', 'correct', 'explanation', 'source', 'examSection', 'conceptId', 'signId',
     'signFamily', 'topicL2', 'examEligible', 'needsReview', 'verificationStatus', 'status', 'v'];
 
@@ -45,7 +32,15 @@
     for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(rng() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
     return a;
   }
-  // Единый предикат пригодности: используется и для пула, и для проверки сохранённой сессии
+  function fmtPct(num, den) {
+    if (!den) return '0.0%';
+    return (Math.round(num * 1000 / den) / 10).toFixed(1) + '%';
+  }
+  function pctNum(num, den) {
+    if (!den) return 0;
+    return Math.round(num * 1000 / den) / 10;
+  }
+
   function isEligible(q) {
     return !!q && q.examEligible === true && q.needsReview !== true
       && EXAM_STATUSES.indexOf(q.verificationStatus || q.status) >= 0
@@ -57,7 +52,7 @@
         && typeof q.signFamily === 'string' && q.signFamily.length > 0));
   }
   function buildPool(questions) { return (questions || []).filter(isEligible); }
-  // Детерминированный 64-битный хеш (cyrb53); работает одинаково в браузере и в Node
+
   function cyrb53(str) {
     var h1 = 0xdeadbeef, h2 = 0x41c6ce57;
     for (var i = 0; i < str.length; i++) {
@@ -69,7 +64,6 @@
     h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
     return (h2 >>> 0).toString(16).padStart(8, '0') + (h1 >>> 0).toString(16).padStart(8, '0');
   }
-  // Отпечаток содержимого банка: меняется при изменении текста, вариантов, ключа, классификации или статуса проверки
   function bankFingerprint(questions) {
     var list = (questions || []).slice().sort(function (a, b) { return a.id < b.id ? -1 : a.id > b.id ? 1 : 0; });
     var text = list.map(function (q) {
@@ -77,6 +71,7 @@
     }).join('\n');
     return 'b' + list.length + '-' + cyrb53(text);
   }
+
   function analyse(pool) {
     var bySec = { signs: new Map(), rules: new Map(), motorcycle: new Map() };
     pool.forEach(function (q) {
@@ -86,7 +81,12 @@
       m.get(q.conceptId).push(q);
     });
     var sectionsOf = new Map();
-    SECTIONS.forEach(function (s) { bySec[s].forEach(function (_, c) { if (!sectionsOf.has(c)) sectionsOf.set(c, []); sectionsOf.get(c).push(s); }); });
+    SECTIONS.forEach(function (s) {
+      bySec[s].forEach(function (_, c) {
+        if (!sectionsOf.has(c)) sectionsOf.set(c, []);
+        sectionsOf.get(c).push(s);
+      });
+    });
     var shared = [];
     sectionsOf.forEach(function (secs, c) { if (secs.length > 1) shared.push({ concept: c, sections: secs.slice().sort() }); });
     shared.sort(function (a, b) { return a.concept < b.concept ? -1 : a.concept > b.concept ? 1 : 0; });
@@ -97,7 +97,6 @@
     an.bySec[sec].forEach(function (_, c) { if (an.sectionsOf.get(c).length === 1 || owner[c] === sec) res.push(c); });
     return res.sort();
   }
-  // Максимальное число концепций, которое раздел может дать при данном назначении владельцев
   function capacityOf(an, owner, sec) {
     var avail = availableConcepts(an, owner, sec);
     if (sec !== 'signs') return avail.length;
@@ -137,6 +136,7 @@
       : 'разделы конфликтуют по общим концепциям: допустимого распределения нет';
     return { sections: rep, reason: reason };
   }
+
   function generateExam(questions, seed) {
     var pool = buildPool(questions), an = analyse(pool), owners = feasibleOwners(an);
     var fp = bankFingerprint(questions);
@@ -180,7 +180,7 @@
     if (!check.ok) return { ok: false, error: 'INTERNAL', reason: check.reason, bankFingerprint: fp };
     return { ok: true, seed: seed >>> 0, order: order, sectionOf: sectionOf, perms: perms, bankFingerprint: fp };
   }
-  // Единая проверка плана экзамена: используется генератором и при восстановлении сессии (одни и те же правила)
+
   function validatePlan(ex, questions) {
     var fail = function (r) { return { ok: false, reason: r }; };
     if (!ex || typeof ex !== 'object') return fail('данные не являются симуляцией');
@@ -219,6 +219,7 @@
     }
     return { ok: true };
   }
+
   function validateSession(ex, questions) {
     if (!ex || typeof ex !== 'object') return { ok: false, reason: 'данные повреждены' };
     if (ex.schema !== SCHEMA) return { ok: false, reason: 'устаревший формат (схема ' + ex.schema + ')' };
@@ -237,25 +238,70 @@
     }
     return { ok: true };
   }
+
   function score(ex, questions) {
     var byId = new Map((questions || []).map(function (q) { return [q.id, q]; }));
-    var correct = 0, answered = 0, bySec = { signs: 0, rules: 0, motorcycle: 0 }, rows = [];
+    var correct = 0, wrong = 0, skipped = 0, answered = 0;
+    var bySec = { signs: 0, rules: 0, motorcycle: 0 };
+    var secDet = {
+      signs: { correct: 0, wrong: 0, skipped: 0, total: QUOTAS.signs, target: STRICT_TARGETS.signs },
+      rules: { correct: 0, wrong: 0, skipped: 0, total: QUOTAS.rules, target: STRICT_TARGETS.rules },
+      motorcycle: { correct: 0, wrong: 0, skipped: 0, total: QUOTAS.motorcycle, target: STRICT_TARGETS.motorcycle }
+    };
+    var topicMap = {};
+    var rows = [];
     ex.order.forEach(function (id, idx) {
-      var q = byId.get(id), a = ex.answers ? ex.answers[id] : undefined, ok = false;
-      if (a !== undefined && a !== null) { answered++; ok = ex.perms[id][a] === q.correct; }
-      if (ok) { correct++; bySec[ex.sectionOf[id]]++; }
-      rows.push({ n: idx + 1, id: id, section: ex.sectionOf[id], answered: a !== undefined && a !== null, ok: ok });
+      var q = byId.get(id), sec = ex.sectionOf[id];
+      var a = ex.answers ? ex.answers[id] : undefined;
+      var isAns = a !== undefined && a !== null;
+      var ok = false;
+      var t = q ? (q.topic || SEC_RU[sec]) : SEC_RU[sec];
+      if (!topicMap[t]) topicMap[t] = { topic: t, correct: 0, wrong: 0, skipped: 0, total: 0 };
+      topicMap[t].total++;
+      if (isAns) {
+        answered++;
+        ok = ex.perms[id][a] === q.correct;
+        if (ok) {
+          correct++; bySec[sec]++; secDet[sec].correct++; topicMap[t].correct++;
+        } else {
+          wrong++; secDet[sec].wrong++; topicMap[t].wrong++;
+        }
+      } else {
+        skipped++; secDet[sec].skipped++; topicMap[t].skipped++;
+      }
+      rows.push({ n: idx + 1, id: id, section: sec, topic: t, answered: isAns, skipped: !isAns, ok: ok });
     });
-    return { correct: correct, answered: answered, percent: Math.round(correct * 100 / TOTAL), passed: correct >= PASS, bySection: bySec, rows: rows };
+    SECTIONS.forEach(function (s) {
+      secDet[s].percent = pctNum(secDet[s].correct, secDet[s].total);
+      secDet[s].percentText = fmtPct(secDet[s].correct, secDet[s].total);
+      secDet[s].strictOk = secDet[s].correct >= secDet[s].target;
+    });
+    var strictPassed = SECTIONS.every(function (s) { return secDet[s].strictOk; });
+    var weakTopics = Object.keys(topicMap).map(function (k) {
+      var item = topicMap[k];
+      item.missed = item.wrong + item.skipped;
+      item.percent = pctNum(item.correct, item.total);
+      item.percentText = fmtPct(item.correct, item.total);
+      return item;
+    }).filter(function (x) { return x.missed > 0; }).sort(function (a, b) {
+      return (b.missed - a.missed) || (a.percent - b.percent);
+    });
+    return {
+      correct: correct, wrong: wrong, skipped: skipped, answered: answered, total: TOTAL,
+      percent: pctNum(correct, TOTAL), percentText: fmtPct(correct, TOTAL),
+      passed: correct >= PASS, strictPassed: strictPassed,
+      bySection: bySec, sectionDetails: secDet, weakTopics: weakTopics, rows: rows
+    };
   }
-  // Хранение. Повреждённые и несовместимые данные не удаляются без резервной копии.
+
   function discard(storage, raw, status, reason, wasSubmitted) {
     var key = (status === 'bank-changed' ? STALE : BROKEN) + Date.now();
     var backedUp = false;
     try { storage.setItem(key, raw); backedUp = true; } catch (e) {}
-    if (backedUp) { try { storage.removeItem(KEY); } catch (e) {} }   // без копии активный ключ не трогаем
+    if (backedUp) { try { storage.removeItem(KEY); } catch (e) {} }
     return { status: status, reason: reason, backupKey: backedUp ? key : null, backedUp: backedUp, wasSubmitted: !!wasSubmitted };
   }
+
   function readSession(storage, questions) {
     var raw = null;
     try { raw = storage.getItem(KEY); } catch (e) { return { status: 'unavailable', reason: 'хранилище недоступно', backedUp: false }; }
@@ -265,13 +311,8 @@
     try {
       if (ex && typeof ex === 'object' && ex.schema === SCHEMA) {
         if (typeof ex.bankFingerprint !== 'string') return discard(storage, raw, 'invalid', 'нет отпечатка банка вопросов', false);
-        // Only migrate this specific pair of releases. Answer indices and IDs are unchanged.
-        var fp=bankFingerprint(questions);
-        if (ex.bankFingerprint==='b336-304fbe98990166cc' && fp==='b368-ee2fa024d08f2bb8') {
-          ex.previousBank=ex.bankFingerprint;
-          ex.bankFingerprint=fp;
-        }
-        if (ex.bankFingerprint !== fp) return discard(storage, raw, 'bank-changed', 'банк вопросов изменился', ex.submitted === true);
+        var fp = bankFingerprint(questions);
+        if (ex.bankFingerprint !== fp) return discard(storage, raw, 'bank-changed', 'банк вопросов обновлён до v6.6.1', ex.submitted === true);
       }
       var v = validateSession(ex, questions);
       if (!v.ok) return discard(storage, raw, 'invalid', v.reason, false);
@@ -283,40 +324,56 @@
   function writeSession(storage, ex) {
     try { storage.setItem(KEY, JSON.stringify(Object.assign({ schema: SCHEMA }, ex))); return true; } catch (e) { return false; }
   }
-  function clearSession(storage) { try { storage.removeItem(KEY); } catch (e) {} }
+  function clearSession(storage) {
+    try { storage.removeItem(KEY); return true; } catch (e) { return false; }
+  }
+  function readHistory(storage) {
+    try {
+      var h = JSON.parse(storage.getItem(HIST) || '[]');
+      return Array.isArray(h) ? h : [];
+    } catch (e) { return []; }
+  }
+  function writeHistory(storage, arr) {
+    try { storage.setItem(HIST, JSON.stringify((arr || []).slice(0, 30))); return true; } catch (e) { return false; }
+  }
   function addHistory(storage, entry) {
     try {
-      var h = JSON.parse(storage.getItem(HIST) || '[]'); if (!Array.isArray(h)) h = [];
-      h.unshift(entry); storage.setItem(HIST, JSON.stringify(h.slice(0, 10)));
-    } catch (e) {}
+      var h = readHistory(storage);
+      h.unshift(entry);
+      return writeHistory(storage, h.slice(0, 30));
+    } catch (e) { return false; }
   }
-  // Русские сообщения о состоянии сохранённой симуляции
+
   function messageFor(st) {
     if (!st) return '';
-    if (st.status === 'unavailable') return 'Хранилище браузера недоступно: симуляция не будет сохраняться.';
-    var back = st.backedUp ? 'Данные сохранены в резервной копии. ' : 'Резервную копию сохранить не удалось. ';
+    if (st.status === 'unavailable') return 'Хранилище браузера недоступно: симуляция работает во временной памяти вкладки и не сохранится после закрытия.';
+    var back = st.backedUp ? 'Прежняя копия сохранена в резервном ключе. ' : '';
     if (st.status === 'invalid') return 'Сохранённая симуляция не прошла проверку: ' + st.reason + '. ' + back + 'Можно начать новую симуляцию.';
     if (st.status === 'bank-changed') {
-      if (st.wasSubmitted) return 'Банк вопросов изменился после завершённой симуляции. Результат сохранён в истории; разбор по прежним данным недоступен. ' + back;
-      return 'Банк вопросов изменился после начала симуляции, поэтому незавершённую симуляцию нельзя продолжить. ' + back + 'Можно начать новую симуляцию.';
+      if (st.wasSubmitted) return 'Банк вопросов обновлён после завершённой симуляции. Результат остался в общей истории прогресса; разбор по старой версии банка недоступен. ' + back;
+      return 'Банк вопросов обновлён после начала незавершённой симуляции, поэтому её нельзя продолжить. ' + back + 'Можно начать новую симуляцию.';
     }
     return '';
   }
-  // Статус проверки для показа в разборе (различает официальное руководство и вторичные источники)
+
   function statusLabelRu(q) {
     var s = q.verificationStatus || q.status;
     if (s === 'VERIFIED') return 'проверено по официальному руководству MTO';
     if (s === 'CORRECTED_AND_VERIFIED') return 'исправлено и проверено по официальному руководству MTO';
-    if (s === 'VERIFIED_WITH_LIMITATIONS') return 'проверено с ограничениями; уточнения приведены в источнике и объяснении';
+    if (s === 'VERIFIED_WITH_LIMITATIONS') return 'проверено с ограничениями; уточнения приведены в объяснении';
     return 'статус проверки не определён';
   }
-  var api = { SECTIONS: SECTIONS, QUOTAS: QUOTAS, TOTAL: TOTAL, PASS: PASS, EXAM_STATUSES: EXAM_STATUSES, SEC_RU: SEC_RU,
-    KEY: KEY, HIST: HIST, PEN: PEN, SIGN_FAMILY_CAP: SIGN_FAMILY_CAP,
-    mulberry32: mulberry32, isEligible: isEligible, buildPool: buildPool, bankFingerprint: bankFingerprint,
-    analyse: analyse, feasibleOwners: feasibleOwners, capacityOf: capacityOf, generateExam: generateExam,
-    validatePlan: validatePlan, checkExam: validatePlan, validateSession: validateSession, score: score,
-    readSession: readSession, writeSession: writeSession, clearSession: clearSession, addHistory: addHistory,
-    shortfall: shortfall, messageFor: messageFor, statusLabelRu: statusLabelRu };
+
+  var api = {
+    SECTIONS: SECTIONS, QUOTAS: QUOTAS, STRICT_TARGETS: STRICT_TARGETS, TOTAL: TOTAL, PASS: PASS,
+    EXAM_STATUSES: EXAM_STATUSES, SEC_RU: SEC_RU, KEY: KEY, HIST: HIST, PEN: PEN, SIGN_FAMILY_CAP: SIGN_FAMILY_CAP,
+    fmtPct: fmtPct, pctNum: pctNum, mulberry32: mulberry32, isEligible: isEligible, buildPool: buildPool,
+    bankFingerprint: bankFingerprint, analyse: analyse, feasibleOwners: feasibleOwners, capacityOf: capacityOf,
+    generateExam: generateExam, validatePlan: validatePlan, checkExam: validatePlan, validateSession: validateSession,
+    score: score, readSession: readSession, writeSession: writeSession, clearSession: clearSession,
+    readHistory: readHistory, writeHistory: writeHistory, addHistory: addHistory,
+    shortfall: shortfall, messageFor: messageFor, statusLabelRu: statusLabelRu
+  };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   if (root && root.document) { root.M1Exam64 = api; }
 })(typeof window !== 'undefined' ? window : globalThis);
@@ -326,17 +383,69 @@
   if (typeof window === 'undefined' || typeof document === 'undefined' || !window.M1Exam64) return;
   var E = window.M1Exam64, Q = window.M1_QUESTIONS || [], byId = {};
   Q.forEach(function (q) { byId[q.id] = q; });
-  var store;
-  try { store = window.localStorage; store.getItem('__probe__'); } catch (e) { store = null; }
-  if (!store) store = { getItem: function () { return null; }, setItem: function () {}, removeItem: function () {} };
-  var active = false, view = 'home', lastStatus = null;
+
+  var storageOk = true;
+  var memStore = (function () {
+    var m = {};
+    return {
+      getItem: function (k) { return Object.prototype.hasOwnProperty.call(m, k) ? m[k] : null; },
+      setItem: function (k, v) { m[k] = String(v); },
+      removeItem: function (k) { delete m[k]; }
+    };
+  })();
+  var store = memStore;
+  try {
+    var ls = window.localStorage;
+    ls.setItem('__m1_e64_probe__', '1');
+    ls.removeItem('__m1_e64_probe__');
+    store = ls;
+  } catch (e) {
+    storageOk = false;
+    store = memStore;
+  }
+
+  // Публичные методы доступа к активному хранилищу (localStorage ИЛИ memStore) для полного экспорта/импорта и сброса
+  E.getActiveSession = function () {
+    var st = E.readSession(store, Q);
+    return st.status === 'ok' ? st.session : null;
+  };
+  E.getActiveHistory = function () {
+    return E.readHistory(store);
+  };
+  E.setActiveSession = function (ex) {
+    if (!ex) return E.clearSession(store);
+    return E.writeSession(store, ex);
+  };
+  E.setActiveHistory = function (arr) {
+    return E.writeHistory(store, Array.isArray(arr) ? arr : []);
+  };
+  E.clearActiveSession = function () {
+    return E.clearSession(store);
+  };
+  E.getActiveRawBackup = function () {
+    var rawSess = null, rawHist = null;
+    try { rawSess = store.getItem(E.KEY); } catch (e) {}
+    try { rawHist = store.getItem(E.HIST); } catch (e) {}
+    return { session: rawSess, history: rawHist };
+  };
+  E.isStoragePersistent = function () { return storageOk; };
+
+  var active = false, view = 'home', lastStatus = null, reviewFilter = 'all';
+  var strictTarget = false;
+  try { strictTarget = store.getItem('m1trainer.v66.exam64.strict') === '1'; } catch (e) {}
+
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function stage() { return document.getElementById('stage'); }
+
   function sessionOk() {
     var st = E.readSession(store, Q);
     if (st.status === 'ok') { lastStatus = null; return st.session; }
     if (st.status !== 'none') lastStatus = st;
     return null;
+  }
+
+  function storageBannerHtml() {
+    return storageOk ? '' : '<div class="banner warn">Хранилище браузера (localStorage) отключено или переполнено. Симуляция работает во временной памяти этой вкладки и не сохранится после закрытия — вы можете сохранить попытку через «Экспорт JSON» в разделе «Прогресс».</div>';
   }
 
   function renderHome(msg) {
@@ -345,12 +454,16 @@
     var pool = E.buildPool(Q), an = E.analyse(pool), owners = E.feasibleOwners(an);
     var counts = {}; E.SECTIONS.forEach(function (s) { counts[s] = pool.filter(function (q) { return q.examSection === s; }).length; });
     var html = '<div class="card" data-e64="root"><h2>Симуляция M1 — 64 вопроса</h2>'
-      + '<div class="banner warn"><strong>Тренировочная модель.</strong> Распределение 20 / 20 / 24 и порог 52 из 64 — структура для тренировки. На официальной странице DriveTest такая структура не указана; общий порог DriveTest — 80 %. Официальный экзамен может отличаться.</div>'
-      + '<table><tr><th>Раздел</th><th>Вопросов</th></tr>'
-      + E.SECTIONS.map(function (s) { return '<tr><td>' + esc(E.SEC_RU[s]) + '</td><td>' + E.QUOTAS[s] + '</td></tr>'; }).join('')
-      + '<tr><th>Всего</th><th>64</th></tr></table>'
-      + '<p>Порог модели: не менее <strong>52</strong> правильных ответов из 64 (81 %). Баллы по разделам — только для информации.</p>'
-      + '<p class="note">В пуле экзамена: знаки ' + counts.signs + ', правила ' + counts.rules + ', мотоцикл ' + counts.motorcycle + '. В экзамен попадают только вопросы с допустимым статусом проверки; статус каждого вопроса показан в разборе.</p>';
+      + storageBannerHtml()
+      + '<div class="banner info"><strong>Независимая тренировочная модель.</strong> Разбивка 20 / 20 / 24 и порог 52 из 64 (81.3%) — учебная модель тренажёра. Официальная страница DriveTest указывает общий проходной порог 80% и компьютерный тест на 20 языках (включая русский; уточняйте наличие в конкретном центре DriveTest), но не публикует точное число вопросов по разделам.</div>'
+      + '<div class="table-wrap"><table><tr><th>Раздел</th><th>Вопросов</th><th>Строгая цель (≥ 80%)</th></tr>'
+      + E.SECTIONS.map(function (s) {
+          return '<tr><td>' + esc(E.SEC_RU[s]) + '</td><td>' + E.QUOTAS[s] + '</td><td>' + E.STRICT_TARGETS[s] + ' из ' + E.QUOTAS[s] + '</td></tr>';
+        }).join('')
+      + '<tr><th>Всего</th><th>64</th><th>52 из 64 (81.3%)</th></tr></table></div>'
+      + '<label class="toggle-row"><input type="checkbox" data-e64="strict" ' + (strictTarget ? 'checked' : '') + '>'
+      + '<span><strong>Строгая тренировочная цель по разделам</strong><br><span class="note" style="margin:0">Требовать не менее 80% в каждом из трёх разделов (16/20, 16/20, 20/24), а не только общий балл 52/64. Это рекомендация для уверенной подготовки, а не официальное правило DriveTest.</span></span></label>'
+      + '<p class="note">Допущено в пул v6.6.1: знаки ' + counts.signs + ', правила ' + counts.rules + ', мотоцикл ' + counts.motorcycle + ' (всего ' + pool.length + ' проверенных вопросов; без повторов концепций и не более 2 знаков одного семейства).</p>';
     if (msg) html += '<div class="banner warn">' + esc(msg) + '</div>';
     var notice = (st.status === 'none' || st.status === 'ok') ? lastStatus : st;
     lastStatus = null;
@@ -360,12 +473,25 @@
       var sf = E.shortfall(an);
       html += '<div class="banner warn"><strong>Недостаточно вопросов для сборки экзамена.</strong> ' + esc(sf.reason) + '</div>';
     } else {
-      if (sess && !sess.submitted) html += '<button class="btn primary" data-e64="resume">Продолжить незавершённую</button> ';
-      if (sess && sess.submitted) html += '<button class="btn" data-e64="review">Показать результат последней симуляции</button> ';
-      html += '<button class="btn primary" data-e64="new">' + (sess && !sess.submitted ? 'Начать новую' : 'Начать симуляцию') + '</button>';
+      html += '<div class="toolbar" style="margin-top:14px">';
+      if (sess && !sess.submitted) {
+        var ansCount = Object.keys(sess.answers || {}).length;
+        html += '<button class="btn primary" data-e64="resume">Продолжить (вопрос ' + (sess.cursor + 1) + ' из 64 · отвечено ' + ansCount + ')</button>';
+      }
+      if (sess && sess.submitted) html += '<button class="btn primary" data-e64="review">Показать результат последней симуляции</button>';
+      html += '<button class="btn ' + (sess && !sess.submitted ? '' : 'primary') + '" data-e64="new">' + (sess && !sess.submitted ? 'Начать новую симуляцию' : 'Начать симуляцию 64') + '</button>';
+      html += '</div>';
     }
     html += '</div>';
     stage().innerHTML = html;
+  }
+
+  function centerStrip() {
+    var strip = document.querySelector('#stage .exam-strip');
+    var cur = strip && strip.querySelector('.cur');
+    if (strip && cur) {
+      strip.scrollLeft = Math.max(0, cur.offsetLeft - (strip.clientWidth - cur.offsetWidth) / 2);
+    }
   }
 
   function renderExam() {
@@ -374,27 +500,42 @@
     active = true; view = 'exam';
     var n = E.TOTAL, idx = Math.min(Math.max(0, ex.cursor), n - 1), id = ex.order[idx], q = byId[id], sec = ex.sectionOf[id];
     var answered = Object.keys(ex.answers).length, sel = ex.answers[id];
-    var grid = ex.order.map(function (x, i) {
-      var cls = (ex.answers[x] !== undefined ? 'answered ' : '') + (i === idx ? 'cur' : '');
-      return '<button class="' + cls.trim() + '" data-e64="goto" data-v="' + i + '" aria-label="Вопрос ' + (i + 1) + '">' + (i + 1) + '</button>';
+    var stripBtns = ex.order.map(function (x, i) {
+      var isAns = ex.answers[x] !== undefined;
+      var cls = (isAns ? 'answered ' : '') + (i === idx ? 'cur' : '');
+      return '<button type="button" class="' + cls.trim() + '" data-e64="goto" data-v="' + i + '" aria-current="' + (i === idx ? 'step' : 'false') + '" aria-label="Вопрос ' + (i + 1) + (isAns ? ', есть ответ' : ', без ответа') + '">' + (i + 1) + '</button>';
     }).join('');
-    var img = q.signId ? '<div class="signbox"><img src="assets/signs/' + esc(q.signId) + '.jpg" alt="Дорожный знак из вопроса"></div>' : '';
+    var img = (q.signId && !q.hideSignImage) ? '<div class="signbox"><img src="assets/signs/' + esc(q.signId) + '.jpg" alt="Дорожный знак из вопроса"></div>' : '';
     var opts = ex.perms[id].map(function (orig, d) {
-      return '<button class="opt ' + (sel === d ? 'selected' : '') + '" aria-pressed="' + (sel===d) + '" data-e64="pick" data-v="' + d + '"><span class="letter">' + 'ABCD'.charAt(d) + '</span><span>' + esc(q.options[orig]) + '</span></button>';
+      return '<button type="button" class="opt ' + (sel === d ? 'selected' : '') + '" aria-pressed="' + (sel === d) + '" data-e64="pick" data-v="' + d + '"><span class="letter">' + 'ABCD'.charAt(d) + '</span><span>' + esc(q.options[orig]) + '</span></button>';
     }).join('');
     stage().innerHTML = '<div class="card" data-e64="root">'
-      + '<div class="meta"><span>Вопрос ' + (idx + 1) + ' из 64</span><span class="badge">' + esc(E.SEC_RU[sec]) + '</span><span>Отвечено: ' + answered + ' из 64</span></div>'
+      + storageBannerHtml()
+      + '<div class="meta"><span><strong>Вопрос ' + (idx + 1) + ' из 64</strong></span><span class="badge">' + esc(E.SEC_RU[sec]) + '</span><span>Отвечено: ' + answered + ' из 64</span><span>Без ответа: ' + (n - answered) + '</span></div>'
       + '<div class="progress"><div style="width:' + Math.round(100 * answered / n) + '%"></div></div>'
       + '<div class="q">' + esc(q.q) + '</div>' + img + opts
-
-      + '<div class="row e64-nav"><button class="btn" data-e64="prev" ' + (idx === 0 ? 'disabled' : '') + '>← Назад</button>'
-      + '<button class="btn" data-e64="home">На главную</button>'
-      + '<button class="btn" data-e64="skip">К пропущенному</button>' 
-      + '<button class="btn primary" data-e64="submit">Отправить тест</button>'
-      + '<button class="btn" data-e64="next" ' + (idx >= n - 1 ? 'disabled' : '') + '>Далее →</button></div>'
-      + '<details class="jump"><summary>Номера вопросов · ' + (n-answered) + ' без ответа</summary><div class="grid">' + grid + '</div></details>'
-      + (ex.previousBank?'<p class="note">Попытка перенесена из 6.4. Некоторые формулировки уточнены. Перепроверьте ответы.</p>':'')
-      + '<p class="note">Не отвечено: ' + (n - answered) + '. Ответы можно менять до отправки. Правильные ответы не показываются до отправки. Прогресс сохраняется автоматически.</p></div>';
+      + '<div class="exam-nav">'
+      + '<button type="button" class="btn" data-e64="prev" ' + (idx === 0 ? 'disabled' : '') + '>← Назад</button>'
+      + (idx < n - 1
+          ? '<button type="button" class="btn primary" data-e64="next">Далее →</button>'
+          : '<button type="button" class="btn primary" data-e64="skip">Проверить пропущенные</button>')
+      + '</div>'
+      + '<div class="exam-strip-wrap"><div class="exam-strip" role="group" aria-label="Быстрый переход по номерам вопросов">' + stripBtns + '</div></div>'
+      + '<div class="exam-tools">'
+      + '  <div class="exam-tools-left">'
+      + '    <form class="jump-form" id="e64Jump"><input class="jump-input" id="e64Num" type="number" inputmode="numeric" min="1" max="64" placeholder="№" aria-label="Номер вопроса" required><button type="submit" class="btn">Перейти</button></form>'
+      + '    <button type="button" class="btn" data-e64="skip">К пропущенному</button>'
+      + '  </div>'
+      + '  <div class="exam-tools-right">'
+      + '    <button type="button" class="btn subtle" data-e64="home">На главную</button>'
+      + '    <button type="button" class="btn subtle" data-e64="new">Начать заново</button>'
+      + '    <button type="button" class="btn danger" data-e64="submit">Отправить тест</button>'
+      + '  </div>'
+      + '</div>'
+      + '<details class="jump"><summary>Все 64 номера сеткой · без ответа: ' + (n - answered) + '</summary><div class="grid">' + stripBtns + '</div></details>'
+      + '<p class="note">Ответы можно менять до отправки. Правильные ответы и разбор откроются после отправки. Клавиши: 1–4 — выбор ответа, ← / → — переход.</p>'
+      + '</div>';
+    centerStrip();
   }
 
   function renderReview() {
@@ -403,69 +544,172 @@
     active = true; view = 'review';
     var sc = E.score(ex, Q);
     if (window.M1Progress) window.M1Progress.recordExam64(ex, sc);
-    var secRows = E.SECTIONS.map(function (s) { return '<tr><td>' + esc(E.SEC_RU[s]) + '</td><td>' + sc.bySection[s] + ' из ' + E.QUOTAS[s] + '</td></tr>'; }).join('');
-    var items = ex.order.map(function (id, i) {
-      var q = byId[id], a = ex.answers[id], ok = sc.rows[i].ok;
-      var userTxt = (a === undefined) ? 'не отвечено' : q.options[ex.perms[id][a]];
-      return '<div class="card" style="margin-top:12px"><div class="meta"><span>' + (i + 1) + '. ' + esc(E.SEC_RU[ex.sectionOf[id]]) + '</span><span class="badge">' + (ok ? 'верно' : 'неверно') + '</span></div>'
-        + (q.signId ? '<div class="signbox"><img src="assets/signs/' + esc(q.signId) + '.jpg" alt="Дорожный знак"></div>' : '')
-        + '<div class="q">' + esc(q.q) + '</div><p>Ваш ответ: ' + esc(userTxt) + '</p>'
-        + '<div class="opt correct"><span class="letter">✓</span><span>Правильный ответ: ' + esc(q.options[q.correct]) + '</span></div>'
-        + '<div class="expl">' + esc(q.explanation) + '</div><div class="src">Источник: ' + esc(q.source) + ' · ID: ' + esc(id) + '</div><div class="src">Статус проверки: ' + esc(E.statusLabelRu(q)) + '</div></div>';
+
+    var secRows = E.SECTIONS.map(function (s) {
+      var d = sc.sectionDetails[s];
+      var badge = d.strictOk ? '<span class="badge ok">≥ 80%</span>' : '<span class="badge err">&lt; 80%</span>';
+      return '<tr><td>' + esc(E.SEC_RU[s]) + '</td><td><strong>' + d.correct + '</strong> / ' + d.total + '</td><td>' + d.wrong + '</td><td>' + d.skipped + '</td><td>' + d.percentText + '</td><td>' + badge + '</td></tr>';
     }).join('');
+
+    var weakHtml = sc.weakTopics.length
+      ? '<h3>Слабые темы и рекомендуемое повторение</h3><div class="table-wrap"><table><tr><th>Тема</th><th>Верно</th><th>Ошибок</th><th>Пропущено</th><th>Точность</th></tr>'
+        + sc.weakTopics.slice(0, 8).map(function (w) {
+            return '<tr><td>' + esc(w.topic) + '</td><td>' + w.correct + ' / ' + w.total + '</td><td>' + w.wrong + '</td><td>' + w.skipped + '</td><td>' + w.percentText + '</td></tr>';
+          }).join('')
+        + '</table></div>'
+      : '<div class="banner info">Все темы в этой симуляции пройдены без ошибок и пропусков!</div>';
+
+    var missedIds = sc.rows.filter(function (r) { return !r.ok; }).map(function (r) { return r.id; });
+    var filteredRows = sc.rows.filter(function (r) {
+      if (reviewFilter === 'wrong') return !r.ok && !r.skipped;
+      if (reviewFilter === 'skipped') return r.skipped;
+      if (reviewFilter === 'ok') return r.ok;
+      return true;
+    });
+
+    var items = filteredRows.map(function (r) {
+      var id = r.id, q = byId[id], a = ex.answers[id];
+      var userTxt = r.skipped ? 'пропущено (ответ не выбран)' : q.options[ex.perms[id][a]];
+      var statusBadge = r.ok ? '<span class="badge ok">Верно</span>' : (r.skipped ? '<span class="badge skip">Пропущено</span>' : '<span class="badge err">Неверно</span>');
+      return '<div class="card" style="margin-top:10px"><div class="meta"><span>' + r.n + '. ' + esc(E.SEC_RU[r.section]) + ' · ' + esc(r.topic) + '</span>' + statusBadge + '</div>'
+        + (q.signId ? '<div class="signbox"><img src="assets/signs/' + esc(q.signId) + '.jpg" alt="Дорожный знак"></div>' : '')
+        + '<div class="q">' + esc(q.q) + '</div>'
+        + '<p>Ваш ответ: <strong>' + esc(userTxt) + '</strong></p>'
+        + '<div class="opt correct"><span class="letter">✓</span><span>Правильный ответ: ' + esc(q.options[q.correct]) + '</span></div>'
+        + '<div class="expl">' + esc(q.explanation) + (q.misconception ? '<br><strong>Частое заблуждение:</strong> ' + esc(q.misconception) : '') + '</div>'
+        + '<div class="src">Источник: ' + esc(q.source) + ' · ID: ' + esc(id) + '</div>'
+        + '<div class="src">Статус проверки: ' + esc(E.statusLabelRu(q)) + '</div></div>';
+    }).join('');
+
+    var modelVerdict = sc.passed
+      ? '<span class="badge ok">Порог модели 52/64 (81.3%) выполнен</span>'
+      : '<span class="badge err">Порог модели 52/64 (81.3%) не выполнен</span>';
+    var strictVerdict = strictTarget
+      ? (sc.strictPassed
+          ? ' <span class="badge ok">Строгая цель по разделам выполнена</span>'
+          : ' <span class="badge err">Строгая цель по разделам НЕ выполнена</span>')
+      : '';
+
     stage().innerHTML = '<div class="card" data-e64="root"><h2>Результат: симуляция M1 — 64 вопроса</h2>'
-      + '<div class="banner warn">Тренировочная модель, не официальный экзамен.</div>'
-      + '<p>Верно: <strong>' + sc.correct + '</strong> из 64 (' + sc.percent + '%).</p>'
-      + '<p>Результат модели: <strong>' + (sc.passed ? 'порог 52 выполнен' : 'порог 52 не выполнен') + '</strong>. Баллы по разделам — информационные.</p>'
-      + '<table><tr><th>Раздел</th><th>Верно</th></tr>' + secRows + '</table>'
-      + '<div class="row"><button class="btn primary" data-e64="new">Новая симуляция</button><button class="btn" data-e64="home">На главную</button></div>'
-      + '<h3>Разбор ответов</h3>' + items + '</div>';
+      + storageBannerHtml()
+      + '<div class="banner info">Тренировочная модель (не официальный экзамен DriveTest). Официальный общий проходной порог DriveTest — 80%.</div>'
+      + '<div class="grid3">'
+      + '  <div class="stat"><span>Общий результат</span><strong>' + sc.correct + ' / 64</strong><small>' + sc.percentText + '</small></div>'
+      + '  <div class="stat"><span>Неверных ответов</span><strong>' + sc.wrong + '</strong><small>добавлены в «Ошибки»</small></div>'
+      + '  <div class="stat"><span>Пропущено</span><strong>' + sc.skipped + '</strong><small>учтены отдельно от ошибок</small></div>'
+      + '</div>'
+      + '<p>' + modelVerdict + strictVerdict + '</p>'
+      + '<h3>Результаты по разделам</h3>'
+      + '<div class="table-wrap"><table><tr><th>Раздел</th><th>Верно</th><th>Ошибок</th><th>Пропущено</th><th>Точность</th><th>Цель ≥ 80%</th></tr>' + secRows + '</table></div>'
+      + weakHtml
+      + '<div class="toolbar" style="margin-top:14px">'
+      + (missedIds.length ? '<button type="button" class="btn primary" data-e64="drill-missed">Отработать ошибки и пропуски (' + missedIds.length + ')</button>' : '')
+      + '<button type="button" class="btn ' + (missedIds.length ? '' : 'primary') + '" data-e64="new">Новая симуляция 64</button>'
+      + '<button type="button" class="btn" data-e64="home">На главную</button>'
+      + '</div>'
+      + '<h3>Разбор вопросов</h3>'
+      + '<div class="filter-pills">'
+      + '  <button type="button" class="btn ' + (reviewFilter === 'all' ? 'primary' : '') + '" data-e64="filter" data-v="all">Все (64)</button>'
+      + '  <button type="button" class="btn ' + (reviewFilter === 'wrong' ? 'primary' : '') + '" data-e64="filter" data-v="wrong">Ошибки (' + sc.wrong + ')</button>'
+      + '  <button type="button" class="btn ' + (reviewFilter === 'skipped' ? 'primary' : '') + '" data-e64="filter" data-v="skipped">Пропущено (' + sc.skipped + ')</button>'
+      + '  <button type="button" class="btn ' + (reviewFilter === 'ok' ? 'primary' : '') + '" data-e64="filter" data-v="ok">Верно (' + sc.correct + ')</button>'
+      + '</div>'
+      + (items || '<p class="note">В выбранном фильтре вопросов нет.</p>')
+      + '</div>';
   }
 
   function startNew() {
     var prev = sessionOk();
-    if (prev && !prev.submitted && !window.confirm('Начать новую симуляцию? Незавершённая сессия будет сохранена в истории как прерванная.')) return;
-    if (prev && !prev.submitted) E.addHistory(store, { date: new Date().toISOString(), abandoned: true, answered: Object.keys(prev.answers).length });
+    if (prev && !prev.submitted && !window.confirm('Начать новую симуляцию 64? Текущая незавершённая попытка (' + Object.keys(prev.answers).length + ' из 64 отвечено) будет сохранена в истории как прерванная.')) return;
+    if (prev && !prev.submitted) {
+      var abEntry = { mode: 'exam64', date: new Date().toISOString(), abandoned: true, answered: Object.keys(prev.answers).length, size: E.TOTAL, seed: prev.seed };
+      E.addHistory(store, abEntry);
+      if (window.M1Progress && window.M1Progress.recordExam64Abandoned) window.M1Progress.recordExam64Abandoned(abEntry);
+    }
     var seed = Math.floor(Math.random() * 4294967296) >>> 0;
     var gen = E.generateExam(Q, seed);
     if (!gen.ok) { renderHome(gen.error === 'INSUFFICIENT_POOL' ? 'Недостаточно вопросов: ' + gen.shortfall.reason : 'Внутренняя ошибка сборки: ' + (gen.reason || gen.error)); return; }
-    if(!save({ startedAt: Date.now(), seed: gen.seed, order: gen.order, sectionOf: gen.sectionOf, perms: gen.perms, bankFingerprint: gen.bankFingerprint, answers: {}, cursor: 0, submitted: false })) return;
+    reviewFilter = 'all';
+    if (!save({ startedAt: Date.now(), seed: gen.seed, order: gen.order, sectionOf: gen.sectionOf, perms: gen.perms, bankFingerprint: gen.bankFingerprint, answers: {}, cursor: 0, submitted: false })) return;
     renderExam();
   }
+
   function save(ex) {
-    if(E.writeSession(store,ex)) return true;
-    window.alert("Не удалось сохранить симуляцию. Проверьте свободное место и разрешения браузера.");
-    return false;
+    if (E.writeSession(store, ex)) return true;
+    storageOk = false;
+    store = memStore;
+    E.writeSession(store, ex);
+    return true;
   }
-  window.resume64=renderExam;
+
+  window.resume64 = renderExam;
+  window.renderExam64Home = renderHome;
+
   function submit() {
     var ex = sessionOk(); if (!ex) return;
-    var n = Object.keys(ex.answers).length;
-    if (!window.confirm('Отправить тест? Отвечено ' + n + ' из 64. После отправки ответы изменить нельзя.')) return;
-    ex.submitted = true; if(!save(ex)) return;
+    var n = Object.keys(ex.answers).length, un = E.TOTAL - n;
+    var msg = un > 0
+      ? 'Отправить тест? Отвечено ' + n + ' из 64 (осталось без ответа: ' + un + '). Пропущенные вопросы не засчитываются как верные, а изменить ответы после отправки нельзя.'
+      : 'Отправить тест? Вы ответили на все 64 вопроса. После отправки изменить ответы будет нельзя.';
+    if (!window.confirm(msg)) return;
+    ex.submitted = true;
+    save(ex);
     var sc = E.score(ex, Q);
-    E.addHistory(store, { date: new Date().toISOString(), abandoned: false, correct: sc.correct, passed: sc.passed, bankFingerprint: ex.bankFingerprint });
+    E.addHistory(store, { date: new Date().toISOString(), abandoned: false, correct: sc.correct, wrong: sc.wrong, skipped: sc.skipped, percent: sc.percent, passed: sc.passed, strictPassed: sc.strictPassed, bySection: sc.bySection, bankFingerprint: ex.bankFingerprint });
+    reviewFilter = 'all';
     renderReview();
   }
 
   function handle(action, v) {
-    if (action==='root') return;
+    if (action === 'root') return;
     if (action === 'new') return startNew();
     if (action === 'resume') return renderExam();
     if (action === 'review') return renderReview();
     if (action === 'home') return renderHome();
-    var ex = sessionOk(); if (!ex || ex.submitted) return renderHome();
-    if (action === 'pick') { ex.answers[ex.order[ex.cursor]] = v; save(ex); return renderExam(); }
-    if (action==='skip') {
-      for(var step=1;step<E.TOTAL;step++){
-        var i=(ex.cursor+step)%E.TOTAL;
-        if(ex.answers[ex.order[i]]===undefined) return handle('goto',i);
+    if (action === 'strict') {
+      strictTarget = !strictTarget;
+      try { store.setItem('m1trainer.v66.exam64.strict', strictTarget ? '1' : '0'); } catch (e) {}
+      return;
+    }
+    if (action === 'filter') {
+      reviewFilter = String(v || 'all');
+      return renderReview();
+    }
+    if (action === 'drill-missed') {
+      var exR = sessionOk();
+      if (exR && exR.submitted && window.M1Progress && window.M1Progress.startCustomDrill) {
+        var scR = E.score(exR, Q);
+        var ids = scR.rows.filter(function (r) { return !r.ok; }).map(function (r) { return r.id; });
+        if (ids.length) { active = false; window.M1Progress.startCustomDrill(ids); return; }
       }
-      return window.alert('Других вопросов без ответа нет.');
+      return;
+    }
+    var ex = sessionOk(); if (!ex || ex.submitted) return renderHome();
+    if (action === 'pick') {
+      var y = window.scrollY || window.pageYOffset || 0;
+      ex.answers[ex.order[ex.cursor]] = +v;
+      save(ex);
+      renderExam();
+      window.scrollTo(0, y);
+      return;
+    }
+    if (action === 'skip') {
+      for (var step = 1; step < E.TOTAL; step++) {
+        var i = (ex.cursor + step) % E.TOTAL;
+        if (ex.answers[ex.order[i]] === undefined) return handle('goto', i);
+      }
+      if (ex.answers[ex.order[ex.cursor]] === undefined) {
+        return window.alert('Остался только текущий вопрос без ответа.');
+      }
+      return window.alert('Все 64 вопроса имеют ответы. Можно нажать «Отправить тест».');
     }
     if (action === 'next') { ex.cursor = Math.min(E.TOTAL - 1, ex.cursor + 1); save(ex); return renderExam(); }
     if (action === 'prev') { ex.cursor = Math.max(0, ex.cursor - 1); save(ex); return renderExam(); }
-    if (action === 'goto') { ex.cursor = v; save(ex); return renderExam(); }
+    if (action === 'goto') {
+      var idx = +v;
+      if (Number.isInteger(idx) && idx >= 0 && idx < E.TOTAL) { ex.cursor = idx; save(ex); return renderExam(); }
+      return;
+    }
     if (action === 'submit') return submit();
   }
 
@@ -474,14 +718,39 @@
     if (nav) { if (nav.dataset.mode === 'exam64') renderHome(); else active = false; return; }
     var b = e.target.closest && e.target.closest('[data-e64]');
     if (!b || b.disabled) return;
-    handle(b.dataset.e64, +b.dataset.v);
+    if (b.tagName === 'INPUT' && b.type === 'checkbox') return;
+    handle(b.dataset.e64, b.dataset.v);
+  });
+  document.addEventListener('change', function (e) {
+    if (e.target && e.target.dataset && e.target.dataset.e64 === 'strict') {
+      strictTarget = !!e.target.checked;
+      try { store.setItem('m1trainer.v66.exam64.strict', strictTarget ? '1' : '0'); } catch (err) {}
+    }
+  });
+  document.addEventListener('submit', function (e) {
+    if (e.target && e.target.id === 'e64Jump') {
+      e.preventDefault();
+      var inp = document.getElementById('e64Num');
+      if (inp) handle('goto', Number(inp.value) - 1);
+    }
   });
   document.addEventListener('keydown', function (e) {
     if (!active || view !== 'exam' || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT')) return;
     if (/^[1-4]$/.test(e.key)) handle('pick', +e.key - 1);
     else if (e.key === 'ArrowRight') handle('next');
     else if (e.key === 'ArrowLeft') handle('prev');
   });
+
+  window.addEventListener('storage', function (e) {
+    if (!active) return;
+    if (e.key === E.KEY) {
+      if (view === 'exam') renderExam();
+      else if (view === 'review') renderReview();
+      else renderHome('Состояние симуляции 64 обновлено из другой вкладки.');
+    }
+  });
+
   try {
     var d = JSON.parse(store.getItem('m1trainer.v3') || 'null');
     if (d && d.ui && d.ui.mode === 'exam64') renderHome();

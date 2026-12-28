@@ -1,8 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 330" role="img" aria-label="Основные сигналы светофора">
-<title>Основные сигналы светофора</title>
-<rect width="600" height="330" fill="#ffffff"/>
-<rect x="60" y="30" width="110" height="200" rx="16" fill="#f2c230" stroke="#111" stroke-width="3"/>
-<circle cx="115" cy="70" r="26" fill="#d7261e" stroke="#111" stroke-width="2"/>
-<circle cx="115" cy="130" r="26" fill="#3a3f47" stroke="#111" stroke-width="2"/>
-<circle cx="115" cy="190" r="26" fill="#3a3f47" stroke="#111" stroke-width="2"/><text x="200" y="70" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="14" font-weight="normal" fill="#1b1f24" text-anchor="start">Красный: остановиться (стр. 143)</text><text x="200" y="130" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="14" font-weight="normal" fill="#1b1f24" text-anchor="start">Жёлтый: красный скоро (стр. 143)</text><text x="200" y="190" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="14" font-weight="normal" fill="#1b1f24" text-anchor="start">Зелёный: можно ехать, уступая</text><text x="200" y="208" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="13" font-weight="normal" fill="#5b6470" text-anchor="start">(стр. 142–143)</text><text x="40" y="270" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="13" font-weight="normal" fill="#1b1f24" text-anchor="start">Мигающий красный — полная остановка, дальше — когда безопасно (стр. 147).</text><text x="40" y="289" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="13" font-weight="normal" fill="#1b1f24" text-anchor="start">Мигающий жёлтый — осторожно (стр. 147).</text><text x="40" y="308" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="13" font-weight="normal" fill="#1b1f24" text-anchor="start">Схема. Фото официальных сигналов: Driver's Handbook, стр. 143–149.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 365" role="img" aria-label="Основные сигналы светофора Онтарио">
+<title>Основные сигналы светофора Онтарио</title>
+<rect width="640" height="365" fill="#ffffff"/>
+<text x="320" y="28" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="14.5" font-weight="bold" fill="#1b1f24" text-anchor="middle">Основные сигналы светофора в Онтарио</text>
+
+<rect x="44" y="48" width="102" height="198" rx="16" fill="#f2c230" stroke="#1b1f24" stroke-width="3"/>
+<circle cx="95" cy="88" r="24" fill="#dc2626" stroke="#1b1f24" stroke-width="2"/>
+<circle cx="95" cy="147" r="24" fill="#f59e0b" stroke="#1b1f24" stroke-width="2"/>
+<circle cx="95" cy="206" r="24" fill="#16a34a" stroke="#1b1f24" stroke-width="2"/>
+
+<text x="170" y="84" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="13" font-weight="bold" fill="#b42318">Красный:</text>
+<text x="170" y="102" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="12" fill="#1b1f24">полная остановка до стоп-линии / перехода (стр. 143).</text>
+
+<text x="170" y="143" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="13" font-weight="bold" fill="#b45309">Жёлтый:</text>
+<text x="170" y="161" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="12" fill="#1b1f24">скоро загорится красный — остановитесь, если безопасно.</text>
+
+<text x="170" y="202" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="13" font-weight="bold" fill="#15803d">Зелёный:</text>
+<text x="170" y="220" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="12" fill="#1b1f24">можно ехать при свободном пути, уступая пешеходам</text>
+<text x="170" y="237" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="11.5" fill="#5b6470">и встречному транспорту при поворотах (стр. 142–143).</text>
+
+<text x="32" y="280" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="11.5" fill="#1b1f24">• Мигающий красный — полная остановка (как STOP), далее когда безопасно.</text>
+<text x="32" y="300" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="11.5" fill="#1b1f24">• Мигающий жёлтый — осторожно; неработающий светофор — как all-way stop.</text>
+<text x="32" y="334" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="11" fill="#5b6470">Схема. Источник: MTO Driver’s Handbook, стр. 142–148.</text>
 </svg>

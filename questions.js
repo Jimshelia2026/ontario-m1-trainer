@@ -1,4 +1,9 @@
-// Ontario M1 Trainer v6.5
+// Ontario M1 Trainer v6.6.1 — Verified Question Bank
+window.M1_LEGACY_ID_MAP = {
+  "m1-extra-001": "m1-018",
+  "m1-201": "m1-199",
+  "m1-055": "m1-022"
+};
 window.M1_QUESTIONS = [
   {
     "id": "m1-001",
@@ -142,17 +147,17 @@ window.M1_QUESTIONS = [
     "difficulty": "easy",
     "q": "Где обычно лучше всего находиться мотоциклисту в полосе движения?",
     "options": [
-      "Строго по центру полосы, у разделительной линии",
-      "Вплотную к правой обочине",
-      "Ближе к левому или правому следу автомобильных колёс (tire track), если это безопасно",
-      "Вплотную к впереди идущему автомобилю"
+      "Строго по центру полосы, где меньше колея от автомобилей",
+      "Вплотную к правой обочине, оставляя место для попутных машин",
+      "В левом или правом следе автомобильных колёс с учётом обстановки",
+      "Как можно ближе к впереди идущему автомобилю для защиты от ветра"
     ],
     "correct": 2,
-    "explanation": "Положение выбирают с учётом видимости, сцепления, опасностей и возможности занять полосу. След автомобильного колеса (tire track) — не выбоина или глубокая колея. Нет одного всегда правильного положения для всех условий.",
+    "explanation": "Руководство MTO рекомендует выбирать левый или правый след автомобильных колёс (tire track) с учётом обзора, видимости и дорожных угроз (Motorcycle Handbook, стр. 51–52). Центр полосы обычно менее желателен, так как там скапливается масло и жидкости от автомобилей, делающие дорогу особенно скользкой в дождь. Единого «всегда верного» положения нет.",
     "misconception": "След колёс (tire track) — часть полосы, по которой обычно проходят колёса автомобиля, а не глубокая колея. Положение выбирают заново при изменении условий.",
-    "source": "Motorcycle Handbook — раздел «Lane position», стр. 51",
+    "source": "MTO Motorcycle Handbook, стр. 51–52 («Lane position»)",
     "v": 4,
-    "status": "VERIFIED",
+    "status": "CORRECTED_AND_VERIFIED",
     "verification": "проверено по тексту PDF/официальной странице (см. source); все варианты оценены",
     "examSection": "motorcycle",
     "topicL1": "position",
@@ -165,7 +170,7 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "CORRECTED_AND_VERIFIED"
   },
   {
     "id": "m1-006",
@@ -379,17 +384,17 @@ window.M1_QUESTIONS = [
     "difficulty": "medium",
     "q": "На мотоцикле со сцеплением вам нужно пересечь очень скользкое покрытие — мокрое деревянное покрытие или лёд — которое нельзя объехать. Что рекомендуется?",
     "options": [
-      "Ускориться, чтобы быстрее его проехать",
-      "Резко затормозить непосредственно на покрытии",
-      "Заранее снизить скорость; пересечь участок без торможения и резких движений; при наличии сцепления выжать его и прокатиться",
-      "Резко повернуть, чтобы объехать покрытие"
+      "Слегка ускориться, чтобы быстрее пройти скользкий участок",
+      "Плавно притормозить передним тормозом уже на самом покрытии",
+      "Заранее снизить скорость, выжать сцепление и прокатиться прямо без торможения",
+      "Понизить передачу непосредственно на покрытии для торможения двигателем"
     ],
     "correct": 2,
     "explanation": "Руководство указывает, что на мокром дереве и льду удержать мотоцикл почти невозможно. Снижайте скорость заранее, до покрытия, и не тормозите на нём. При наличии сцепления руководство советует выжать его и прокатиться: это убирает торможение двигателем с заднего колеса. Это узкая рекомендация для таких покрытий, а не общее правило езды в дождь.",
     "misconception": "Снижать скорость нужно заранее, до покрытия, а не на нём.",
-    "source": "Motorcycle Handbook, стр. 61 («Driving on dangerous surfaces»)",
+    "source": "MTO Motorcycle Handbook, стр. 61–62 («Slippery surfaces»)",
     "v": 2,
-    "status": "VERIFIED",
+    "status": "CORRECTED_AND_VERIFIED",
     "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
     "verification": "проверено по тексту руководства: Motorcycle Handbook, стр. 61 («Driving on dangerous surfaces»)",
     "option_assessments": [
@@ -409,7 +414,7 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "CORRECTED_AND_VERIFIED"
   },
   {
     "id": "m1-013",
@@ -417,17 +422,17 @@ window.M1_QUESTIONS = [
     "difficulty": "medium",
     "q": "Вы едете по неровному покрытию (выбоины, трамвайные или железнодорожные пути, разбитый асфальт). Что рекомендуется?",
     "options": [
-      "Ехать быстрее, чтобы быстрее его миновать",
-      "Снизить скорость, держать мотоцикл как можно более вертикально, избегать поворотов и слегка приподняться на подножках",
-      "Резко поворачивать, чтобы объехать неровность",
-      "Резко затормозить непосредственно на неровности"
+      "Пересекать неровность под сильным наклоном, добавляя газ",
+      "Снизить скорость, держать прямой курс и слегка привстать на подножках",
+      "Резко зажать оба тормоза непосредственно в момент наезда",
+      "Перейти на нейтральную передачу и полностью отпустить руль"
     ],
     "correct": 1,
-    "explanation": "Снижение скорости уменьшает удар. Приподнимание на подножках позволяет поглощать толчки коленями и локтями.",
+    "explanation": "На неровном покрытии (выбоины, разбитый асфальт, дорожные работы, ж/д переезды — Motorcycle Handbook, стр. 61) снижайте скорость заранее, двигайтесь прямо и слегка привстаньте на подножках, чтобы ноги и руки сработали как амортизаторы. Отдельно учтите: продольные трамвайные или ж/д рельсы (стр. 63) нужно пересекать под чётким углом не менее 45°.",
     "misconception": "Резкий руль или торможение на неровности усиливают потерю контроля.",
-    "source": "Motorcycle Handbook, стр. 61 («Tips on handling uneven surfaces»)",
+    "source": "MTO Motorcycle Handbook, стр. 61 («Uneven surfaces»), стр. 63",
     "v": 2,
-    "status": "VERIFIED",
+    "status": "CORRECTED_AND_VERIFIED",
     "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
     "verification": "проверено по тексту руководства: Motorcycle Handbook, стр. 61 («Tips on handling uneven surfaces»)",
     "option_assessments": [
@@ -447,7 +452,7 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "CORRECTED_AND_VERIFIED"
   },
   {
     "id": "m1-014",
@@ -842,9 +847,9 @@ window.M1_QUESTIONS = [
     ],
     "correct": 2,
     "explanation": "В дождь видимость снижена, поэтому важно выделяться. Руководство также советует хорошую резину, качественный шлем с визором и тёплую одежду.",
-    "source": "Motorcycle Handbook, стр. 17 («Bright colours and reflective items»)",
+    "source": "MTO Motorcycle Handbook, стр. 17 («Wear protective clothing»), стр. 64 («Driving in rain»)",
     "v": 1,
-    "status": "VERIFIED",
+    "status": "CORRECTED_AND_VERIFIED",
     "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
     "verification": "проверено по тексту руководства: Motorcycle Handbook, стр. 17 («Bright colours and reflective items»)",
     "option_assessments": [
@@ -864,7 +869,7 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "CORRECTED_AND_VERIFIED"
   },
   {
     "id": "m1-027",
@@ -872,16 +877,16 @@ window.M1_QUESTIONS = [
     "difficulty": "easy",
     "q": "Какой шлем нужен на дорожном экзамене Level One?",
     "options": [
-      "Одобренный шлем, соответствующий Регламенту 610 Закона о дорожном движении (Highway Traffic Act)",
-      "Любой шлем с защитным козырьком",
-      "Велосипедный шлем",
-      "Шлем без маркировки соответствия"
+      "Одобренный мотошлем стандарта, признанного в Онтарио, с застёгнутым ремнём",
+      "Любой прочный спортивный или велосипедный шлем с козырьком",
+      "Любой закрытый шлем без обязательного требования к сертификации",
+      "Шлем необязателен при скорости экзамена не выше 50 км/ч"
     ],
     "correct": 0,
-    "explanation": "Для экзамена нужен одобренный мотоциклетный шлем, соответствующий Регламенту 610 Закона о дорожном движении (Highway Traffic Act).",
-    "source": "Motorcycle Handbook, стр. 7 (Checklist: Level One road test)",
+    "explanation": "На дорожном экзамене Level One (как и на дорогах Онтарио по HTA s. 104 и Reg. 610) требуется сертифицированный мотоциклетный шлем (например, DOT, Snell, ECE, BSI, CSA — Motorcycle Handbook, стр. 16), плотно сидящий и с застёгнутым подбородочным ремнём. Законом предусмотрено узкое религиозное исключение (Reg. 610, s. 6 / O. Reg. 446/18) для последователей сикхизма в тюрбане старше 18 лет.",
+    "source": "MTO Motorcycle Handbook, стр. 10, 16; HTA s. 104; Reg. 610",
     "v": 1,
-    "status": "VERIFIED",
+    "status": "CORRECTED_AND_VERIFIED",
     "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
     "verification": "проверено по тексту руководства: Motorcycle Handbook, стр. 7 (Checklist: Level One road test)",
     "option_assessments": [
@@ -901,7 +906,7 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "CORRECTED_AND_VERIFIED"
   },
   {
     "id": "m1-028",
@@ -1095,7 +1100,7 @@ window.M1_QUESTIONS = [
     "id": "m1-035",
     "topic": "Органы управления",
     "difficulty": "medium",
-    "q": "Когда следует снизить скорость перед поворотом?",
+    "q": "В какой момент прохождения поворота безопаснее всего снизить скорость на мотоцикле?",
     "options": [
       "Только в середине поворота",
       "После выхода из поворота",
@@ -1106,7 +1111,7 @@ window.M1_QUESTIONS = [
     "explanation": "Руководство рекомендует снизить скорость до входа в поворот и избегать резкого торможения в наклоне.",
     "source": "Motorcycle Handbook — раздел «Turning», стр. 34",
     "v": 1,
-    "status": "VERIFIED",
+    "status": "CORRECTED_AND_VERIFIED",
     "verification": "проверено по тексту PDF/официальной странице (см. source); все варианты оценены",
     "examSection": "motorcycle",
     "topicL1": "cornering",
@@ -1119,7 +1124,7 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "CORRECTED_AND_VERIFIED"
   },
   {
     "id": "m1-036",
@@ -1157,16 +1162,16 @@ window.M1_QUESTIONS = [
     "difficulty": "medium",
     "q": "Что может произойти при слишком сильном торможении в повороте?",
     "options": [
-      "Мотоцикл автоматически выпрямится",
-      "Мотоцикл может уйти в занос",
-      "Тормозной путь всегда уменьшится",
-      "Сцепление обязательно увеличится"
+      "Сцепление шин с дорогой увеличится и поворот станет устойчивее",
+      "Возрастёт риск блокировки колёс, заноса и потери управления",
+      "Мотоцикл автоматически переключится на оптимальную передачу",
+      "Тормозной путь в наклоне всегда короче, чем на прямой"
     ],
     "correct": 1,
-    "explanation": "Руководство предупреждает о потере контроля при сильном торможении в повороте.",
-    "source": "Motorcycle Handbook — раздел «Turning», стр. 34",
-    "v": 1,
-    "status": "VERIFIED",
+    "explanation": "При наклоне мотоцикла часть сцепления шин уже расходуется на удержание траектории поворота. Резкое торможение в повороте легко приводит к срыву сцепления, блокировке колёс и заносу (Motorcycle Handbook, стр. 35, 73). Скорость нужно снижать заранее, до входа в поворот.",
+    "source": "MTO Motorcycle Handbook, стр. 35, 73",
+    "v": 2,
+    "status": "CORRECTED_AND_VERIFIED",
     "verification": "проверено по тексту PDF/официальной странице (см. source); все варианты оценены",
     "examSection": "motorcycle",
     "topicL1": "cornering",
@@ -1179,7 +1184,7 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "CORRECTED_AND_VERIFIED"
   },
   {
     "id": "m1-038",
@@ -1619,36 +1624,6 @@ window.M1_QUESTIONS = [
     "topicL2": "single-file",
     "topicL3": "curves-and-ramps",
     "conceptId": "group.single-file.curves-and-ramps",
-    "signId": "",
-    "signFamily": "",
-    "licensingTag": false,
-    "examEligible": true,
-    "studyEligible": true,
-    "needsReview": false,
-    "verificationStatus": "VERIFIED"
-  },
-  {
-    "id": "m1-055",
-    "topic": "Движение группой",
-    "difficulty": "medium",
-    "q": "Как выполнять обгон при движении в группе?",
-    "options": [
-      "Все одновременно",
-      "Двое бок о бок",
-      "Не проверяя встречную полосу",
-      "Каждый мотоциклист обгоняет отдельно, когда безопасно"
-    ],
-    "correct": 3,
-    "explanation": "Группа не обгоняет одновременно: каждый мотоциклист выполняет обгон отдельно, когда это безопасно. Сначала обгоняет ведущий, затем следующий после безопасного момента.",
-    "source": "Motorcycle Handbook — раздел «Driving in a group», стр. 68",
-    "v": 2,
-    "status": "VERIFIED",
-    "verification": "проверено по тексту PDF/официальной странице (см. source); все варианты оценены",
-    "examSection": "motorcycle",
-    "topicL1": "group",
-    "topicL2": "overtake",
-    "topicL3": "one-at-a-time",
-    "conceptId": "group.overtake.one-at-a-time",
     "signId": "",
     "signFamily": "",
     "licensingTag": false,
@@ -2206,10 +2181,11 @@ window.M1_QUESTIONS = [
     "conceptId": "sign.key-stop",
     "signFamily": "stop-yield",
     "licensingTag": false,
-    "examEligible": true,
+    "examEligible": false,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "hideSignImage": true
   },
   {
     "id": "m1-082",
@@ -2242,10 +2218,11 @@ window.M1_QUESTIONS = [
     "conceptId": "sign.key-yield",
     "signFamily": "stop-yield",
     "licensingTag": false,
-    "examEligible": true,
+    "examEligible": false,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "hideSignImage": true
   },
   {
     "id": "m1-083",
@@ -2297,7 +2274,7 @@ window.M1_QUESTIONS = [
     ],
     "correct": 2,
     "explanation": "Большинство предупреждающих знаков имеют форму ромба и жёлтый фон.",
-    "source": "Driver’s Handbook — раздел «Warning signs», стр. 127",
+    "source": "MTO Driver’s Handbook — раздел «Warning signs», стр. 126–127",
     "v": 1,
     "status": "VERIFIED",
     "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
@@ -2729,43 +2706,6 @@ window.M1_QUESTIONS = [
     "verificationStatus": "VERIFIED"
   },
   {
-    "id": "m1-extra-001",
-    "topic": "Лицензия M1",
-    "difficulty": "easy",
-    "q": "Через какой минимальный срок после получения M1 можно сдавать стандартный дорожный тест Level One в DriveTest (не оценку в рамках одобренного курса)?",
-    "options": [
-      "После как минимум 60 дней",
-      "В день получения M1",
-      "Через 7 дней",
-      "Только через 2 года"
-    ],
-    "correct": 0,
-    "explanation": "Стандартный дорожный тест DriveTest первого уровня — после минимум 60 дней M1. Оценка в рамках одобренного курса может пройти раньше, но переход на M2 — не раньше 60 дней. Сертификат курса действует шесть месяцев.",
-    "source": "Motorcycle Handbook, стр. 6–7; https://www.ontario.ca/page/get-motorcycle-licence",
-    "v": 2,
-    "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "verification": "проверено по тексту руководства: Motorcycle Handbook, стр. 6 (минимум 60 дней на Level One)",
-    "option_assessments": [
-      "ВЕРНО: минимум 60 дней на Level One (стр. 6).",
-      "НЕВЕРНО: в день получения M1 — срок не выдержан (стр. 6).",
-      "НЕВЕРНО: 7 дней меньше минимума (стр. 6).",
-      "НЕВЕРНО: два года не указаны (стр. 6)."
-    ],
-    "examSection": "rules",
-    "topicL1": "licensing",
-    "topicL2": "m1-process",
-    "topicL3": "60-days-before-test",
-    "conceptId": "licensing.m1.60-days-before-test",
-    "signId": "",
-    "signFamily": "",
-    "licensingTag": true,
-    "examEligible": false,
-    "studyEligible": true,
-    "needsReview": false,
-    "verificationStatus": "VERIFIED"
-  },
-  {
     "id": "m1-extra-003",
     "topic": "Экипировка",
     "difficulty": "easy",
@@ -3176,18 +3116,18 @@ window.M1_QUESTIONS = [
     "id": "m1-extra-021",
     "topic": "Большой транспорт",
     "difficulty": "easy",
-    "q": "Чего следует избегать рядом с грузовиком, готовящим правый поворот?",
+    "q": "Какого манёвра следует избегать рядом с грузовиком, выполняющим правый поворот?",
     "options": [
-      "Протискивания справа",
-      "Увеличения безопасной дистанции",
-      "Наблюдения за сигналами",
-      "Выбора безопасного положения"
+      "Выезда в освободившееся пространство справа между грузовиком и бордюром",
+      "Ожидания позади грузовика, пока прицеп полностью не освободит полосу",
+      "Увеличения дистанции и наблюдения за сигналами поворота",
+      "Снижения скорости и готовности остановиться заранее"
     ],
     "correct": 0,
-    "explanation": "Протискивания справа. Источник: Motorcycle Handbook, стр. 49–50.",
-    "source": "Motorcycle Handbook, стр. 49 («right turn» грузовика)",
+    "explanation": "Для правого поворота длинный грузовик сначала может сместиться левее, создавая обманчивый зазор справа, а затем прицеп смещается обратно к правому бордюру и может зажать мотоциклиста. Держитесь позади, пока грузовик полностью не завершит поворот (Motorcycle Handbook, стр. 49, «Wide turns»).",
+    "source": "MTO Motorcycle Handbook, стр. 49 («Wide turns»)",
     "v": 1,
-    "status": "VERIFIED",
+    "status": "CORRECTED_AND_VERIFIED",
     "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
     "verification": "проверено по тексту руководства: Motorcycle Handbook, стр. 49 («right turn» грузовика)",
     "option_assessments": [
@@ -3207,7 +3147,7 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "CORRECTED_AND_VERIFIED"
   },
   {
     "id": "m1-106",
@@ -3315,10 +3255,11 @@ window.M1_QUESTIONS = [
     "conceptId": "sign.key-stop",
     "signFamily": "stop-yield",
     "licensingTag": false,
-    "examEligible": true,
+    "examEligible": false,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "hideSignImage": true
   },
   {
     "id": "m1-109",
@@ -3426,10 +3367,11 @@ window.M1_QUESTIONS = [
     "conceptId": "sign.key-school-zone",
     "signFamily": "school",
     "licensingTag": false,
-    "examEligible": true,
+    "examEligible": false,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "hideSignImage": true
   },
   {
     "id": "m1-112",
@@ -3474,17 +3416,17 @@ window.M1_QUESTIONS = [
     "difficulty": "medium",
     "q": "Как следует действовать при этом дорожном знаке?",
     "options": [
-      "Снизьте скорость, посмотрите в обе стороны на поезда и будьте готовы остановиться.",
-      "Снизьте скорость, ведите машину особенно осторожно и следите за детьми.",
-      "Пропустите транспорт в перекрёстке или рядом с ним. При необходимости остановитесь и двигайтесь только при свободной дороге.",
-      "Полностью остановитесь перед стоп-линией; если её нет — перед обозначенным или необозначенным пешеходным переходом; если перехода нет — у края тротуара; если нет тротуара — у края перекрёстка. Продолжайте только когда это разрешено и безопасно."
+      "Снизьте скорость и посмотрите в обе стороны, чтобы убедиться в отсутствии поездов",
+      "Снизьте скорость в школьной зоне и внимательно следите за детьми",
+      "Уступите дорогу транспорту на перекрёстке или вблизи него; при необходимости остановитесь",
+      "Остановитесь полностью у стоп-линии и продолжайте движение, только когда путь свободен"
     ],
     "correct": 2,
-    "explanation": "Пропустите транспорт в перекрёстке или рядом с ним. При необходимости остановитесь и двигайтесь только при свободной дороге. Треугольник белого цвета с красной каймой, вершиной вниз.",
+    "explanation": "Знак «Уступите дорогу» (Yield) обязывает пропустить транспорт на перекрёстке или вблизи него. Если путь занят — остановитесь и дождитесь безопасного момента для продолжения движения (Driver’s Handbook, стр. 118).",
     "source": "Driver's Handbook, «Traffic signs», стр. 118",
     "v": 4,
     "signId": "key-yield",
-    "status": "VERIFIED",
+    "status": "CORRECTED_AND_VERIFIED",
     "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
     "option_assessments": [
       "НЕВЕРНО: значение другого знака — «Железнодорожный переезд (знак X)» (стр. 118).",
@@ -3503,7 +3445,7 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "CORRECTED_AND_VERIFIED"
   },
   {
     "id": "m1-114",
@@ -3537,10 +3479,11 @@ window.M1_QUESTIONS = [
     "conceptId": "sign.key-yield",
     "signFamily": "stop-yield",
     "licensingTag": false,
-    "examEligible": true,
+    "examEligible": false,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "hideSignImage": true
   },
   {
     "id": "m1-115",
@@ -3555,7 +3498,7 @@ window.M1_QUESTIONS = [
     ],
     "correct": 2,
     "explanation": "Этот крест обозначает сам железнодорожный переезд. Жёлтый ромб предупреждает о переезде заранее.",
-    "source": "MTO Driver’s Handbook, стр. 119",
+    "source": "MTO Driver’s Handbook, «Traffic signs», стр. 118",
     "v": 5,
     "signId": "key-railway-crossing-x",
     "status": "VERIFIED",
@@ -3585,17 +3528,17 @@ window.M1_QUESTIONS = [
     "difficulty": "medium",
     "q": "Как следует действовать при этом дорожном знаке?",
     "options": [
-      "Полностью остановитесь перед стоп-линией; если её нет — перед обозначенным или необозначенным пешеходным переходом; если перехода нет — у края тротуара; если нет тротуара — у края перекрёстка. Продолжайте только когда это разрешено и безопасно.",
-      "Пропустите транспорт в перекрёстке или рядом с ним. При необходимости остановитесь и двигайтесь только при свободной дороге.",
-      "Снизьте скорость, ведите машину особенно осторожно и следите за детьми.",
-      "Снизьте скорость, посмотрите в обе стороны на поезда и будьте готовы остановиться."
+      "Снизьте скорость в школьной зоне и внимательно следите за детьми",
+      "Уступите дорогу транспорту на перекрёстке или вблизи него",
+      "Остановитесь полностью перед стоп-линией и проверьте все направления",
+      "Будьте готовы остановиться; снизьте скорость и посмотрите в обе стороны, нет ли поездов"
     ],
     "correct": 3,
-    "explanation": "Снизьте скорость, посмотрите в обе стороны на поезда и будьте готовы остановиться. Знак в форме буквы X, белый с красным контуром.",
-    "source": "MTO Driver’s Handbook, стр. 119, 57–59",
+    "explanation": "При приближении к железнодорожному переезду (знак X) снизьте скорость, прислушайтесь и посмотрите в обе стороны, чтобы убедиться в отсутствии поездов; при приближении поезда остановитесь минимум за 5 м от ближайшего рельса или шлагбаума.",
+    "source": "MTO Driver’s Handbook, стр. 57–58, 118",
     "v": 5,
     "signId": "key-railway-crossing-x",
-    "status": "VERIFIED",
+    "status": "CORRECTED_AND_VERIFIED",
     "quarantine_reason": "реакция водителя сформулирована составителем и не подтверждена дословно в руководстве",
     "option_assessments": [
       "НЕВЕРНО: полная остановка у стоп-линии — значение знака STOP (стр. 118).",
@@ -3614,7 +3557,7 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "CORRECTED_AND_VERIFIED"
   },
   {
     "id": "m1-117",
@@ -3648,10 +3591,11 @@ window.M1_QUESTIONS = [
     "conceptId": "sign.key-railway-crossing-x",
     "signFamily": "railway",
     "licensingTag": false,
-    "examEligible": true,
+    "examEligible": false,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "hideSignImage": true
   },
   {
     "id": "m1-118",
@@ -3757,10 +3701,11 @@ window.M1_QUESTIONS = [
     "conceptId": "sign.reg-snowmobiles-permitted",
     "signFamily": "community-permission",
     "licensingTag": false,
-    "examEligible": true,
+    "examEligible": false,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "hideSignImage": true
   },
   {
     "id": "m1-121",
@@ -3868,10 +3813,11 @@ window.M1_QUESTIONS = [
     "conceptId": "sign.reg-do-not-enter",
     "signFamily": "prohibited-manoeuvre",
     "licensingTag": false,
-    "examEligible": true,
+    "examEligible": false,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "hideSignImage": true
   },
   {
     "id": "m1-124",
@@ -3885,11 +3831,11 @@ window.M1_QUESTIONS = [
       "Медленный транспорт на многополосной дороге держится правее"
     ],
     "correct": 0,
-    "explanation": "На этом перекрёстке поворот налево запрещён. Красный круг с изображением поворота налево.",
+    "explanation": "На этом перекрёстке поворот налево запрещён. В Онтарио перечёркнутый диагональной линией красный круг означает запрет изображённого действия (Driver’s Handbook, стр. 119–120).",
     "source": "Driver's Handbook, «Regulatory signs», стр. 120",
     "v": 4,
     "signId": "reg-no-left-turn",
-    "status": "VERIFIED",
+    "status": "CORRECTED_AND_VERIFIED",
     "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
     "option_assessments": [
       "ВЕРНО: значение/название знака «Поворот налево запрещён» (стр. 120, сверено по тексту руководства).",
@@ -3908,7 +3854,7 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "CORRECTED_AND_VERIFIED"
   },
   {
     "id": "m1-125",
@@ -3996,11 +3942,11 @@ window.M1_QUESTIONS = [
       "На этом перекрёстке проезд прямо запрещён"
     ],
     "correct": 3,
-    "explanation": "На этом перекрёстке проезд прямо запрещён. Красный круг с изображением движения прямо.",
+    "explanation": "Проезд прямо через этот перекрёсток запрещён. Перечёркнутый диагональной чертой красный круг в Онтарио означает, что показанное действие не разрешено (Driver’s Handbook, стр. 119–120).",
     "source": "Driver's Handbook, «Regulatory signs», стр. 120",
     "v": 4,
     "signId": "reg-no-straight-through",
-    "status": "VERIFIED",
+    "status": "CORRECTED_AND_VERIFIED",
     "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
     "option_assessments": [
       "НЕВЕРНО: значение другого знака — «Зона посадки в школьный автобус» (стр. 126).",
@@ -4019,7 +3965,7 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "CORRECTED_AND_VERIFIED"
   },
   {
     "id": "m1-128",
@@ -4062,7 +4008,7 @@ window.M1_QUESTIONS = [
     "id": "m1-129",
     "topic": "Дорожные знаки",
     "difficulty": "medium",
-    "q": "Какой знак соответствует описанию: Красный круг с изображением движения прямо.",
+    "q": "Какой дорожный знак Онтарио изображает стрелку прямо внутри перечёркнутого красного круга?",
     "options": [
       "Проезд прямо через перекрёсток запрещён",
       "Зона посадки в школьный автобус",
@@ -4074,7 +4020,7 @@ window.M1_QUESTIONS = [
     "source": "Driver's Handbook, «Regulatory signs», стр. 120",
     "v": 3,
     "signId": "reg-no-straight-through",
-    "status": "VERIFIED",
+    "status": "CORRECTED_AND_VERIFIED",
     "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
     "option_assessments": [
       "ВЕРНО: значение/название знака «Проезд прямо через перекрёсток запрещён» (стр. 120, сверено по тексту руководства).",
@@ -4090,10 +4036,11 @@ window.M1_QUESTIONS = [
     "conceptId": "sign.reg-no-straight-through",
     "signFamily": "prohibited-manoeuvre",
     "licensingTag": false,
-    "examEligible": true,
+    "examEligible": false,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "CORRECTED_AND_VERIFIED",
+    "hideSignImage": true
   },
   {
     "id": "m1-130",
@@ -4107,11 +4054,11 @@ window.M1_QUESTIONS = [
       "Въезд запрещён"
     ],
     "correct": 2,
-    "explanation": "Разворот запрещён. Красный круг с изображением разворота.",
+    "explanation": "Разворот запрещён. Перечёркнутый диагональной линией красный круг указывает на запрет изображённого манёвра (Driver’s Handbook, стр. 119, 121).",
     "source": "Driver's Handbook, «Regulatory signs», стр. 121",
     "v": 4,
     "signId": "reg-no-u-turn",
-    "status": "VERIFIED",
+    "status": "CORRECTED_AND_VERIFIED",
     "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
     "option_assessments": [
       "НЕВЕРНО: значение другого знака — «Поворот налево запрещён» (стр. 120).",
@@ -4130,7 +4077,7 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "CORRECTED_AND_VERIFIED"
   },
   {
     "id": "m1-131",
@@ -4173,7 +4120,7 @@ window.M1_QUESTIONS = [
     "id": "m1-132",
     "topic": "Дорожные знаки",
     "difficulty": "medium",
-    "q": "Какой знак соответствует описанию: Красный круг с изображением разворота.",
+    "q": "Какой дорожный знак Онтарио изображает стрелку разворота внутри перечёркнутого красного круга?",
     "options": [
       "Медленный транспорт держится правее",
       "Разворот запрещён",
@@ -4185,7 +4132,7 @@ window.M1_QUESTIONS = [
     "source": "Driver's Handbook, «Regulatory signs», стр. 121",
     "v": 3,
     "signId": "reg-no-u-turn",
-    "status": "VERIFIED",
+    "status": "CORRECTED_AND_VERIFIED",
     "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
     "option_assessments": [
       "НЕВЕРНО: значение другого знака — «Медленный транспорт держится правее» (стр. 122).",
@@ -4201,10 +4148,11 @@ window.M1_QUESTIONS = [
     "conceptId": "sign.reg-no-u-turn",
     "signFamily": "prohibited-manoeuvre",
     "licensingTag": false,
-    "examEligible": true,
+    "examEligible": false,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "CORRECTED_AND_VERIFIED",
+    "hideSignImage": true
   },
   {
     "id": "m1-133",
@@ -4284,7 +4232,7 @@ window.M1_QUESTIONS = [
     "id": "m1-135",
     "topic": "Дорожные знаки",
     "difficulty": "medium",
-    "q": "Какой знак соответствует описанию: красный круг с изображением поворота направо над светофором, на котором горит красный сигнал.",
+    "q": "Какой дорожный знак Онтарио сочетает перечёркнутый красный круг со стрелкой направо и светофор с красным сигналом?",
     "options": [
       "Зона посадки в школьный автобус",
       "Правый поворот на красный сигнал запрещён",
@@ -4296,7 +4244,7 @@ window.M1_QUESTIONS = [
     "source": "Driver's Handbook, «Regulatory signs», стр. 121",
     "v": 3,
     "signId": "reg-no-right-turn-on-red",
-    "status": "VERIFIED",
+    "status": "CORRECTED_AND_VERIFIED",
     "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
     "option_assessments": [
       "НЕВЕРНО: значение другого знака — «Зона посадки в школьный автобус» (стр. 126).",
@@ -4315,7 +4263,7 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "CORRECTED_AND_VERIFIED"
   },
   {
     "id": "m1-136",
@@ -4395,7 +4343,7 @@ window.M1_QUESTIONS = [
     "id": "m1-138",
     "topic": "Дорожные знаки",
     "difficulty": "medium",
-    "q": "Какой знак соответствует описанию: красный круг с изображением поворота налево и табличкой с часами «7 AM – 9 AM, 4 PM – 6 PM, MON–FRI».",
+    "q": "Какой дорожный знак Онтарио изображает перечёркнутый красный круг со стрелкой налево и табличку с часами (7 AM–9 AM, 4 PM–6 PM, MON–FRI)?",
     "options": [
       "Зона посадки в школьный автобус",
       "Ограничение 40 км/ч в школьной зоне при мигающих жёлтых огнях",
@@ -4416,10 +4364,11 @@ window.M1_QUESTIONS = [
     "conceptId": "sign.reg-no-left-turn-times",
     "signFamily": "prohibited-manoeuvre",
     "licensingTag": false,
-    "examEligible": true,
+    "examEligible": false,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "CORRECTED_AND_VERIFIED"
+    "verificationStatus": "CORRECTED_AND_VERIFIED",
+    "hideSignImage": true
   },
   {
     "id": "m1-139",
@@ -4433,11 +4382,11 @@ window.M1_QUESTIONS = [
       "Медленный транспорт на многополосной дороге держится правее"
     ],
     "correct": 1,
-    "explanation": "Движение велосипедов по этой дороге запрещено. Красный круг с изображением велосипеда.",
+    "explanation": "Движение велосипедов на этом участке запрещено (перечёркнутый красный круг с силуэтом велосипеда). Тем не менее сохраняйте внимательность на случай нарушителей (Driver’s Handbook, стр. 119, 121).",
     "source": "Driver's Handbook, «Regulatory signs», стр. 121",
     "v": 4,
     "signId": "reg-no-bicycles",
-    "status": "VERIFIED",
+    "status": "CORRECTED_AND_VERIFIED",
     "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
     "option_assessments": [
       "НЕВЕРНО: значение другого знака — «Поворот налево запрещён» (стр. 120).",
@@ -4456,7 +4405,7 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "CORRECTED_AND_VERIFIED"
   },
   {
     "id": "m1-140",
@@ -4498,7 +4447,7 @@ window.M1_QUESTIONS = [
     "id": "m1-141",
     "topic": "Дорожные знаки",
     "difficulty": "medium",
-    "q": "Какой знак соответствует описанию: Красный круг с изображением велосипеда.",
+    "q": "Какой дорожный знак Онтарио изображает символ велосипеда внутри перечёркнутого красного круга?",
     "options": [
       "Остановка перед школьным автобусом (оба направления без разделителя)",
       "Движение велосипедов запрещено",
@@ -4510,7 +4459,7 @@ window.M1_QUESTIONS = [
     "source": "Driver's Handbook, «Regulatory signs», стр. 121",
     "v": 4,
     "signId": "reg-no-bicycles",
-    "status": "VERIFIED",
+    "status": "CORRECTED_AND_VERIFIED",
     "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
     "option_assessments": [
       "НЕВЕРНО: значение другого знака — «Остановка при мигающих сигналах школьного автобуса (в обоих направлениях)» (стр. 123).",
@@ -4526,10 +4475,11 @@ window.M1_QUESTIONS = [
     "conceptId": "sign.reg-no-bicycles",
     "signFamily": "vulnerable-users",
     "licensingTag": false,
-    "examEligible": true,
+    "examEligible": false,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "CORRECTED_AND_VERIFIED",
+    "hideSignImage": true
   },
   {
     "id": "m1-142",
@@ -4543,11 +4493,11 @@ window.M1_QUESTIONS = [
       "Движение пешеходов по этой дороге запрещено"
     ],
     "correct": 3,
-    "explanation": "Движение пешеходов по этой дороге запрещено. Красный круг с изображением пешехода.",
+    "explanation": "Движение пешеходов на этом участке запрещено. Перечёркнутый диагональной линией красный круг означает запрет изображённого действия (Driver’s Handbook, стр. 119, 121).",
     "source": "Driver's Handbook, «Regulatory signs», стр. 121",
     "v": 4,
     "signId": "reg-no-pedestrians",
-    "status": "VERIFIED",
+    "status": "CORRECTED_AND_VERIFIED",
     "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
     "option_assessments": [
       "НЕВЕРНО: значение другого знака — «Зона безопасности сообщества» (стр. 122).",
@@ -4566,7 +4516,7 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "CORRECTED_AND_VERIFIED"
   },
   {
     "id": "m1-143",
@@ -4608,7 +4558,7 @@ window.M1_QUESTIONS = [
     "id": "m1-144",
     "topic": "Дорожные знаки",
     "difficulty": "medium",
-    "q": "Какой знак соответствует описанию: Красный круг с изображением пешехода.",
+    "q": "Какой дорожный знак Онтарио изображает силуэт пешехода внутри перечёркнутого красного круга?",
     "options": [
       "Поворот налево запрещён",
       "Зона безопасности сообщества",
@@ -4620,7 +4570,7 @@ window.M1_QUESTIONS = [
     "source": "Driver's Handbook, «Regulatory signs», стр. 121",
     "v": 3,
     "signId": "reg-no-pedestrians",
-    "status": "VERIFIED",
+    "status": "CORRECTED_AND_VERIFIED",
     "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
     "option_assessments": [
       "НЕВЕРНО: значение другого знака — «Поворот налево запрещён» (стр. 120).",
@@ -4636,10 +4586,11 @@ window.M1_QUESTIONS = [
     "conceptId": "sign.reg-no-pedestrians",
     "signFamily": "vulnerable-users",
     "licensingTag": false,
-    "examEligible": true,
+    "examEligible": false,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "CORRECTED_AND_VERIFIED",
+    "hideSignImage": true
   },
   {
     "id": "m1-145",
@@ -4740,10 +4691,11 @@ window.M1_QUESTIONS = [
     "conceptId": "sign.reg-slow-traffic-keep-right",
     "signFamily": "lanes-direction",
     "licensingTag": false,
-    "examEligible": true,
+    "examEligible": false,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "CORRECTED_AND_VERIFIED"
+    "verificationStatus": "CORRECTED_AND_VERIFIED",
+    "hideSignImage": true
   },
   {
     "id": "m1-148",
@@ -4850,10 +4802,11 @@ window.M1_QUESTIONS = [
     "conceptId": "sign.reg-community-safety-zone",
     "signFamily": "community-permission",
     "licensingTag": false,
-    "examEligible": true,
+    "examEligible": false,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "hideSignImage": true
   },
   {
     "id": "m1-151",
@@ -4960,10 +4913,11 @@ window.M1_QUESTIONS = [
     "conceptId": "sign.reg-school-zone-speed-40",
     "signFamily": "school",
     "licensingTag": false,
-    "examEligible": true,
+    "examEligible": false,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "hideSignImage": true
   },
   {
     "id": "m1-154",
@@ -5145,10 +5099,11 @@ window.M1_QUESTIONS = [
     "conceptId": "sign.reg-lane-direction-arrows",
     "signFamily": "lanes-direction",
     "licensingTag": false,
-    "examEligible": true,
+    "examEligible": false,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "hideSignImage": true
   },
   {
     "id": "m1-160",
@@ -5228,7 +5183,7 @@ window.M1_QUESTIONS = [
     "id": "m1-162",
     "topic": "Дорожные знаки",
     "difficulty": "medium",
-    "q": "Какой знак соответствует описанию: чёрный прямоугольный знак с белой стрелкой.",
+    "q": "Какой знак представляет собой чёрный горизонтальный прямоугольник с одной крупной белой стрелкой вправо?",
     "options": [
       "Медленный транспорт держится правее",
       "Зона безопасности сообщества",
@@ -5236,11 +5191,11 @@ window.M1_QUESTIONS = [
       "Стрелки направления по полосам"
     ],
     "correct": 2,
-    "explanation": "Это знак Traffic may travel in one direction only: Одностороннее движение",
+    "explanation": "Это знак «One way» (Одностороннее движение): движение по этой улице разрешено только в направлении, указанном стрелкой (Driver’s Handbook, стр. 124).",
     "source": "Driver's Handbook, «Regulatory signs», стр. 124",
     "v": 3,
     "signId": "reg-one-way",
-    "status": "VERIFIED",
+    "status": "CORRECTED_AND_VERIFIED",
     "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
     "option_assessments": [
       "НЕВЕРНО: значение другого знака — «Медленный транспорт держится правее» (стр. 122).",
@@ -5256,10 +5211,11 @@ window.M1_QUESTIONS = [
     "conceptId": "sign.reg-one-way",
     "signFamily": "lanes-direction",
     "licensingTag": false,
-    "examEligible": true,
+    "examEligible": false,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "CORRECTED_AND_VERIFIED",
+    "hideSignImage": true
   },
   {
     "id": "m1-163",
@@ -5360,10 +5316,11 @@ window.M1_QUESTIONS = [
     "conceptId": "sign.reg-school-bus-loading-zone",
     "signFamily": "school",
     "licensingTag": false,
-    "examEligible": true,
+    "examEligible": false,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "CORRECTED_AND_VERIFIED"
+    "verificationStatus": "CORRECTED_AND_VERIFIED",
+    "hideSignImage": true
   },
   {
     "id": "m1-166",
@@ -5457,10 +5414,11 @@ window.M1_QUESTIONS = [
     "conceptId": "sign.reg-hov-two-or-more",
     "signFamily": "hov",
     "licensingTag": false,
-    "examEligible": true,
+    "examEligible": false,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "CORRECTED_AND_VERIFIED"
+    "verificationStatus": "CORRECTED_AND_VERIFIED",
+    "hideSignImage": true
   },
   {
     "id": "m1-169",
@@ -5568,10 +5526,11 @@ window.M1_QUESTIONS = [
     "conceptId": "sign.warn-roundabout-ahead",
     "signFamily": "junction-warning",
     "licensingTag": false,
-    "examEligible": true,
+    "examEligible": false,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "hideSignImage": true
   },
   {
     "id": "m1-172",
@@ -5678,10 +5637,11 @@ window.M1_QUESTIONS = [
     "conceptId": "sign.warn-chevron-sharp-curve",
     "signFamily": "curve-warning",
     "licensingTag": false,
-    "examEligible": true,
+    "examEligible": false,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "hideSignImage": true
   },
   {
     "id": "m1-175",
@@ -5788,10 +5748,11 @@ window.M1_QUESTIONS = [
     "conceptId": "sign.warn-bicycle-crossing",
     "signFamily": "vulnerable-users",
     "licensingTag": false,
-    "examEligible": true,
+    "examEligible": false,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "hideSignImage": true
   },
   {
     "id": "m1-178",
@@ -5899,10 +5860,11 @@ window.M1_QUESTIONS = [
     "conceptId": "sign.warn-stop-sign-ahead",
     "signFamily": "stop-yield",
     "licensingTag": false,
-    "examEligible": true,
+    "examEligible": false,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "hideSignImage": true
   },
   {
     "id": "m1-181",
@@ -6010,10 +5972,11 @@ window.M1_QUESTIONS = [
     "conceptId": "sign.warn-traffic-lights-ahead",
     "signFamily": "junction-warning",
     "licensingTag": false,
-    "examEligible": true,
+    "examEligible": false,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "hideSignImage": true
   },
   {
     "id": "m1-184",
@@ -6121,10 +6084,11 @@ window.M1_QUESTIONS = [
     "conceptId": "sign.warn-steep-hill-18",
     "signFamily": "structure-speed-grade",
     "licensingTag": false,
-    "examEligible": true,
+    "examEligible": false,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "hideSignImage": true
   },
   {
     "id": "m1-187",
@@ -6232,10 +6196,11 @@ window.M1_QUESTIONS = [
     "conceptId": "sign.warn-slippery-when-wet",
     "signFamily": "road-surface-warning",
     "licensingTag": false,
-    "examEligible": true,
+    "examEligible": false,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "hideSignImage": true
   },
   {
     "id": "m1-190",
@@ -6343,10 +6308,11 @@ window.M1_QUESTIONS = [
     "conceptId": "sign.warn-underpass-3-9m",
     "signFamily": "structure-speed-grade",
     "licensingTag": false,
-    "examEligible": true,
+    "examEligible": false,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "hideSignImage": true
   },
   {
     "id": "m1-193",
@@ -6454,10 +6420,11 @@ window.M1_QUESTIONS = [
     "conceptId": "sign.warn-bump",
     "signFamily": "road-surface-warning",
     "licensingTag": false,
-    "examEligible": true,
+    "examEligible": false,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "hideSignImage": true
   },
   {
     "id": "m1-196",
@@ -6564,10 +6531,11 @@ window.M1_QUESTIONS = [
     "conceptId": "sign.warn-deer-crossing",
     "signFamily": "wildlife-rockfall",
     "licensingTag": false,
-    "examEligible": true,
+    "examEligible": false,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "hideSignImage": true
   },
   {
     "id": "m1-199",
@@ -6631,36 +6599,6 @@ window.M1_QUESTIONS = [
       "НЕВЕРНО: значение знака низкого проезда (стр. 132)."
     ],
     "verification": "исправлено при втором проходе: дистракторы без общих формулировок; ключ сверен с текстом стр. 133",
-    "examSection": "signs",
-    "topicL1": "signs",
-    "topicL2": "structure-speed-grade",
-    "topicL3": "warn-ramp-speed-50",
-    "conceptId": "sign.warn-ramp-speed-50",
-    "signFamily": "structure-speed-grade",
-    "licensingTag": false,
-    "examEligible": true,
-    "studyEligible": true,
-    "needsReview": false,
-    "verificationStatus": "CORRECTED_AND_VERIFIED"
-  },
-  {
-    "id": "m1-201",
-    "topic": "Дорожные знаки",
-    "difficulty": "medium",
-    "q": "Что показывает эта жёлтая табличка на съезде с автомагистрали?",
-    "options": [
-      "Рекомендуемую максимальную безопасную скорость на съезде — 50 км/ч",
-      "Впереди низкий проезд (высота 3,9 м)",
-      "Покрытие скользкое в мокрую погоду",
-      "Впереди светофор"
-    ],
-    "correct": 0,
-    "explanation": "На этом съезде рекомендуется не превышать 50 км/ч. В плохих условиях снизьте скорость ещё больше. Под знаком поворота такая табличка относится к повороту.",
-    "source": "MTO Driver’s Handbook, стр. 128, 133",
-    "v": 4,
-    "signId": "warn-ramp-speed-50",
-    "status": "CORRECTED_AND_VERIFIED",
-    "verification": "исправлено и проверено по официальному источнику; варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "structure-speed-grade",
@@ -6779,10 +6717,11 @@ window.M1_QUESTIONS = [
     "conceptId": "sign.warn-pedestrians",
     "signFamily": "vulnerable-users",
     "licensingTag": false,
-    "examEligible": true,
+    "examEligible": false,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "hideSignImage": true
   },
   {
     "id": "m1-205",
@@ -6890,10 +6829,11 @@ window.M1_QUESTIONS = [
     "conceptId": "sign.warn-falling-rock",
     "signFamily": "wildlife-rockfall",
     "licensingTag": false,
-    "examEligible": true,
+    "examEligible": false,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "hideSignImage": true
   },
   {
     "id": "m1-208",
@@ -6938,10 +6878,10 @@ window.M1_QUESTIONS = [
     "difficulty": "medium",
     "q": "Что означает изображённый дорожный знак?",
     "options": [
-      "Ведите машину осторожно и следите за указаниями.",
-      "Впереди дорожные работы через 1 км.",
-      "Следуйте по маркерам объезда, пока не вернётесь на обычный маршрут.",
-      "Будьте внимательны: на дороге работают люди."
+      "Начало зоны дорожных работ непосредственно за знаком",
+      "Впереди дорожные работы через 1 км",
+      "Впереди работает регулировщик с жезлом STOP",
+      "Впереди участок с фрезерованным покрытием"
     ],
     "correct": 1,
     "explanation": "Заранее снизьте скорость и приготовьтесь к изменению движения. Оранжевый фон: временный знак.",
@@ -6999,10 +6939,11 @@ window.M1_QUESTIONS = [
     "conceptId": "sign.tmp-construction-1km",
     "signFamily": "temporary-works",
     "licensingTag": false,
-    "examEligible": true,
+    "examEligible": false,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "hideSignImage": true
   },
   {
     "id": "m1-211",
@@ -7109,10 +7050,11 @@ window.M1_QUESTIONS = [
     "conceptId": "sign.tmp-road-work-ahead",
     "signFamily": "temporary-works",
     "licensingTag": false,
-    "examEligible": true,
+    "examEligible": false,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "hideSignImage": true
   },
   {
     "id": "m1-214",
@@ -7219,10 +7161,11 @@ window.M1_QUESTIONS = [
     "conceptId": "sign.tmp-survey-crew",
     "signFamily": "temporary-works",
     "licensingTag": false,
-    "examEligible": true,
+    "examEligible": false,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "hideSignImage": true
   },
   {
     "id": "m1-217",
@@ -7330,10 +7273,11 @@ window.M1_QUESTIONS = [
     "conceptId": "sign.tmp-traffic-control-person",
     "signFamily": "temporary-works",
     "licensingTag": false,
-    "examEligible": true,
+    "examEligible": false,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "hideSignImage": true
   },
   {
     "id": "m1-220",
@@ -7441,10 +7385,11 @@ window.M1_QUESTIONS = [
     "conceptId": "sign.tmp-construction-zone-begins",
     "signFamily": "temporary-works",
     "licensingTag": false,
-    "examEligible": true,
+    "examEligible": false,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "hideSignImage": true
   },
   {
     "id": "m1-223",
@@ -7545,10 +7490,11 @@ window.M1_QUESTIONS = [
     "conceptId": "sign.tmp-milled-pavement",
     "signFamily": "temporary-works",
     "licensingTag": false,
-    "examEligible": true,
+    "examEligible": false,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "CORRECTED_AND_VERIFIED"
+    "verificationStatus": "CORRECTED_AND_VERIFIED",
+    "hideSignImage": true
   },
   {
     "id": "m1-226",
@@ -7656,10 +7602,11 @@ window.M1_QUESTIONS = [
     "conceptId": "sign.tmp-follow-detour",
     "signFamily": "temporary-works",
     "licensingTag": false,
-    "examEligible": true,
+    "examEligible": false,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "hideSignImage": true
   },
   {
     "id": "m1-229",
@@ -7760,10 +7707,11 @@ window.M1_QUESTIONS = [
     "conceptId": "sign.tmp-fines-doubled-workers-present",
     "signFamily": "temporary-works",
     "licensingTag": false,
-    "examEligible": true,
+    "examEligible": false,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "CORRECTED_AND_VERIFIED"
+    "verificationStatus": "CORRECTED_AND_VERIFIED",
+    "hideSignImage": true
   },
   {
     "id": "m1-232",
@@ -7814,11 +7762,11 @@ window.M1_QUESTIONS = [
       "Развернуться"
     ],
     "correct": 2,
-    "explanation": "Стрелка рядом с названием ORILLIA показывает поворот налево. На указателе направления к населённым пунктам показаны стрелками (Driver’s Handbook, стр. 138). Знак не показывает полосы, поэтому выбор полосы в вопросе не проверяется.",
-    "source": "Driver's Handbook, «Information and direction signs», стр. 138",
+    "explanation": "Стрелка рядом с названием ORILLIA на зелёном информационном щите указывает поворот налево (BARRIE — прямо, MIDLAND — направо). Такие знаки заранее показывают направления к населённым пунктам.",
+    "source": "MTO Driver’s Handbook, «Information and direction signs», стр. 138",
     "v": 4,
     "signId": "info-destinations-barrie-orillia-midland",
-    "status": "VERIFIED",
+    "status": "CORRECTED_AND_VERIFIED",
     "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
     "option_assessments": [
       "НЕВЕРНО: значение другого знака — «Тихоходное транспортное средство» (стр. 141).",
@@ -7837,7 +7785,7 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED_WITH_LIMITATIONS"
+    "verificationStatus": "CORRECTED_AND_VERIFIED"
   },
   {
     "id": "m1-234",
@@ -7871,10 +7819,11 @@ window.M1_QUESTIONS = [
     "conceptId": "sign.info-destinations-barrie-orillia-midland",
     "signFamily": "destinations",
     "licensingTag": false,
-    "examEligible": true,
+    "examEligible": false,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "hideSignImage": true
   },
   {
     "id": "m1-235",
@@ -7982,10 +7931,11 @@ window.M1_QUESTIONS = [
     "conceptId": "sign.info-distances-kitchener-london",
     "signFamily": "destinations",
     "licensingTag": false,
-    "examEligible": true,
+    "examEligible": false,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "hideSignImage": true
   },
   {
     "id": "m1-238",
@@ -8093,10 +8043,11 @@ window.M1_QUESTIONS = [
     "conceptId": "sign.info-passenger-rail-station",
     "signFamily": "facilities-routes",
     "licensingTag": false,
-    "examEligible": true,
+    "examEligible": false,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "hideSignImage": true
   },
   {
     "id": "m1-241",
@@ -8204,10 +8155,11 @@ window.M1_QUESTIONS = [
     "conceptId": "sign.info-airport",
     "signFamily": "facilities-routes",
     "licensingTag": false,
-    "examEligible": true,
+    "examEligible": false,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "hideSignImage": true
   },
   {
     "id": "m1-244",
@@ -8315,10 +8267,11 @@ window.M1_QUESTIONS = [
     "conceptId": "sign.info-wheelchair-accessible",
     "signFamily": "facilities-routes",
     "licensingTag": false,
-    "examEligible": true,
+    "examEligible": false,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "hideSignImage": true
   },
   {
     "id": "m1-247",
@@ -8405,7 +8358,7 @@ window.M1_QUESTIONS = [
       "Тихоходное транспортное средство"
     ],
     "correct": 3,
-    "explanation": "Это знак Slow-moving vehicle: Тихоходное транспортное средство: движется со скоростью 40 км/ч и ниже",
+    "explanation": "Это знак тихоходного транспортного средства (Slow-moving vehicle): оно движется со скоростью 40 км/ч и ниже (Driver’s Handbook, стр. 141).",
     "source": "Driver's Handbook, «Other signs», стр. 141",
     "v": 3,
     "signId": "info-slow-moving-vehicle",
@@ -8425,10 +8378,11 @@ window.M1_QUESTIONS = [
     "conceptId": "sign.info-slow-moving-vehicle",
     "signFamily": "slow-vehicle",
     "licensingTag": false,
-    "examEligible": true,
+    "examEligible": false,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "hideSignImage": true
   },
   {
     "id": "m1-255",
@@ -8658,7 +8612,7 @@ window.M1_QUESTIONS = [
     ],
     "correct": 1,
     "explanation": "Переключение передач выполняется левой ногой.",
-    "source": "Motorcycle Handbook, стр. 33 («Shift lever with your toe»)",
+    "source": "MTO Motorcycle Handbook, стр. 21 («Shift lever»), стр. 33",
     "v": 3,
     "status": "VERIFIED",
     "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
@@ -8917,7 +8871,7 @@ window.M1_QUESTIONS = [
     ],
     "correct": 0,
     "explanation": "Следует избегать зон, не просматриваемых в зеркала других водителей.",
-    "source": "Motorcycle Handbook, стр. 49 («you may not see … in these blind spots»)",
+    "source": "MTO Motorcycle Handbook, стр. 40, 42, 47, 49",
     "v": 3,
     "status": "VERIFIED",
     "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
@@ -8984,16 +8938,16 @@ window.M1_QUESTIONS = [
     "difficulty": "medium",
     "q": "Как безопаснее проезжать гравийный участок?",
     "options": [
-      "Резко тормозить передним колесом",
-      "Резко разгоняться",
-      "Снизить скорость и действовать плавно",
-      "Сильно наклонять мотоцикл"
+      "Резко затормозить передним тормозом до полной остановки",
+      "Прибавить газ, чтобы быстрее пройти рыхлый участок",
+      "Снизить скорость, действовать плавно и держаться накатанных следов колёс",
+      "Сильнее наклонять мотоцикл для лучшего сцепления шин"
     ],
     "correct": 2,
-    "explanation": "На гравии сцепление хуже, чем на асфальте. Руководство (Motorcycle Handbook, стр. 61) советует действовать плавно. Снижение скорости — рекомендация по безопасности; дословная формулировка для гравия не извлечена.",
-    "source": "Motorcycle Handbook, стр. 61 (slow down; smooth on gravel)",
+    "explanation": "На гравии сцепление заметно хуже, чем на асфальте. Motorcycle Handbook (стр. 61) прямо рекомендует держаться накатанных следов колёс (tire tracks) подальше от рыхлого гравия у краёв дороги, а на покрытиях с низким сцеплением (стр. 61, 64) заранее снижать скорость и избегать резких торможений, ускорений и наклонов.",
+    "source": "MTO Motorcycle Handbook, стр. 61 («Gravel roads»), стр. 64",
     "v": 3,
-    "status": "VERIFIED",
+    "status": "CORRECTED_AND_VERIFIED",
     "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
     "verification": "проверено по тексту руководства: Motorcycle Handbook, стр. 61 (slow down; smooth on gravel)",
     "option_assessments": [
@@ -9013,7 +8967,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED_WITH_LIMITATIONS"
+    "verificationStatus": "CORRECTED_AND_VERIFIED",
+    "misconception": "Ехать по рыхлому гравию у края дороги или резко тормозить передним колесом — это легко приводит к сносу."
   },
   {
     "id": "m1-283",
@@ -9138,7 +9093,7 @@ window.M1_QUESTIONS = [
       "Зеркала не показывают всё пространство рядом"
     ],
     "correct": 3,
-    "explanation": "Проверка плечом дополняет зеркала.",
+    "explanation": "Взгляд через плечо (shoulder check) дополняет зеркала и позволяет увидеть транспорт или велосипедистов в слепых зонах (Motorcycle Handbook, стр. 40).",
     "source": "Motorcycle Handbook, стр. 40 («mirrors do not give the whole traffic picture»)",
     "v": 3,
     "status": "VERIFIED",
@@ -9465,16 +9420,16 @@ window.M1_QUESTIONS = [
     "difficulty": "medium",
     "q": "Вы подъезжаете к обозначенному пешеходному переходу (pedestrian crossover). Пешеход начинает переходить дорогу. Что вы должны сделать?",
     "options": [
-      "Объехать пешехода по встречной полосе",
-      "Остановиться до перехода и уступить всю проезжую часть, пока пешеход не покинет проезжую часть",
-      "Подать сигнал и ускориться",
-      "Не снижать скорость"
+      "Аккуратно объехать пешехода по соседней или встречной полосе",
+      "Остановиться перед переходом и ждать, пока пешеход полностью не покинет проезжую часть",
+      "Подать звуковой сигнал и проехать, пока пешеход в дальней полосе",
+      "Снизить скорость и проехать сразу после того, как пешеход прошёл вашу полосу"
     ],
     "correct": 1,
-    "explanation": "У обозначенного pedestrian crossover водитель должен остановиться до перехода и уступить всю проезжую часть, пока пешеход не покинет проезжую часть (Driver’s Handbook, стр. 41; HTA s.140 — по вторичному тексту; первичный e-Laws не проверен). Объезд по встречной полосе, ускорение и движение без снижения скорости недопустимы.",
-    "source": "Driver’s Handbook, стр. 41 («must stop and yield… at pedestrian crossovers»)",
+    "explanation": "На обозначенном пешеходном переходе особого типа (pedestrian crossover) по закону (HTA s. 140(1); Driver’s Handbook, стр. 41–42, 55) водитель обязан остановиться до перехода и уступить всю проезжую часть — продолжать движение можно только после того, как пешеход полностью перешёл дорогу и безопасно вышел на тротуар. Не путайте pedestrian crossover с обычным перекрёстковым переходом (crosswalk), где правило ожидания освобождения всей ширины дороги действует иначе.",
+    "source": "MTO Driver’s Handbook, стр. 41–42, 55; HTA s. 140(1)",
     "v": 4,
-    "status": "VERIFIED",
+    "status": "CORRECTED_AND_VERIFIED",
     "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
     "verification": "проверено по тексту руководства: Driver’s Handbook, стр. 41 («must stop and yield… at pedestrian crossovers»)",
     "option_assessments": [
@@ -9494,7 +9449,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED_WITH_LIMITATIONS"
+    "verificationStatus": "CORRECTED_AND_VERIFIED",
+    "misconception": "Считать, что на pedestrian crossover достаточно пропустить пешехода только на своей половине дороги."
   },
   {
     "id": "m1-v63-001",
@@ -9734,11 +9690,11 @@ window.M1_QUESTIONS = [
     "topicL1": "rules",
     "topicL2": "pedestrians",
     "topicL3": "school-crossing-guard",
-    "conceptId": "rules.pedestrian.crossover-stop-yield",
+    "conceptId": "rules.school-crossing.guard-stop",
     "signId": "",
     "signFamily": "",
     "licensingTag": false,
-    "examEligible": false,
+    "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
     "verificationStatus": "VERIFIED_WITH_LIMITATIONS",
@@ -9769,7 +9725,7 @@ window.M1_QUESTIONS = [
     "signId": "",
     "signFamily": "",
     "licensingTag": false,
-    "examEligible": false,
+    "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
     "verificationStatus": "VERIFIED",
@@ -9800,7 +9756,7 @@ window.M1_QUESTIONS = [
     "signId": "",
     "signFamily": "",
     "licensingTag": false,
-    "examEligible": false,
+    "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
     "verificationStatus": "VERIFIED_WITH_LIMITATIONS",
@@ -11042,16 +10998,16 @@ window.M1_QUESTIONS = [
     "difficulty": "medium",
     "q": "На вашей стороне дороги стоит эвакуатор с мигающими янтарными огнями. В вашем направлении две полосы. Что делать?",
     "options": [
-      "Остановиться рядом с эвакуатором",
-      "Сохранить скорость и полосу",
-      "Замедлиться и перестроиться в полосу дальше от него, если безопасно",
-      "Ускориться"
+      "Остановиться рядом с эвакуатором в соседней полосе",
+      "Сохранить прежнюю скорость и остаться в своей полосе",
+      "Снизить скорость и, если безопасно, перестроиться в полосу дальше от него",
+      "Ускориться, чтобы быстрее миновать опасный участок"
     ],
     "correct": 2,
-    "explanation": "Замедлитесь, двигайтесь осторожно и, если безопасно, смените полосу в сторону от эвакуатора. Аналогично для стоящих экстренных машин с указанными огнями. С 1 января 2027 года аналогичные требования распространяются также на определённые категории остановившихся рабочих машин с мигающими янтарными огнями (Ontario.ca).",
-    "source": "Driver’s Handbook, стр. 100; https://www.ontario.ca/page/driving-near-emergency-vehicles-tow-trucks-and-work-vehicles",
-    "v": 2,
-    "status": "VERIFIED",
+    "explanation": "По закону Онтарио «Slow Down, Move Over» (HTA s. 159(2)–(3); Driver’s Handbook, стр. 100) при приближении к стоящему эвакуатору с мигающими янтарными огнями необходимо снизить скорость, ехать осторожно и, если есть соседняя полоса и манёвр безопасен, перестроиться дальше от него. То же правило действует для стоящих автомобилей экстренных служб с мигающими красными или красно-синими огнями (а с 1 января 2027 года — также для определённых категорий стоящих рабочих и дорожных машин с мигающими янтарными огнями).",
+    "source": "MTO Driver’s Handbook, стр. 100; HTA s. 159(2)–(3); Ontario.ca (Driving near emergency vehicles)",
+    "v": 3,
+    "status": "CORRECTED_AND_VERIFIED",
     "verification": "Сверено с указанной страницей официального PDF MTO (14.10.2026).",
     "examSection": "rules",
     "topicL1": "emergency-vehicles",
@@ -11064,7 +11020,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "CORRECTED_AND_VERIFIED",
+    "misconception": "Путать цвета маячков: у экстренных служб это красные или красно-синие огни, а у эвакуаторов — янтарные."
   },
   {
     "id": "m1-v64-043",
@@ -11160,18 +11117,18 @@ window.M1_QUESTIONS = [
     "id": "m1-v64-046",
     "topic": "Разметка",
     "difficulty": "medium",
-    "q": "На двусторонней дороге жёлтая осевая линия с вашей стороны прерывистая. Когда можно выехать для обгона?",
+    "q": "На двусторонней дороге жёлтая осевая линия с вашей стороны прерывистая. При каком условии можно выехать на встречную полосу для обгона?",
     "options": [
-      "Обгон разрешён даже при встречном транспорте",
-      "Обгон всегда запрещён",
-      "Когда обгон разрешён и есть место и время безопасно завершить его",
-      "Встречное движение отсутствует"
+      "В любой момент, даже если встречная полоса занята на небольшом расстоянии",
+      "Выезд на встречную полосу при жёлтой разметке запрещён всегда",
+      "Только если путь свободен, нет запрещающих знаков и достаточно обзора для безопасного завершения обгона",
+      "Только если перед вами движется тихоходное транспортное средство со знаком треугольника"
     ],
     "correct": 2,
-    "explanation": "Прерывистая линия допускает обгон при свободном пути. Проверьте обзор, знаки и встречное движение.",
-    "source": "Driver’s Handbook, стр. 151",
-    "v": 2,
-    "status": "VERIFIED",
+    "explanation": "Прерывистая линия слева от вашей полосы разрешает обгон, но только если путь свободен, нет запрещающих знаков и впереди достаточно прерывистой разметки и обзора, чтобы безопасно завершить манёвр (Driver’s Handbook, стр. 151, Diagram 3-2).",
+    "source": "MTO Driver’s Handbook, стр. 151 (Diagram 3-2)",
+    "v": 3,
+    "status": "CORRECTED_AND_VERIFIED",
     "verification": "Сверено с указанной страницей официального PDF MTO (14.10.2026).",
     "examSection": "rules",
     "topicL1": "road-markings",
@@ -11184,7 +11141,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "CORRECTED_AND_VERIFIED",
+    "misconception": "Считать, что прерывистая линия сама по себе гарантирует безопасность обгона без проверки встречного транспорта и обзора."
   },
   {
     "id": "m1-v64-047",
@@ -11375,13 +11333,13 @@ window.M1_QUESTIONS = [
       "Пешеходам запрещён проход",
       "Переход только для велосипедов",
       "Школьная парковка",
-      "Обозначенный pedestrian crossover"
+      "Обозначенный пешеходный переход особого типа (pedestrian crossover)"
     ],
     "correct": 3,
-    "explanation": "Будьте готовы остановиться и уступить. При пешеходе остановитесь и ждите, пока он покинет проезжую часть.",
+    "explanation": "Будьте готовы остановиться и уступить всю проезжую часть. Если на переходе есть пешеход, остановитесь и ждите, пока он полностью не покинет проезжую часть (Driver’s Handbook, стр. 41–42, 124).",
     "source": "Driver’s Handbook, стр. 124; стр. 41",
     "v": 1,
-    "status": "VERIFIED",
+    "status": "CORRECTED_AND_VERIFIED",
     "verification": "Сверено с указанной страницей официального PDF MTO (14.10.2026).",
     "examSection": "signs",
     "topicL1": "vulnerable-users",
@@ -11394,7 +11352,7 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "CORRECTED_AND_VERIFIED"
   },
   {
     "id": "m1-v64-054",
@@ -11468,10 +11426,10 @@ window.M1_QUESTIONS = [
       "Остановка школьного автобуса"
     ],
     "correct": 0,
-    "explanation": "Наклонные полосы указывают сторону безопасного объезда.",
+    "explanation": "Чёрно-жёлтый вертикальный маркер предупреждает о препятствии у края дороги (например, опоре моста или ограждении). Наклонные полосы опускаются вниз в сторону безопасного объезда препятствия (Driver’s Handbook, стр. 130).",
     "source": "Driver’s Handbook, стр. 130",
     "v": 1,
-    "status": "VERIFIED",
+    "status": "CORRECTED_AND_VERIFIED",
     "verification": "Сверено с указанной страницей официального PDF MTO (14.10.2026).",
     "examSection": "signs",
     "topicL1": "road-geometry",
@@ -11484,7 +11442,7 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "CORRECTED_AND_VERIFIED"
   },
   {
     "id": "m1-v64-057",
@@ -11672,16 +11630,16 @@ window.M1_QUESTIONS = [
     "difficulty": "medium",
     "q": "Почему при дожде особенно опасна середина полосы между следами колёс?",
     "options": [
-      "Там всегда самая глубокая колея",
-      "Там запрещено тормозить",
-      "Там могут быть скользкие масляные отложения",
-      "Там отключается ABS"
+      "В центре полосы ниже видимость для встречного транспорта",
+      "В центре полосы запрещено двигаться правилами HTA",
+      "Там чаще скапливается масло и жидкости от автомобилей, делая дорогу скользкой",
+      "Там мотоцикл сильнее подвержен боковому ветру"
     ],
     "correct": 2,
     "explanation": "Масло от автомобилей при намокании ухудшает сцепление. Выберите чистый участок.",
-    "source": "MTO Motorcycle Handbook, стр. 51",
+    "source": "MTO Motorcycle Handbook, стр. 52 («Wrong position»)",
     "v": 1,
-    "status": "VERIFIED",
+    "status": "CORRECTED_AND_VERIFIED",
     "verification": "По указанному источнику MTO / Ontario.ca. Учебная формулировка.",
     "examSection": "motorcycle",
     "topicL1": "motorcycle",
@@ -11694,7 +11652,7 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "CORRECTED_AND_VERIFIED"
   },
   {
     "id": "m1-v65-003",
@@ -12000,18 +11958,18 @@ window.M1_QUESTIONS = [
     "id": "m1-v65-013",
     "topic": "Правила движения",
     "difficulty": "medium",
-    "q": "На обычной двусторонней дороге вас обгоняют слева. Как действовать?",
+    "q": "На двусторонней дороге вас на мотоцикле обгоняют сзади. Как рекомендует действовать руководство MTO для мотоциклистов?",
     "options": [
-      "Ускориться",
-      "Сместиться к осевой линии",
-      "Перестроиться влево перед обгоняющим",
-      "Держаться правее в своей полосе и не ускоряться"
+      "Слегка ускориться, чтобы быстрее освободить полосу",
+      "Прижаться вплотную к правому краю или выехать на обочину",
+      "Сместиться к левому краю полосы ближе к обгоняющему",
+      "Не ускоряться и сместиться ближе к центру своей полосы"
     ],
     "correct": 3,
-    "explanation": "Не мешайте завершению обгона. Оставьте безопасное пространство.",
-    "source": "MTO Driver’s Handbook, стр. 75",
-    "v": 1,
-    "status": "VERIFIED",
+    "explanation": "Обгоняемый водитель не должен ускоряться (Driver’s Handbook, стр. 75). Для мотоциклиста официальное Motorcycle Handbook (стр. 48, «Passing vehicles») дополнительно рекомендует при обгоне сзади или встречным транспортом сместиться ближе к центру своей полосы, чтобы не оказаться слишком близко к обгоняющему автомобилю и снизить риск бокового касания (в Driver’s Handbook, стр. 76, для легкового авто даётся общий совет сместиться чуть правее, но мотоцикл занимает лишь часть полосы).",
+    "source": "MTO Motorcycle Handbook, стр. 48 («Passing vehicles»); MTO Driver’s Handbook, стр. 75–76",
+    "v": 2,
+    "status": "CORRECTED_AND_VERIFIED",
     "verification": "По указанному источнику MTO / Ontario.ca. Учебная формулировка.",
     "examSection": "rules",
     "topicL1": "rules",
@@ -12024,7 +11982,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "CORRECTED_AND_VERIFIED",
+    "misconception": "Автоматически переносить автомобильный совет «прижаться вправо» на мотоцикл: на краю полосы часто лежит гравий и мусор, а смещение к центру полосы даёт запас пространства с обеих сторон."
   },
   {
     "id": "m1-v65-014",
@@ -12081,7 +12040,7 @@ window.M1_QUESTIONS = [
     "signId": "",
     "signFamily": "",
     "licensingTag": true,
-    "examEligible": false,
+    "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
     "verificationStatus": "VERIFIED"
@@ -12590,6 +12549,1339 @@ window.M1_QUESTIONS = [
     "conceptId": "sign.tmp-lane-closed",
     "signId": "tmp-lane-closed",
     "signFamily": "construction",
+    "licensingTag": false,
+    "examEligible": true,
+    "studyEligible": true,
+    "needsReview": false,
+    "verificationStatus": "VERIFIED"
+  },
+  {
+    "id": "m1-v66-001",
+    "topic": "Безопасность и ответственность",
+    "difficulty": "medium",
+    "q": "В Онтарио произошло ДТП без пострадавших, без признаков преступления и без участия незастрахованных или государственных транспортных средств. С какого суммарного размера материального ущерба закон обязывает сообщить о ДТП в полицию?",
+    "options": [
+      "Свыше 5 000 CAD",
+      "Свыше 10 000 CAD",
+      "Свыше 1 000 CAD",
+      "Свыше 2 000 CAD"
+    ],
+    "correct": 0,
+    "explanation": "По действующей норме Онтарио (O. Reg. 160/24; Driver’s Handbook, стр. 112–113) обязательно сообщать в полицию о ДТП, если есть пострадавшие либо если совокупный ущерб транспортным средствам и имуществу превышает 5 000 CAD. При меньшем ущербе без пострадавших водители всё равно обязаны обменяться данными на месте.",
+    "misconception": "Ориентироваться на старый порог 2 000 CAD, который был повышен до 5 000 CAD.",
+    "source": "R.R.O. 1990, Reg. 596, s. 11 (в ред. O. Reg. 160/24); MTO Driver’s Handbook, стр. 112–113",
+    "v": 1,
+    "status": "VERIFIED",
+    "verification": "Проверено по официальному Driver’s Handbook (2026) и O. Reg. 160/24.",
+    "examSection": "rules",
+    "topicL1": "rules",
+    "topicL2": "collision-reporting",
+    "topicL3": "threshold-5000",
+    "conceptId": "rules.collision.reporting-threshold-5000",
+    "signId": "",
+    "signFamily": "",
+    "licensingTag": false,
+    "examEligible": true,
+    "studyEligible": true,
+    "needsReview": false,
+    "verificationStatus": "VERIFIED"
+  },
+  {
+    "id": "m1-v66-002",
+    "topic": "Безопасность и ответственность",
+    "difficulty": "easy",
+    "q": "Вы попали в незначительное ДТП на оживлённой дороге: никто не пострадал, нет иных оснований оставлять транспорт на месте, а транспортные средства на ходу и их безопасно убрать. Как следует поступить после остановки?",
+    "options": [
+      "Переместить транспорт с проезжей части в безопасное место, если это безопасно, и обменяться данными",
+      "Оставить транспорт прямо в полосе движения до прибытия полиции в любом случае",
+      "Немедленно уехать с места ДТП и оформить обращение позже онлайн",
+      "Перекрыть соседнюю полосу, чтобы обезопасить место столкновения"
+    ],
+    "correct": 0,
+    "explanation": "При мелком ДТП без пострадавших сначала остановитесь и убедитесь, что помощь не требуется. Если перемещение безопасно и транспорт на ходу, уберите его с проезжей части (на обочину или парковку), чтобы не создавать угрозу вторичного столкновения, затем обменяйтесь данными (Driver’s Handbook, стр. 112).",
+    "misconception": "Оставлять исправные машины в оживлённой полосе из-за страха «изменить картину ДТП» — это резко повышает риск повторного наезда.",
+    "source": "MTO Driver’s Handbook, «In a collision», стр. 112",
+    "v": 1,
+    "status": "VERIFIED",
+    "verification": "Проверено по официальному Driver’s Handbook (2026), стр. 112.",
+    "examSection": "rules",
+    "topicL1": "rules",
+    "topicL2": "collision-reporting",
+    "topicL3": "move-off-road",
+    "conceptId": "rules.collision.move-vehicles-safe",
+    "signId": "",
+    "signFamily": "",
+    "licensingTag": false,
+    "examEligible": true,
+    "studyEligible": true,
+    "needsReview": false,
+    "verificationStatus": "VERIFIED"
+  },
+  {
+    "id": "m1-v66-003",
+    "topic": "Безопасность и ответственность",
+    "difficulty": "easy",
+    "q": "Полицейский остановил вас за рулём собственного застрахованного мотоцикла на дороге Онтарио. Какие документы вы обязаны иметь при себе и предъявить по требованию на месте?",
+    "options": [
+      "Водительское удостоверение и свидетельство о регистрации; страховку хранят дома",
+      "Только водительское удостоверение; остальные документы можно предъявить в течение 24 часов",
+      "Только электронную фотографию водительского удостоверения на телефоне",
+      "Действующее водительское удостоверение, свидетельство о регистрации (permit) и страховую карту (pink slip)"
+    ],
+    "correct": 3,
+    "explanation": "По законам Онтарио (HTA s. 33, s. 7(5); Compulsory Automobile Insurance Act s. 3) водитель обязан иметь при себе и немедленно предъявить полицейскому действующее водительское удостоверение, свидетельство о регистрации (vehicle permit) и подтверждение страховки гражданской ответственности. Распространённого «правила 24 часов» не существует.",
+    "misconception": "Полагать, что в Онтарио дают 24 часа, чтобы довезти забытые права или страховку в участок.",
+    "source": "HTA s. 33, s. 7(5); Compulsory Automobile Insurance Act s. 3; MTO Driver’s Handbook, стр. 112, 186",
+    "v": 1,
+    "status": "VERIFIED",
+    "verification": "Проверено по HTA, CAIA и Driver’s Handbook (2026).",
+    "examSection": "rules",
+    "topicL1": "rules",
+    "topicL2": "documents",
+    "topicL3": "carry-on-demand",
+    "conceptId": "rules.documents.required-on-stop",
+    "signId": "",
+    "signFamily": "",
+    "licensingTag": false,
+    "examEligible": true,
+    "studyEligible": true,
+    "needsReview": false,
+    "verificationStatus": "VERIFIED"
+  },
+  {
+    "id": "m1-v66-004",
+    "topic": "Экстренные службы",
+    "difficulty": "medium",
+    "q": "К вам приближается личный автомобиль с включённым мигающим зелёным маячком. Кого он обозначает в Онтарио и как рекомендует действовать руководство MTO?",
+    "options": [
+      "Дорожную или снегоуборочную технику; требуется держаться позади не ближе 150 м",
+      "Автобус общественного транспорта с приоритетом; следует остановиться в своей полосе",
+      "Добровольного пожарного или добровольного медработника на вызове; рекомендуется уступить ему дорогу, когда безопасно",
+      "Полицейский автомобиль без опознавательных знаков; обязательна немедленная остановка по закону"
+    ],
+    "correct": 2,
+    "explanation": "В Онтарио мигающий зелёный огонь используют добровольные пожарные и добровольные медработники (firefighters and volunteer medical responders) на личных автомобилях при следовании на вызов. MTO просит вежливо уступить им дорогу, когда это безопасно (Driver’s Handbook, стр. 98). В отличие от красных и красно-синих спецсигналов с сиреной, это рекомендация безопасности и вежливости, а не та же правовая обязанность немедленной остановки.",
+    "misconception": "Путать зелёный маячок добровольцев с синим маячком снегоуборочной техники или полицейской мигалкой.",
+    "source": "MTO Driver’s Handbook, «Emergency vehicles», стр. 98",
+    "v": 1,
+    "status": "VERIFIED",
+    "verification": "Проверено дословно по Driver’s Handbook (2026), стр. 98.",
+    "examSection": "rules",
+    "topicL1": "emergency-vehicles",
+    "topicL2": "emergency-vehicles",
+    "topicL3": "flashing-green",
+    "conceptId": "rules.emergency.flashing-green-volunteer",
+    "signId": "",
+    "signFamily": "",
+    "licensingTag": false,
+    "examEligible": true,
+    "studyEligible": true,
+    "needsReview": false,
+    "verificationStatus": "VERIFIED"
+  },
+  {
+    "id": "m1-v66-005",
+    "topic": "Экстренные службы",
+    "difficulty": "medium",
+    "q": "Вы уже находитесь на перекрёстке и готовитесь к повороту (манёвр ещё не начат), когда приближается автомобиль экстренных служб с сиреной и мигалками. Движение прямо разрешено и безопасно. Как рекомендует действовать MTO?",
+    "options": [
+      "Ускориться и завершить запланированный поворот до приближения спецмашины",
+      "Остановиться прямо в центре перекрёстка и включить аварийную сигнализацию",
+      "Сдать назад за стоп-линию, чтобы освободить полосу",
+      "Отказаться от поворота, безопасно проехать прямо, затем остановиться справа"
+    ],
+    "correct": 3,
+    "explanation": "Если вы находитесь на перекрёстке и готовитесь повернуть при приближении спецтранспорта, MTO (Driver’s Handbook, стр. 98) рекомендует отказаться от поворота, безопасно проехать прямо для освобождения перекрёстка, а затем прижаться к правому краю дороги и остановиться. Это снижает риск столкновения, если спецмашина объезжает вас со стороны планируемого поворота.",
+    "misconception": "Останавливаться посреди перекрёстка — это блокирует путь спецтранспорту.",
+    "source": "MTO Driver’s Handbook, стр. 98",
+    "v": 1,
+    "status": "VERIFIED",
+    "verification": "Проверено дословно по Driver’s Handbook (2026), стр. 98.",
+    "examSection": "rules",
+    "topicL1": "emergency-vehicles",
+    "topicL2": "emergency-vehicles",
+    "topicL3": "in-intersection",
+    "conceptId": "rules.emergency.in-intersection-clear",
+    "signId": "",
+    "signFamily": "",
+    "licensingTag": false,
+    "examEligible": true,
+    "studyEligible": true,
+    "needsReview": false,
+    "verificationStatus": "VERIFIED"
+  },
+  {
+    "id": "m1-v66-006",
+    "topic": "Правила движения",
+    "difficulty": "hard",
+    "q": "Какие скоростные пороги в Онтарио квалифицируются как опасное/агрессивное вождение (stunt driving)?",
+    "options": [
+      "Превышение на 40 км/ч и более при лимите ниже 80 км/ч, на 50 км/ч и более при лимите от 80 км/ч, либо сама скорость 150 км/ч и выше",
+      "Превышение на 30 км/ч и более на любой дороге независимо от лимита",
+      "Превышение на 40+ км/ч в населённых пунктах и на 60+ км/ч за городом",
+      "Только превышение на 50 км/ч и более на автомагистралях серии 400"
+    ],
+    "correct": 0,
+    "explanation": "По регламенту Онтарио (O. Reg. 455/07, s. 3, пп. 7 и 7.1; HTA s. 172; Ontario.ca, «Speeding and aggressive driving») действуют три скоростных порога stunt driving: 1) превышение на 40 км/ч и более при лимите ниже 80 км/ч; 2) превышение на 50 км/ч и более при лимите 80 км/ч и выше; 3) фактическая скорость 150 км/ч и выше в любом месте Онтарио (например, на трассе 110 км/ч уже 150 км/ч образуют stunt driving). Нарушение влечёт немедленное изъятие прав на 30 дней, эвакуацию транспорта на 14 дней и 6 штрафных баллов при осуждении.",
+    "misconception": "Забывать о самостоятельном пороге 150 км/ч на трассах с ограничением 110 км/ч.",
+    "source": "O. Reg. 455/07, s. 3 (пп. 7, 7.1); HTA s. 172; Ontario.ca (Speeding and aggressive driving)",
+    "v": 2,
+    "status": "VERIFIED",
+    "verification": "Проверено по актуальной странице ontario.ca/page/speeding-and-aggressive-driving и HTA s. 172.",
+    "examSection": "rules",
+    "topicL1": "rules",
+    "topicL2": "speed",
+    "topicL3": "stunt-driving-thresholds",
+    "conceptId": "rules.speed.stunt-driving-thresholds",
+    "signId": "",
+    "signFamily": "",
+    "licensingTag": false,
+    "examEligible": true,
+    "studyEligible": true,
+    "needsReview": false,
+    "verificationStatus": "VERIFIED"
+  },
+  {
+    "id": "m1-v66-007",
+    "topic": "Телефон и отвлечение",
+    "difficulty": "easy",
+    "q": "Вы остановились на красный сигнал светофора на мотоцикле. Какое действие с мобильным телефоном в руках разрешено обычному водителю законом Онтарио?",
+    "options": [
+      "Переключить музыкальный трек на экране незакреплённого телефона",
+      "Ввести новый адрес в навигатор, удерживая телефон одной рукой",
+      "Быстро прочитать короткое текстовое сообщение, пока горит красный свет",
+      "Позвонить в службу экстренной помощи (911) при чрезвычайной ситуации"
+    ],
+    "correct": 3,
+    "explanation": "Запрет на удержание и использование ручных электронных устройств (HTA s. 78.1) действует на проезжей части постоянно, включая остановку на красный сигнал светофора или в пробке. Закон делает узкое исключение для вызова служб экстренной помощи (911) — см. HTA s. 78.1(5). Для иных действий нужно безопасно съехать с проезжей части и припарковаться.",
+    "misconception": "Считать, что во время полной остановки на красном сигнале светофора можно брать телефон в руки.",
+    "source": "HTA s. 78.1, s. 78.1(5); Ontario.ca (Distracted driving)",
+    "v": 1,
+    "status": "VERIFIED",
+    "verification": "Проверено по HTA s. 78.1 и Ontario.ca.",
+    "examSection": "rules",
+    "topicL1": "rules",
+    "topicL2": "distraction",
+    "topicL3": "red-light-911",
+    "conceptId": "rules.distraction.red-light-exception",
+    "signId": "",
+    "signFamily": "",
+    "licensingTag": false,
+    "examEligible": true,
+    "studyEligible": true,
+    "needsReview": false,
+    "verificationStatus": "VERIFIED"
+  },
+  {
+    "id": "m1-v66-008",
+    "topic": "Штрафные баллы",
+    "difficulty": "medium",
+    "q": "При каком накопленном числе штрафных баллов (demerit points) начинающий водитель (M1 или M2) впервые получает приостановление прав и на какой срок?",
+    "options": [
+      "При 9 и более баллах — приостановление на 60 дней",
+      "При 4 баллах — приостановление на 90 дней",
+      "При 6 баллах — приостановление на 30 дней",
+      "При 15 и более баллах — приостановление на 30 дней"
+    ],
+    "correct": 0,
+    "explanation": "Для начинающих водителей (Level One и Level Two — M1/M2/G1/G2) действуют более строгие пороги: при 2+ баллах — первое предупредительное письмо, при 6 баллах — второе письмо, а при 9 и более баллах — приостановление прав на 60 дней (Driver’s Handbook, стр. 160). Порог 15 баллов (30 дней) относится к полностью лицензированным водителям.",
+    "misconception": "Путать накопительный порог для новичков (9 баллов = 60 дней) с порогом для полного класса (15 баллов = 30 дней).",
+    "source": "MTO Driver’s Handbook, стр. 160; Ontario.ca (Understanding demerit points)",
+    "v": 1,
+    "status": "VERIFIED",
+    "verification": "Проверено дословно по Driver’s Handbook (2026), стр. 160.",
+    "examSection": "rules",
+    "topicL1": "rules",
+    "topicL2": "demerit-points",
+    "topicL3": "novice-9-points",
+    "conceptId": "rules.demerit.novice-9-points-60-days",
+    "signId": "",
+    "signFamily": "",
+    "licensingTag": false,
+    "examEligible": true,
+    "studyEligible": true,
+    "needsReview": false,
+    "verificationStatus": "VERIFIED"
+  },
+  {
+    "id": "m1-v66-009",
+    "topic": "Штрафные баллы",
+    "difficulty": "easy",
+    "q": "Как долго штрафные баллы (demerit points) учитываются в водительском досье Онтарио и от какой даты идёт отсчёт?",
+    "options": [
+      "5 лет с даты получения следующей категории прав",
+      "2 года с даты совершения нарушения",
+      "3 года с даты оплаты штрафа",
+      "1 год с даты вынесения судебного решения"
+    ],
+    "correct": 1,
+    "explanation": "Штрафные баллы сохраняются в учёте 2 года с даты совершения нарушения (date of the offence) — см. Driver’s Handbook, стр. 160. При этом сама запись об осуждении может оставаться в выписке и учитываться страховыми компаниями дольше двух лет.",
+    "misconception": "Считать, что отсчёт 2 лет начинается с даты суда или что через 2 года исчезают все записи о нарушении для страховой.",
+    "source": "MTO Driver’s Handbook, стр. 160; Ontario.ca (Understanding demerit points)",
+    "v": 1,
+    "status": "VERIFIED",
+    "verification": "Проверено дословно по Driver’s Handbook (2026), стр. 160.",
+    "examSection": "rules",
+    "topicL1": "rules",
+    "topicL2": "demerit-points",
+    "topicL3": "two-years-from-offence",
+    "conceptId": "rules.demerit.two-years-from-offence",
+    "signId": "",
+    "signFamily": "",
+    "licensingTag": false,
+    "examEligible": true,
+    "studyEligible": true,
+    "needsReview": false,
+    "verificationStatus": "VERIFIED"
+  },
+  {
+    "id": "m1-v66-010",
+    "topic": "Штрафные баллы",
+    "difficulty": "hard",
+    "q": "Водитель-новичок (M1 или M2) впервые осуждён по HTA за одно нарушение, за которое начисляется 4 или более штрафных баллов. Какая дополнительная мера предусмотрена системой возрастающих санкций (escalating sanctions)?",
+    "options": [
+      "Штраф без влияния на срок действия водительских прав",
+      "Немедленное аннулирование лицензии и пересдача с самого начала",
+      "Приостановление водительского удостоверения на 30 дней",
+      "Только предупредительное письмо без приостановления прав"
+    ],
+    "correct": 2,
+    "explanation": "Для начинающих водителей (M1/M2/G1/G2) действует система возрастающих санкций (escalating sanctions, O. Reg. 340/94 s. 9; Driver’s Handbook, стр. 165): при осуждении за любое одиночное нарушение на 4+ штрафных балла (или за нарушение ограничений новичка) в первый раз права приостанавливаются на 30 дней, во второй раз — на 90 дней, в третий раз в течение 5 лет — аннулируются.",
+    "misconception": "Думать, что до накопления 9 баллов новичку не грозит лишение прав за одиночное грубое нарушение на 4+ балла.",
+    "source": "MTO Driver’s Handbook, стр. 165; O. Reg. 340/94, s. 9",
+    "v": 1,
+    "status": "VERIFIED",
+    "verification": "Проверено по Driver’s Handbook (2026), стр. 165 и O. Reg. 340/94.",
+    "examSection": "rules",
+    "topicL1": "rules",
+    "topicL2": "demerit-points",
+    "topicL3": "escalating-sanctions-4pt",
+    "conceptId": "rules.demerit.novice-escalating-4pt",
+    "signId": "",
+    "signFamily": "",
+    "licensingTag": false,
+    "examEligible": true,
+    "studyEligible": true,
+    "needsReview": false,
+    "verificationStatus": "VERIFIED"
+  },
+  {
+    "id": "m1-v66-011",
+    "topic": "Лицензия M1",
+    "difficulty": "medium",
+    "q": "Каков предельно допустимый уровень алкоголя в крови (BAC) в Онтарио для 20-летнего мотоциклиста с полным классом M и для 30-летнего мотоциклиста с классом M2?",
+    "options": [
+      "0,05% для 20-летнего с полным M и 0,00% для 30-летнего с M2",
+      "0,00% для обоих водителей",
+      "0,00% для 20-летнего и 0,05% для 30-летнего с M2",
+      "До 0,08% для обоих, если нет признаков опьянения"
+    ],
+    "correct": 1,
+    "explanation": "В Онтарио правило нулевой терпимости к алкоголю (0,00% BAC) действует одновременно для двух категорий: 1) всех водителей в возрасте 21 года и младше (независимо от класса прав, даже с полным M или G); 2) всех начинающих водителей (M1, M2, G1, G2) любого возраста (HTA s. 44.1, s. 44.2; Ontario.ca, «Impaired driving»). Поэтому для обоих указанных водителей допустим строго ноль.",
+    "misconception": "Считать, что получение полного класса M до 22 лет или возраст старше 21 года на M2 снимает требование нулевого алкоголя.",
+    "source": "HTA s. 44.1, s. 44.2; Ontario.ca (Impaired driving)",
+    "v": 1,
+    "status": "VERIFIED",
+    "verification": "Проверено по HTA s. 44.1–44.2 и ontario.ca/page/impaired-driving.",
+    "examSection": "rules",
+    "topicL1": "licensing",
+    "topicL2": "m1-restrictions",
+    "topicL3": "zero-bac-young-and-novice",
+    "conceptId": "rules.impaired.zero-bac-age21-and-novice",
+    "signId": "",
+    "signFamily": "",
+    "licensingTag": false,
+    "examEligible": true,
+    "studyEligible": true,
+    "needsReview": false,
+    "verificationStatus": "VERIFIED"
+  },
+  {
+    "id": "m1-v66-012",
+    "topic": "Безопасность и ответственность",
+    "difficulty": "hard",
+    "q": "У полностью лицензированного водителя старше 21 года при проверке впервые выявлена концентрация алкоголя в диапазоне предупреждения (warn range: 0,05–0,079 BAC). Какой срок немедленного административного приостановления прав действует в Онтарио с 2026 года?",
+    "options": [
+      "90 дней",
+      "3 дня",
+      "30 дней",
+      "7 дней"
+    ],
+    "correct": 3,
+    "explanation": "С 1 января 2026 года в Онтарио за первое нарушение в диапазоне предупреждения (warn range, 0,05–0,079 BAC) предусмотрено немедленное административное приостановление прав на 7 дней (плюс штраф 250 CAD и обязательная учебная программа; за второе нарушение в течение 10 лет — 14 дней, за третье — 30 дней). Важно: 0,08 BAC и выше — отдельная уголовная категория с 90-дневным приостановлением, а для водителей M1/M2 и лиц 21 года и младше действует строгий запрет 0,00% BAC.",
+    "misconception": "Ориентироваться на прежний 3-дневный срок, действовавший до 1 января 2026 года, либо путать warn range с нулевым лимитом для M1/M2.",
+    "source": "Ontario.ca (Impaired driving, нормы с 1 января 2026 г.); HTA s. 48",
+    "v": 1,
+    "status": "VERIFIED",
+    "verification": "Проверено по актуальной странице ontario.ca/page/impaired-driving (2026).",
+    "examSection": "rules",
+    "topicL1": "rules",
+    "topicL2": "impaired",
+    "topicL3": "warn-range-7-days-2026",
+    "conceptId": "rules.impaired.warn-range-7-days",
+    "signId": "",
+    "signFamily": "",
+    "licensingTag": false,
+    "examEligible": true,
+    "studyEligible": true,
+    "needsReview": false,
+    "verificationStatus": "VERIFIED"
+  },
+  {
+    "id": "m1-v66-013",
+    "topic": "Безопасность и ответственность",
+    "difficulty": "medium",
+    "q": "Какие немедленные административные санкции на месте предусмотрены в Онтарио за отказ пройти законную проверку на алкоголь или наркотики по требованию полиции?",
+    "options": [
+      "Только денежный штраф по решению суда без изъятия прав на месте",
+      "Только устное предупреждение и запрет движения на 24 часа",
+      "Немедленное приостановление прав на 90 дней и помещение транспорта на штрафстоянку на 7 дней",
+      "Приостановление прав на 7 дней без эвакуации транспорта"
+    ],
+    "correct": 2,
+    "explanation": "Отказ от прохождения законного теста на алкоголь или наркотики влечёт те же немедленные административные последствия на месте, что и превышение 0,08 BAC: приостановление водительских прав на 90 дней и помещение транспортного средства на штрафстоянку на 7 дней (а также уголовное обвинение) — Ontario.ca, «Impaired driving».",
+    "misconception": "Считать, что отказ от алкотестера помогает избежать изъятия прав.",
+    "source": "Ontario.ca (Impaired driving); HTA s. 48.3",
+    "v": 1,
+    "status": "VERIFIED",
+    "verification": "Проверено по ontario.ca/page/impaired-driving.",
+    "examSection": "rules",
+    "topicL1": "rules",
+    "topicL2": "impaired",
+    "topicL3": "refusal-90-days",
+    "conceptId": "rules.impaired.refusal-sanctions",
+    "signId": "",
+    "signFamily": "",
+    "licensingTag": false,
+    "examEligible": true,
+    "studyEligible": true,
+    "needsReview": false,
+    "verificationStatus": "VERIFIED"
+  },
+  {
+    "id": "m1-v66-014",
+    "topic": "Лицензия M1",
+    "difficulty": "medium",
+    "q": "Что разрешает ограниченная категория M2(L), полученная после сдачи дорожного экзамена Level One на мотоцикле с ограниченной скоростью (limited-speed motorcycle, LSM)?",
+    "options": [
+      "Управлять только мотоциклами с ограниченной скоростью (LSM) и мопедами",
+      "Управлять трёхколёсными мотоциклами и полноразмерными мотоциклами днём",
+      "Управлять любыми мотоциклами, кроме шоссе серии 400",
+      "Управлять полноразмерными мотоциклами объёмом до 500 см³"
+    ],
+    "correct": 0,
+    "explanation": "Если дорожный тест сдан на мотоцикле с ограниченной скоростью (LSM) или мопеде, выдаётся лицензия с условием «L» — M2(L) / M(L), которая разрешает управлять только LSM и мопедами. Для перехода на полный класс M без ограничений нужно сдать оба дорожных экзамена на обычном двухколёсном мотоцикле (Motorcycle Handbook, стр. 10).",
+    "misconception": "Думать, что сдача экзамена на мопеде или скутере LSM даёт право ездить на обычном мотоцикле.",
+    "source": "MTO Motorcycle Handbook, стр. 10",
+    "v": 1,
+    "status": "VERIFIED",
+    "verification": "Проверено по официальному Motorcycle Handbook (2026), стр. 10.",
+    "examSection": "rules",
+    "topicL1": "licensing",
+    "topicL2": "m2-process",
+    "topicL3": "m2-l-restriction",
+    "conceptId": "licensing.m2.l-condition-lsm",
+    "signId": "",
+    "signFamily": "",
+    "licensingTag": true,
+    "examEligible": false,
+    "studyEligible": true,
+    "needsReview": false,
+    "verificationStatus": "VERIFIED"
+  },
+  {
+    "id": "m1-v66-015",
+    "topic": "Лицензия M1",
+    "difficulty": "easy",
+    "q": "Каков максимальный срок действия лицензии уровня Level Two (M2), в течение которого нужно сдать дорожный экзамен на полный класс M?",
+    "options": [
+      "5 лет со дня успешной сдачи дорожного теста Level One (получения M2)",
+      "3 года с даты получения M2",
+      "Срок не ограничен при своевременной оплате продления",
+      "2 года с даты получения M1"
+    ],
+    "correct": 0,
+    "explanation": "Лицензия M2 действует максимум 5 лет со дня успешной сдачи дорожного теста Level One (Motorcycle Handbook, стр. 8). До истечения 5 лет нужно либо сдать дорожный экзамен Level Two на полный класс M (M(M)/M(L)), либо повторно подать на уровень Level Two по правилам DriveTest (автоматического продления нет; условия повторной сдачи и последствия провала описаны на ontario.ca/page/get-motorcycle-licence). Если срок истёк без пересдачи, придётся начинать с M1.",
+    "misconception": "Считать, что M2 можно продлевать бессрочно, как полную лицензию M.",
+    "source": "MTO Motorcycle Handbook, стр. 8 («Graduated licensing»); Ontario.ca (Get a motorcycle licence)",
+    "v": 2,
+    "status": "VERIFIED",
+    "verification": "Проверено по официальному Motorcycle Handbook (2026), стр. 8.",
+    "examSection": "rules",
+    "topicL1": "licensing",
+    "topicL2": "m2-process",
+    "topicL3": "m2-5-year-limit",
+    "conceptId": "licensing.m2.validity-5-years",
+    "signId": "",
+    "signFamily": "",
+    "licensingTag": true,
+    "examEligible": false,
+    "studyEligible": true,
+    "needsReview": false,
+    "verificationStatus": "VERIFIED"
+  },
+  {
+    "id": "m1-v66-016",
+    "topic": "Правила движения",
+    "difficulty": "easy",
+    "q": "На каком минимальном расстоянии от пожарного гидранта разрешается парковаться в Онтарио, если знаки не устанавливают иное?",
+    "options": [
+      "Не ближе 9 метров",
+      "Не ближе 3 метров",
+      "Не ближе 6 метров",
+      "Не ближе 1,5 метра"
+    ],
+    "correct": 1,
+    "explanation": "По базовым правилам парковки Онтарио (Driver’s Handbook, стр. 79) запрещено парковаться ближе 3 метров от пожарного гидранта (а также на мосту или в пределах 100 м от моста и ближе 6 м от публичного входа в отель, театр или общественный зал, когда он открыт).",
+    "misconception": "Путать дистанцию до пожарного гидранта (3 м) с дистанцией до перекрёстка (9 м / 15 м).",
+    "source": "MTO Driver’s Handbook, «Parking along roadways», стр. 79",
+    "v": 1,
+    "status": "VERIFIED",
+    "verification": "Проверено дословно по Driver’s Handbook (2026), стр. 79.",
+    "examSection": "rules",
+    "topicL1": "parking",
+    "topicL2": "parking",
+    "topicL3": "fire-hydrant-3m",
+    "conceptId": "rules.parking.hydrant-3m",
+    "signId": "",
+    "signFamily": "",
+    "licensingTag": false,
+    "examEligible": true,
+    "studyEligible": true,
+    "needsReview": false,
+    "verificationStatus": "VERIFIED"
+  },
+  {
+    "id": "m1-v66-017",
+    "topic": "Правила движения",
+    "difficulty": "medium",
+    "q": "На каком расстоянии от перекрёстка нельзя парковаться по руководству MTO в Онтарио (если знаки не указывают иное)?",
+    "options": [
+      "Ближе 15 м от любого перекрёстка и ближе 30 м от светофора",
+      "Ближе 9 м от обычного перекрёстка и ближе 15 м от перекрёстка со светофором",
+      "Ближе 3 м от обычного перекрёстка и ближе 6 м от светофорного",
+      "Ближе 6 м от обычного перекрёстка и ближе 10 м от светофорного"
+    ],
+    "correct": 1,
+    "explanation": "В Онтарио нельзя парковаться ближе 9 метров от обычного перекрёстка и ближе 15 метров от перекрёстка, регулируемого светофорами (а также ближе 15 метров от ближайшего рельса железнодорожного переезда) — Driver’s Handbook, стр. 79.",
+    "misconception": "Считать, что 9 метров достаточно и на перекрёстке со светофором (там требуется 15 м).",
+    "source": "MTO Driver’s Handbook, «Parking along roadways», стр. 79",
+    "v": 1,
+    "status": "VERIFIED",
+    "verification": "Проверено дословно по Driver’s Handbook (2026), стр. 79.",
+    "examSection": "rules",
+    "topicL1": "parking",
+    "topicL2": "parking",
+    "topicL3": "intersection-9m-15m",
+    "conceptId": "rules.parking.intersection-9m-15m",
+    "signId": "",
+    "signFamily": "",
+    "licensingTag": false,
+    "examEligible": true,
+    "studyEligible": true,
+    "needsReview": false,
+    "verificationStatus": "VERIFIED"
+  },
+  {
+    "id": "m1-v66-018",
+    "topic": "Правила движения",
+    "difficulty": "medium",
+    "q": "Вы приближаетесь сзади к остановившемуся трамваю (streetcar) на улице без выделенного островка безопасности для пассажиров, и открыты двери для посадки/высадки. Что вы обязаны сделать?",
+    "options": [
+      "Осторожно объехать трамвай слева, если встречная полоса свободна",
+      "Медленно проехать справа от трамвая, подав звуковой сигнал пешеходам",
+      "Остановиться минимум за 2 метра до задних дверей и ждать, пока пассажиры безопасно завершат посадку или высадку",
+      "Остановиться ровно напротив передних дверей трамвая и дождаться закрытия дверей"
+    ],
+    "correct": 2,
+    "explanation": "На двусторонней дороге трамваи обгоняют справа, а при остановке трамвая без выделенной посадочной площадки водитель обязан остановиться минимум за 2 метра позади задних дверей и ждать, пока пассажиры безопасно войдут или выйдут и окажутся на тротуаре (HTA s. 166; Driver’s Handbook, стр. 78).",
+    "misconception": "Пытаться объехать остановившийся трамвай слева на двусторонней улице или проехать мимо открытых дверей.",
+    "source": "MTO Driver’s Handbook, «Passing streetcars», стр. 78; HTA s. 166",
+    "v": 1,
+    "status": "VERIFIED",
+    "verification": "Проверено дословно по Driver’s Handbook (2026), стр. 78 и HTA s. 166.",
+    "examSection": "rules",
+    "topicL1": "sharing-road",
+    "topicL2": "transit",
+    "topicL3": "streetcar-2m",
+    "conceptId": "rules.streetcar.stop-2m-rear-doors",
+    "signId": "",
+    "signFamily": "",
+    "licensingTag": false,
+    "examEligible": true,
+    "studyEligible": true,
+    "needsReview": false,
+    "verificationStatus": "VERIFIED"
+  },
+  {
+    "id": "m1-v66-019",
+    "topic": "Правила движения",
+    "difficulty": "hard",
+    "q": "На двусторонней дороге вы приближаетесь к мосту, виадуку или тоннелю, и ваш обзор ограничен в пределах 30 метров, создавая потенциальную опасность. Что говорит закон Онтарио (HTA s. 149) о выезде левее осевой линии для обгона?",
+    "options": [
+      "Выезд левее осевой линии в пределах 30 метров запрещён",
+      "Обгон разрешён, если мотоцикл способен завершить его за 2 секунды",
+      "Запрет распространяется только на грузовые автомобили и автобусы",
+      "Запрет действует только в тёмное время суток и в туман"
+    ],
+    "correct": 0,
+    "explanation": "По HTA s. 149(1)(a) запрещено выезжать левее осевой линии на двусторонней дороге в пределах 30 метров от моста, виадука или тоннеля, когда обзор водителя ограничен на этом расстоянии и возникает потенциальная опасность (аналогично — при приближении к вершине подъёма или повороту с ограниченным обзором, а также в пределах 30 м от ж/д переезда).",
+    "misconception": "Считать, что высокая динамика мотоцикла позволяет безопасно обогнать перед мостом или тоннелем с закрытым обзором.",
+    "source": "HTA s. 149(1)(a); MTO Driver’s Handbook, стр. 75",
+    "v": 1,
+    "status": "VERIFIED",
+    "verification": "Проверено по тексту HTA s. 149(1)(a) с точным условием ограниченного обзора.",
+    "examSection": "rules",
+    "topicL1": "rules",
+    "topicL2": "passing",
+    "topicL3": "bridge-tunnel-30m",
+    "conceptId": "rules.passing.bridge-tunnel-30m-obstructed",
+    "signId": "",
+    "signFamily": "",
+    "licensingTag": false,
+    "examEligible": true,
+    "studyEligible": true,
+    "needsReview": false,
+    "verificationStatus": "VERIFIED"
+  },
+  {
+    "id": "m1-v66-020",
+    "topic": "Правила движения",
+    "difficulty": "medium",
+    "q": "В каком единственном случае руководство MTO допускает выезд на обочину для объезда/обгона другого автомобиля?",
+    "options": [
+      "По любой обочине, если впереди пробка и мотоцикл легко помещается",
+      "По левой асфальтированной обочине на автомагистрали при медленном потоке",
+      "По правой асфальтированной обочине — только чтобы объехать автомобиль, поворачивающий налево",
+      "По правой грунтовой обочине при обгоне тихоходного транспорта"
+    ],
+    "correct": 2,
+    "explanation": "По Motorcycle Handbook (стр. 56; HTA s. 150) единственный случай, когда допустимо выехать на правую обочину для объезда — объезд автомобиля, поворачивающего налево, и только если правая обочина имеет твёрдое покрытие (paved). Обгонять по левой обочине запрещено всегда, независимо от наличия асфальта.",
+    "misconception": "Объезжать пробку по обочине на мотоцикле или обгонять слева по асфальтированной обочине.",
+    "source": "MTO Motorcycle Handbook, стр. 56; HTA s. 150",
+    "v": 1,
+    "status": "VERIFIED",
+    "verification": "Проверено дословно по Motorcycle Handbook (2026), стр. 56.",
+    "examSection": "rules",
+    "topicL1": "rules",
+    "topicL2": "passing",
+    "topicL3": "shoulder-passing",
+    "conceptId": "passing.shoulder",
+    "signId": "",
+    "signFamily": "",
+    "licensingTag": false,
+    "examEligible": true,
+    "studyEligible": true,
+    "needsReview": false,
+    "verificationStatus": "VERIFIED"
+  },
+  {
+    "id": "m1-v66-021",
+    "topic": "Правила движения",
+    "difficulty": "medium",
+    "q": "На многополосной дороге с лимитом 80 км/ч и выше работают снегоуборочные машины в строю (echelon). Как правильно действовать в Онтарио?",
+    "options": [
+      "Приблизиться вплотную к заднему снегоуборщику, чтобы ехать в его колее",
+      "Держаться на безопасной дистанции позади и не пытаться обгонять колонну работающих снегоуборщиков",
+      "Обогнать колонну по правой обочине, включив дальний свет",
+      "Проскочить между снегоуборочными машинами, пока впереди видна чистая полоса"
+    ],
+    "correct": 1,
+    "explanation": "По закону Онтарио (HTA s. 148.1) на многополосных дорогах с лимитом 80 км/ч и выше запрещено обгонять снегоуборочные машины, работающие в строю (echelon), если полоса обгона не полностью свободна от отвала и оборудования. Driver’s Handbook (стр. 75, 108) также настоятельно рекомендует не обгонять движущиеся снегоуборщики из-за снежной пелены (whiteout), плохой видимости и вылетающих реагентов.",
+    "misconception": "Пробовать вклиниться между двумя снегоуборщиками, идущими уступом — это смертельно опасно и незаконно.",
+    "source": "HTA s. 148.1; MTO Driver’s Handbook, стр. 75, 108",
+    "v": 1,
+    "status": "VERIFIED",
+    "verification": "Проверено по HTA s. 148.1 и Driver’s Handbook (2026), стр. 75.",
+    "examSection": "rules",
+    "topicL1": "sharing-road",
+    "topicL2": "passing",
+    "topicL3": "snowplows-echelon",
+    "conceptId": "rules.passing.snowplow-echelon",
+    "signId": "",
+    "signFamily": "",
+    "licensingTag": false,
+    "examEligible": true,
+    "studyEligible": true,
+    "needsReview": false,
+    "verificationStatus": "VERIFIED"
+  },
+  {
+    "id": "m1-v66-022",
+    "topic": "Железная дорога",
+    "difficulty": "easy",
+    "q": "На каком минимальном расстоянии от ближайшего рельса или шлагбаума необходимо остановиться на железнодорожном переезде при приближении поезда?",
+    "options": [
+      "Не ближе 5 метров",
+      "Не ближе 20 метров",
+      "Не ближе 2 метров",
+      "Не ближе 15 метров"
+    ],
+    "correct": 0,
+    "explanation": "При приближении поезда или включённых сигналах переезда водитель обязан остановиться минимум за 5 метров от ближайшего рельса или шлагбаума (Driver’s Handbook, стр. 57; HTA s. 163). Не путайте с 15 м (запрет парковки у переезда) и 20 м (остановка позади школьного автобуса).",
+    "misconception": "Путать 5 м (остановка перед поездом), 15 м (парковка у ж/д переезда) и 20 м (остановка за школьным автобусом).",
+    "source": "MTO Driver’s Handbook, «Stopping at railway crossings», стр. 57; HTA s. 163",
+    "v": 1,
+    "status": "VERIFIED",
+    "verification": "Проверено дословно по Driver’s Handbook (2026), стр. 57.",
+    "examSection": "rules",
+    "topicL1": "rules",
+    "topicL2": "railway",
+    "topicL3": "stop-5m",
+    "conceptId": "rules.railway.stop-5m",
+    "signId": "",
+    "signFamily": "",
+    "licensingTag": false,
+    "examEligible": true,
+    "studyEligible": true,
+    "needsReview": false,
+    "verificationStatus": "VERIFIED"
+  },
+  {
+    "id": "m1-v66-023",
+    "topic": "Железная дорога",
+    "difficulty": "medium",
+    "q": "Вы едете позади школьного автобуса, который приближается к железнодорожному переезду, оборудованному шлагбаумами и светофорами (сигналы не горят). Чего следует ожидать?",
+    "options": [
+      "Автобус снизит скорость только при появлении поезда в зоне видимости",
+      "Автобус проедет без остановки, так как переезд оборудован шлагбаумами",
+      "Школьный автобус обязан остановиться перед переездом независимо от наличия шлагбаумов и огней",
+      "Школьный автобус остановится только в учебные часы с 8:00 до 16:00"
+    ],
+    "correct": 2,
+    "explanation": "По правилам Онтарио школьные автобусы обязаны останавливаться на всех железнодорожных переездах — независимо от того, оборудованы ли они шлагбаумами и сигналами (Driver’s Handbook, стр. 58). Двигаясь за школьным или рейсовым автобусом, держите запас дистанции и будьте готовы остановиться.",
+    "misconception": "Ожидать, что при поднятом шлагбауме школьный автобус не станет останавливаться перед путями.",
+    "source": "MTO Driver’s Handbook, стр. 58",
+    "v": 1,
+    "status": "VERIFIED",
+    "verification": "Проверено дословно по Driver’s Handbook (2026), стр. 58.",
+    "examSection": "rules",
+    "topicL1": "rules",
+    "topicL2": "railway",
+    "topicL3": "school-bus-stops-railway",
+    "conceptId": "rules.railway.school-bus-must-stop",
+    "signId": "",
+    "signFamily": "",
+    "licensingTag": false,
+    "examEligible": true,
+    "studyEligible": true,
+    "needsReview": false,
+    "verificationStatus": "VERIFIED"
+  },
+  {
+    "id": "m1-v66-024",
+    "topic": "Велосипедисты",
+    "difficulty": "easy",
+    "q": "Перед пешеходным переходом на регулируемом перекрёстке на асфальте нанесена выделенная зона с белым символом велосипеда — велобокс (bike box). Где нужно остановиться на красный сигнал светофора?",
+    "options": [
+      "Наполовину внутри велобокса, чтобы лучше видеть перекрёсток",
+      "Остановиться до стоп-линии перед велобоксом, не въезжая в него",
+      "Вплотную к пешеходному переходу впереди велобокса",
+      "Внутри велобокса, если в данный момент там нет велосипедистов"
+    ],
+    "correct": 1,
+    "explanation": "Велобокс (bike box) предназначен для безопасного ожидания и старта велосипедистов перед моторным транспортом. Водитель автомобиля или мотоцикла обязан останавливаться на сигнал светофора перед велобоксом и не заезжать внутрь него (Driver’s Handbook, стр. 46, Diagram 2-13).",
+    "misconception": "Считать, что мотоцикл из-за небольших размеров может делить велобокс с велосипедистами.",
+    "source": "MTO Driver’s Handbook, стр. 46 (Diagram 2-13, «Bike boxes»)",
+    "v": 2,
+    "status": "VERIFIED",
+    "verification": "Проверено дословно по Driver’s Handbook (2026), стр. 46.",
+    "examSection": "rules",
+    "topicL1": "vulnerable-users",
+    "topicL2": "sharing-road",
+    "topicL3": "bike-box",
+    "conceptId": "rules.cyclists.bike-box-stop-behind",
+    "signId": "",
+    "signFamily": "",
+    "licensingTag": false,
+    "examEligible": true,
+    "studyEligible": true,
+    "needsReview": false,
+    "verificationStatus": "VERIFIED"
+  },
+  {
+    "id": "m1-v66-025",
+    "topic": "Круговое движение",
+    "difficulty": "medium",
+    "q": "Вы уже движетесь внутри кругового перекрёстка (roundabout), когда приближается автомобиль экстренных служб с сиреной и мигалками. Как правильно действовать?",
+    "options": [
+      "Сделать ещё один полный круг, пропуская спецмашину по внешнему радиусу",
+      "Выехать на свой съезд и остановиться справа за направляющим островком",
+      "Немедленно остановиться внутри кольца у внутреннего островка",
+      "Прижаться к внешнему бордюру внутри кольца и заглушить двигатель"
+    ],
+    "correct": 1,
+    "explanation": "Не останавливайтесь внутри кругового перекрёстка — это заблокирует проезд. Выезжайте на запланированный съезд, проезжайте за направляющий островок (traffic island) и только затем прижмитесь к краю и остановитесь (Driver’s Handbook, стр. 69). Если вы ещё не въехали на круг — прижмитесь вправо до въезда и подождите.",
+    "misconception": "Останавливаться прямо внутри кругового движения, перекрывая единственную свободную траекторию для спецмашины.",
+    "source": "MTO Driver’s Handbook, стр. 69 («Pull over for emergency vehicles»)",
+    "v": 1,
+    "status": "VERIFIED",
+    "verification": "Проверено дословно по Driver’s Handbook (2026), стр. 69.",
+    "examSection": "rules",
+    "topicL1": "roundabout",
+    "topicL2": "roundabout",
+    "topicL3": "emergency-in-roundabout",
+    "conceptId": "rules.roundabout.emergency-vehicle",
+    "signId": "",
+    "signFamily": "",
+    "licensingTag": false,
+    "examEligible": true,
+    "studyEligible": true,
+    "needsReview": false,
+    "verificationStatus": "VERIFIED"
+  },
+  {
+    "id": "m1-v66-026",
+    "topic": "Разметка",
+    "difficulty": "easy",
+    "q": "Для чего предназначена центральная полоса двустороннего левого поворота (two-way left-turn lane) и что в ней запрещено делать?",
+    "options": [
+      "Для обгона медленных автомобилей в обоих направлениях",
+      "Только для левых поворотов с обоих направлений (не для обгона)",
+      "Для временной стоянки и разгрузки в часы вне пика",
+      "Для движения мотоциклов и автобусов при заторе в основных полосах"
+    ],
+    "correct": 1,
+    "explanation": "Центральная полоса двустороннего левого поворота используется водителями обоих направлений исключительно для перестроения перед левым поворотом. Использовать её для обгона или продолжительного движения прямо запрещено (Driver’s Handbook, стр. 73, 124).",
+    "misconception": "Выезжать в центральную полосу заранее за несколько кварталов или обгонять по ней.",
+    "source": "MTO Driver’s Handbook, стр. 73, 124",
+    "v": 1,
+    "status": "VERIFIED",
+    "verification": "Проверено по Driver’s Handbook (2026), стр. 73, 124.",
+    "examSection": "rules",
+    "topicL1": "road-markings",
+    "topicL2": "lane-markings",
+    "topicL3": "two-way-left-turn-use",
+    "conceptId": "rules.markings.two-way-left-turn-no-pass",
+    "signId": "",
+    "signFamily": "",
+    "licensingTag": false,
+    "examEligible": true,
+    "studyEligible": true,
+    "needsReview": false,
+    "verificationStatus": "VERIFIED"
+  },
+  {
+    "id": "m1-v66-027",
+    "topic": "Светофоры",
+    "difficulty": "medium",
+    "q": "Над обычным светофором расположен круглый дополнительный сигнал с белой вертикальной полосой на тёмном фоне (transit priority signal). Что он означает?",
+    "options": [
+      "Общественный транспорт получает приоритет; остальные обязаны уступить",
+      "На перекрёстке разрешён сквозной проезд велосипедистов на красный свет",
+      "Всем водителям разрешено ехать только прямо без поворотов",
+      "Светофор перешёл в ночной мигающий режим"
+    ],
+    "correct": 0,
+    "explanation": "Приоритетный сигнал для общественного транспорта (белая вертикальная полоса на тёмном фоне над основным светофором) разрешает автобусам и трамваям проехать прямо или повернуть, пока для остального конфликтующего транспорта горит красный. Все остальные водители и пешеходы обязаны уступить общественному транспорту (Driver’s Handbook, стр. 145).",
+    "misconception": "Принимать белую вертикальную полосу за зелёный сигнал для всех транспортных средств.",
+    "source": "MTO Driver’s Handbook, «Transit priority signals», стр. 145",
+    "v": 1,
+    "status": "VERIFIED",
+    "verification": "Проверено дословно по Driver’s Handbook (2026), стр. 145.",
+    "examSection": "rules",
+    "topicL1": "traffic-light",
+    "topicL2": "traffic-lights",
+    "topicL3": "transit-priority",
+    "conceptId": "rules.signals.transit-priority-white-bar",
+    "signId": "",
+    "signFamily": "",
+    "licensingTag": false,
+    "examEligible": true,
+    "studyEligible": true,
+    "needsReview": false,
+    "verificationStatus": "VERIFIED"
+  },
+  {
+    "id": "m1-v66-028",
+    "topic": "Светофоры",
+    "difficulty": "medium",
+    "q": "На перекрёстке с полностью защищённым левым поворотом (отдельный светофор для левой полосы) после зелёной и жёлтой стрелок для поворота налево загорелся отдельный красный сигнал, а для движения прямо включился зелёный. Можно ли начать поворот налево?",
+    "options": [
+      "Да, если вы уже включили левый указатель поворота",
+      "Да, но только мотоциклам после полной остановки",
+      "Да, если навстречу нет автомобилей и пешеходов",
+      "Нет: отдельный красный сигнал запрещает начинать левый поворот"
+    ],
+    "correct": 3,
+    "explanation": "На перекрёстках с отдельным светофором для полностью защищённого левого поворота (fully protected left turn, Driver’s Handbook, стр. 146) после зелёной и жёлтой фазы загорается красный свет именно для левого поворота. Начинать левый поворот при таком красном сигнале запрещено, даже если для полос «прямо и направо» горит зелёный.",
+    "misconception": "Поворачивать налево «на общий зелёный» на перекрёстке с отдельным красным сигналом для левой полосы.",
+    "source": "MTO Driver’s Handbook, «Fully protected left turn», стр. 146",
+    "v": 1,
+    "status": "VERIFIED",
+    "verification": "Проверено дословно по Driver’s Handbook (2026), стр. 146.",
+    "examSection": "rules",
+    "topicL1": "traffic-light",
+    "topicL2": "traffic-lights",
+    "topicL3": "fully-protected-left",
+    "conceptId": "rules.signals.fully-protected-left-red",
+    "signId": "",
+    "signFamily": "",
+    "licensingTag": false,
+    "examEligible": true,
+    "studyEligible": true,
+    "needsReview": false,
+    "verificationStatus": "VERIFIED"
+  },
+  {
+    "id": "m1-v66-029",
+    "topic": "Светофоры",
+    "difficulty": "easy",
+    "q": "Вы поворачиваете на зелёный свет, а на пешеходном светофоре мигает оранжевая ладонь. В переходе уже находится пешеход, начавший переход раньше. Как вы обязаны действовать?",
+    "options": [
+      "Продолжить поворот перед пешеходом, так как ему уже запрещено переходить",
+      "Объехать пешехода сзади, не снижая скорости",
+      "Уступить дорогу пешеходу и дать ему безопасно завершить переход",
+      "Подать короткий звуковой сигнал, чтобы пешеход вернулся на тротуар"
+    ],
+    "correct": 2,
+    "explanation": "Мигающая оранжевая ладонь запрещает пешеходам начинать переход, но пешеходы, которые уже вышли на проезжую часть, имеют право завершить переход (Driver’s Handbook, стр. 148). Поворачивающий водитель обязан уступить им дорогу.",
+    "misconception": "Считать, что мигающая оранжевая ладонь лишает приоритета пешехода, который уже находится на переходе.",
+    "source": "MTO Driver’s Handbook, «Pedestrian signals», стр. 148",
+    "v": 1,
+    "status": "VERIFIED",
+    "verification": "Проверено по Driver’s Handbook (2026), стр. 148.",
+    "examSection": "rules",
+    "topicL1": "pedestrians",
+    "topicL2": "pedestrians",
+    "topicL3": "flashing-hand-yield",
+    "conceptId": "rules.pedestrians.flashing-orange-hand",
+    "signId": "",
+    "signFamily": "",
+    "licensingTag": false,
+    "examEligible": true,
+    "studyEligible": true,
+    "needsReview": false,
+    "verificationStatus": "VERIFIED"
+  },
+  {
+    "id": "m1-v66-030",
+    "topic": "Разметка",
+    "difficulty": "medium",
+    "q": "На многополосной дороге СЛЕВА от вашей полосы появились более широкие и чаще расположенные прерывистые линии (continuity lines). Что это означает, если вы хотите ехать дальше прямо?",
+    "options": [
+      "Перестроение влево через такие линии строго запрещено",
+      "Впереди начинается выделенная полоса HOV с обязательным въездом",
+      "Ваша полоса уходит на съезд; нужно безопасно перестроиться левее",
+      "Ваша полоса продолжается прямо без изменений"
+    ],
+    "correct": 2,
+    "explanation": "Более широкие и частые прерывистые линии называются линиями продолжения (continuity lines, Driver’s Handbook, стр. 151, Diagram 3-3). Если они расположены СЛЕВА от вашей полосы, ваша полоса заканчивается или уходит на съезд — чтобы продолжить движение прямо, безопасно перестройтесь влево. Если они СПРАВА от вас — ваша полоса продолжается прямо.",
+    "misconception": "Не замечать различие между обычной пунктирной линией и более частыми широкими continuity lines перед съездами.",
+    "source": "MTO Driver’s Handbook, стр. 151 (Diagram 3-3, «Continuity lines»)",
+    "v": 1,
+    "status": "VERIFIED",
+    "verification": "Проверено дословно по Driver’s Handbook (2026), стр. 151.",
+    "examSection": "rules",
+    "topicL1": "road-markings",
+    "topicL2": "road-markings",
+    "topicL3": "continuity-lines",
+    "conceptId": "rules.markings.continuity-lines-left",
+    "signId": "",
+    "signFamily": "",
+    "licensingTag": false,
+    "examEligible": true,
+    "studyEligible": true,
+    "needsReview": false,
+    "verificationStatus": "VERIFIED"
+  },
+  {
+    "id": "m1-v66-031",
+    "topic": "Передачи",
+    "difficulty": "medium",
+    "q": "При трогании на мотоцикле с ручным сцеплением в гору (на подъёме) в какой момент рекомендуется отпустить задний (ножной) тормоз?",
+    "options": [
+      "До включения первой передачи, удерживая мотоцикл ногами на асфальте",
+      "Одновременно с резким отпусканием рычага сцепления",
+      "После того как сцепление полностью отпущено и мотоцикл набрал скорость",
+      "В момент, когда сцепление начинает схватывать при плавной подаче газа"
+    ],
+    "correct": 3,
+    "explanation": "По Motorcycle Handbook (стр. 56, «Starting on a hill»): удерживайте мотоцикл передним тормозом при запуске и включении 1-й передачи, затем перейдите на задний (ножной) тормоз, слегка добавьте газ, плавно отпускайте сцепление и отпустите ножной тормоз в момент, когда сцепление начинает схватывать (engage). Это предотвращает откат назад и остановку двигателя.",
+    "misconception": "Отпускать тормоз слишком рано (откат назад) или слишком резко бросать сцепление (отрыв переднего колеса или остановка двигателя).",
+    "source": "MTO Motorcycle Handbook, «Starting on a hill», стр. 56",
+    "v": 1,
+    "status": "VERIFIED",
+    "verification": "Проверено дословно по Motorcycle Handbook (2026), стр. 56.",
+    "examSection": "motorcycle",
+    "topicL1": "gears",
+    "topicL2": "gears",
+    "topicL3": "hill-start",
+    "conceptId": "motorcycle.hill-start.release-foot-brake",
+    "signId": "",
+    "signFamily": "",
+    "licensingTag": false,
+    "examEligible": true,
+    "studyEligible": true,
+    "needsReview": false,
+    "verificationStatus": "VERIFIED"
+  },
+  {
+    "id": "m1-v66-032",
+    "topic": "Перекрёстки",
+    "difficulty": "medium",
+    "q": "Вы подъезжаете на мотоцикле к перекрёстку, где встречный автомобиль ждёт возможности повернуть налево перед вами. Какой комплекс действий рекомендует MTO?",
+    "options": [
+      "Немедленно остановиться перед любым зелёным перекрёстком, где стоит встречный автомобиль",
+      "Прибавить газ, сместиться к осевой линии и смотреть только на фары этого автомобиля",
+      "Быть готовым замедлиться, сместиться правее в своей полосе для большего запаса, продумать путь отхода и контролировать весь перекрёсток",
+      "Включить дальний свет и двигаться строго по левому следу колёс без изменения скорости"
+    ],
+    "correct": 2,
+    "explanation": "Левый поворот встречного автомобиля перед мотоциклом — одна из самых частых причин столкновений. Motorcycle Handbook (стр. 57, «Vehicles turning left in front of you») рекомендует: быть готовым замедлиться, занять оборонительную позицию правее в полосе, заранее оценить путь ухода или остановки и не фиксироваться взглядом только на этой машине, контролируя весь перекрёсток.",
+    "misconception": "Ускоряться, рассчитывая «проскочить», или смотреть только на встречную машину, упуская пешеходов и другие авто.",
+    "source": "MTO Motorcycle Handbook, «Vehicles turning left in front of you», стр. 57",
+    "v": 1,
+    "status": "VERIFIED",
+    "verification": "Проверено дословно по Motorcycle Handbook (2026), стр. 57.",
+    "examSection": "motorcycle",
+    "topicL1": "intersection",
+    "topicL2": "position",
+    "topicL3": "oncoming-left-turn",
+    "conceptId": "motorcycle.intersection.oncoming-left-turn",
+    "signId": "",
+    "signFamily": "",
+    "licensingTag": false,
+    "examEligible": true,
+    "studyEligible": true,
+    "needsReview": false,
+    "verificationStatus": "VERIFIED"
+  },
+  {
+    "id": "m1-v66-033",
+    "topic": "Правила движения",
+    "difficulty": "easy",
+    "q": "Вы съезжаете с автомагистрали (freeway) на мотоцикле в нормальных условиях через стандартную свободную полосу замедления справа. Когда следует снижать скорость?",
+    "options": [
+      "Заранее в основной полосе автомагистрали за 300 метров до съезда",
+      "Плавно после перестроения на полосу замедления (не тормозя в основном потоке)",
+      "Только непосредственно перед поворотом в конце съезда",
+      "Выжав сцепление в основной полосе и катясь накатом на съезд"
+    ],
+    "correct": 1,
+    "explanation": "Чтобы не создавать угрозу наезда сзади в скоростном потоке, подайте сигнал заранее, перестройтесь на полосу замедления (deceleration lane) и плавно снижайте скорость уже на ней до безопасной скорости съезда (Motorcycle Handbook, стр. 60; Driver’s Handbook, стр. 86).",
+    "misconception": "Резко тормозить ещё в основной полосе автомагистрали до начала полосы замедления.",
+    "source": "MTO Motorcycle Handbook, стр. 60; Driver’s Handbook, стр. 86",
+    "v": 1,
+    "status": "VERIFIED",
+    "verification": "Проверено по Motorcycle Handbook (2026), стр. 60 и Driver’s Handbook, стр. 86.",
+    "examSection": "motorcycle",
+    "topicL1": "motorcycle",
+    "topicL2": "adverse-conditions",
+    "topicL3": "freeway-exit",
+    "conceptId": "motorcycle.freeway.exit-deceleration-lane",
+    "signId": "",
+    "signFamily": "",
+    "licensingTag": false,
+    "examEligible": true,
+    "studyEligible": true,
+    "needsReview": false,
+    "verificationStatus": "VERIFIED"
+  },
+  {
+    "id": "m1-v66-034",
+    "topic": "Видимость и погода",
+    "difficulty": "medium",
+    "q": "Вы попали в густой туман. Какие действия рекомендует руководство MTO?",
+    "options": [
+      "Остановиться прямо в своей полосе с включённой аварийной сигнализацией",
+      "Ускориться, чтобы быстрее выехать из полосы тумана, ориентируясь по задним фонарям впереди",
+      "Включить дальний свет и ориентироваться по жёлтой осевой линии",
+      "Ближний свет, правый край как ориентир; при очень плохой видимости — съехать с дороги"
+    ],
+    "correct": 3,
+    "explanation": "В тумане (Motorcycle Handbook, стр. 65–66) лучший вариант — отложить поездку. Если туман застал в пути: плавно снизьте скорость, используйте ближний свет (дальний отражается от капель влаги и слепит), используйте правый край разметки как зрительный ориентир вместо осевой, увеличьте дистанцию и не обгоняйте. Если видимость слишком плохая — полностью съедьте с проезжей части в безопасное место для стоянки с ближним светом и аварийной сигнализацией.",
+    "misconception": "Включать дальний свет в тумане или останавливаться на самой проезжей части.",
+    "source": "MTO Motorcycle Handbook, «Driving in fog», стр. 65–66",
+    "v": 1,
+    "status": "VERIFIED",
+    "verification": "Проверено дословно по Motorcycle Handbook (2026), стр. 65–66.",
+    "examSection": "motorcycle",
+    "topicL1": "visibility",
+    "topicL2": "adverse-conditions",
+    "topicL3": "fog-low-beam",
+    "conceptId": "motorcycle.weather.dense-fog",
+    "signId": "",
+    "signFamily": "",
+    "licensingTag": false,
+    "examEligible": true,
+    "studyEligible": true,
+    "needsReview": false,
+    "verificationStatus": "VERIFIED"
+  },
+  {
+    "id": "m1-v66-035",
+    "topic": "Опасные покрытия",
+    "difficulty": "medium",
+    "q": "В холодную погоду дорога впереди выглядит как тёмный блестящий асфальт, особенно в тени, на мостах и путепроводах. О чём предупреждает руководство MTO?",
+    "options": [
+      "На мостах и путепроводах дорога замерзает в последнюю очередь",
+      "Это признак свежеуложенного асфальта с повышенным сцеплением",
+      "Там может быть тонкий слой «чёрного льда» (black ice); заранее снизьте скорость и избегайте резких манёвров",
+      "Достаточно кратковременно резко затормозить, чтобы проверить сцепление"
+    ],
+    "correct": 2,
+    "explanation": "Участки дороги в тени, на мостах и путепроводах промерзают первыми. Если асфальт выглядит чёрным и блестящим, на нём может быть тонкий почти невидимый слой льда — black ice (Driver’s Handbook, стр. 109; Motorcycle Handbook, стр. 66–67). Заранее плавно снизьте скорость и избегайте резких торможений и поворотов.",
+    "misconception": "Принимать «чёрный лёд» за просто влажный асфальт и проверять его резким торможением.",
+    "source": "MTO Driver’s Handbook, стр. 109 («Ice»); Motorcycle Handbook, стр. 66–67",
+    "v": 1,
+    "status": "VERIFIED",
+    "verification": "Проверено дословно по Driver’s Handbook (2026), стр. 109 и Motorcycle Handbook, стр. 66–67.",
+    "examSection": "motorcycle",
+    "topicL1": "surface",
+    "topicL2": "adverse-conditions",
+    "topicL3": "black-ice",
+    "conceptId": "motorcycle.surface.black-ice-bridges",
+    "signId": "",
+    "signFamily": "",
+    "licensingTag": false,
+    "examEligible": true,
+    "studyEligible": true,
+    "needsReview": false,
+    "verificationStatus": "VERIFIED"
+  },
+  {
+    "id": "m1-v66-036",
+    "topic": "Осмотр мотоцикла",
+    "difficulty": "easy",
+    "q": "Какую минимальную глубину протектора шин мотоцикла рекомендует руководство MTO Motorcycle Handbook?",
+    "options": [
+      "Не менее 1,5 мм",
+      "Не менее 5,0 мм",
+      "Не менее 0,5 мм",
+      "Не менее 3,5 мм"
+    ],
+    "correct": 0,
+    "explanation": "Официальное Motorcycle Handbook (стр. 81, раздел обслуживания) указывает, что глубина протектора шин мотоцикла должна составлять не менее 1,5 мм. Изношенный протектор резко ухудшает тормозное сцепление на мокрой дороге; также регулярно проверяйте шины на порезы, трещины, грыжи и давление.",
+    "misconception": "Откладывать замену шин до полного исчезновения рисунка протектора.",
+    "source": "MTO Motorcycle Handbook, стр. 81",
+    "v": 1,
+    "status": "VERIFIED",
+    "verification": "Проверено дословно по Motorcycle Handbook (2026), стр. 81.",
+    "examSection": "motorcycle",
+    "topicL1": "inspection",
+    "topicL2": "tyre-tread-pressure",
+    "topicL3": "tread-1-5mm",
+    "conceptId": "motorcycle.inspection.tread-1-5mm",
+    "signId": "",
+    "signFamily": "",
+    "licensingTag": false,
+    "examEligible": true,
+    "studyEligible": true,
+    "needsReview": false,
+    "verificationStatus": "VERIFIED"
+  },
+  {
+    "id": "m1-v66-037",
+    "topic": "Зеркала",
+    "difficulty": "easy",
+    "q": "Как часто руководство MTO Motorcycle Handbook рекомендует проверять зеркала заднего вида во время движения?",
+    "options": [
+      "Примерно раз в 30–40 секунд на свободной дороге",
+      "Только на автомагистралях со скоростью выше 80 км/ч",
+      "Только непосредственно перед сменой полосы или поворотом",
+      "Каждые 5–7 секунд, а также перед торможением, поворотом и сменой полосы"
+    ],
+    "correct": 3,
+    "explanation": "Motorcycle Handbook (стр. 40, «Check your mirrors») рекомендует проверять зеркала каждые 5–7 секунд, чтобы постоянно представлять обстановку позади, а особенно — перед замедлением или остановкой, перед поворотом и перед сменой полосы (дополняя зеркала взглядом через плечо).",
+    "misconception": "Смотреть в зеркала только в момент перестроения — тогда приближающийся сзади транспорт может застать врасплох при экстренном торможении.",
+    "source": "MTO Motorcycle Handbook, «Check your mirrors», стр. 40",
+    "v": 1,
+    "status": "VERIFIED",
+    "verification": "Проверено дословно по Motorcycle Handbook (2026), стр. 40.",
+    "examSection": "motorcycle",
+    "topicL1": "visibility",
+    "topicL2": "mirrors-adjust",
+    "topicL3": "every-5-7-seconds",
+    "conceptId": "motorcycle.mirrors.check-5-7-seconds",
+    "signId": "",
+    "signFamily": "",
+    "licensingTag": false,
+    "examEligible": true,
+    "studyEligible": true,
+    "needsReview": false,
+    "verificationStatus": "VERIFIED"
+  },
+  {
+    "id": "m1-v66-038",
+    "topic": "Дистанция",
+    "difficulty": "medium",
+    "q": "Автомобиль позади вашего мотоцикла едет слишком близко (tailgating), и вы не можете сразу перестроиться в другую полосу. Как рекомендует действовать руководство MTO?",
+    "options": [
+      "Резко нажать на тормоз, чтобы «предупредить» водителя сзади",
+      "Съехать на левую обочину, не меняя скорости",
+      "Ускориться выше ограничения скорости, чтобы оторваться",
+      "Увеличить дистанцию до транспорта впереди; когда дорога освободится для безопасного обгона — плавно замедлиться"
+    ],
+    "correct": 3,
+    "explanation": "Если кто-то едет слишком близко сзади (Motorcycle Handbook, стр. 48, «Distance behind»): сначала по возможности смените полосу и пропустите его. Если перестроиться нельзя, увеличьте дистанцию до транспорта впереди (чтобы у вас обоих было больше времени на реакцию), а когда впереди будет безопасно для обгона — замедлитесь, чтобы он смог вас обогнать.",
+    "misconception": "«Учить» водителя сзади резким торможением — на мотоцикле столкновение сзади несёт тяжелейший риск травм.",
+    "source": "MTO Motorcycle Handbook, «Distance behind», стр. 48",
+    "v": 2,
+    "status": "VERIFIED",
+    "verification": "Проверено дословно по Motorcycle Handbook (2026), стр. 48.",
+    "examSection": "motorcycle",
+    "topicL1": "distance",
+    "topicL2": "space-cushion-purpose",
+    "topicL3": "tailgater",
+    "conceptId": "motorcycle.distance.handle-tailgater",
+    "signId": "",
+    "signFamily": "",
+    "licensingTag": false,
+    "examEligible": true,
+    "studyEligible": true,
+    "needsReview": false,
+    "verificationStatus": "VERIFIED"
+  },
+  {
+    "id": "m1-v66-039",
+    "topic": "Подготовка",
+    "difficulty": "easy",
+    "q": "Какая посадка на мотоцикле во время движения считается правильной согласно MTO Motorcycle Handbook?",
+    "options": [
+      "Держать рукоятки максимально слабо, касаясь их кончиками пальцев",
+      "Отклониться далеко назад с полностью выпрямленными руками для лучшего упора",
+      "Сильно наклонить корпус вперёд и прижать локти к рулю на любой скорости",
+      "Сидеть достаточно прямо и близко к рулю, чтобы руки были слегка согнуты и позволяли поворачивать руль без вытягивания"
+    ],
+    "correct": 3,
+    "explanation": "По Motorcycle Handbook (стр. 33, «Driving along») корпус должен быть достаточно прямым, сидеть следует достаточно близко к рулю, чтобы руки оставались слегка согнутыми и вы могли поворачивать руль, не вытягиваясь. Держите рукоятки достаточно уверенно, чтобы не потерять хват на неровностях.",
+    "misconception": "Ехать с полностью прямыми «заблокированными» руками — это сковывает управление и передаёт удары от неровностей в руль.",
+    "source": "MTO Motorcycle Handbook, «Driving along», стр. 33",
+    "v": 1,
+    "status": "VERIFIED",
+    "verification": "Проверено дословно по Motorcycle Handbook (2026), стр. 33.",
+    "examSection": "motorcycle",
+    "topicL1": "prep",
+    "topicL2": "controls",
+    "topicL3": "riding-posture",
+    "conceptId": "motorcycle.posture.arms-slightly-bent",
+    "signId": "",
+    "signFamily": "",
+    "licensingTag": false,
+    "examEligible": true,
+    "studyEligible": true,
+    "needsReview": false,
+    "verificationStatus": "VERIFIED"
+  },
+  {
+    "id": "m1-v66-040",
+    "topic": "Аварийные ситуации",
+    "difficulty": "medium",
+    "q": "На проезжей части прямо перед мотоциклом оказался предмет (обломок), который уже невозможно безопасно объехать. Какие три шага рекомендует MTO Motorcycle Handbook?",
+    "options": [
+      "Резко затормозить на самом предмете, наклонить мотоцикл и присесть на сиденье",
+      "Крепко держать руль, сохранять прямой курс и слегка привстать на подножках; после проезда остановиться и проверить шины и диски",
+      "Выжать сцепление, повернуть руль в сторону и перенести весь вес на переднее колесо",
+      "Ускориться с наклоном корпуса вбок, чтобы переднее колесо прошло по касательной"
+    ],
+    "correct": 1,
+    "explanation": "Если объехать препятствие уже невозможно (Motorcycle Handbook, стр. 73, «Driving over objects»): 1) крепко держите рукоятки руля; 2) сохраняйте прямой курс, чтобы мотоцикл оставался вертикально; 3) слегка привстаньте на подножках, чтобы руки и ноги погасили удар. После этого рекомендуется безопасно остановиться и осмотреть шины и обода на повреждения.",
+    "misconception": "Пытаться затормозить или резко вильнуть прямо на препятствии — в наклоне колесо легко срывается.",
+    "source": "MTO Motorcycle Handbook, «Driving over objects», стр. 73",
+    "v": 1,
+    "status": "VERIFIED",
+    "verification": "Проверено дословно по Motorcycle Handbook (2026), стр. 73.",
+    "examSection": "motorcycle",
+    "topicL1": "emergency",
+    "topicL2": "emergency",
+    "topicL3": "driving-over-objects",
+    "conceptId": "emergency.object",
+    "signId": "",
+    "signFamily": "",
+    "licensingTag": false,
+    "examEligible": true,
+    "studyEligible": true,
+    "needsReview": false,
+    "verificationStatus": "VERIFIED"
+  },
+  {
+    "id": "m1-v66-041",
+    "topic": "Подготовка",
+    "difficulty": "easy",
+    "q": "Могут ли обычные безрецептурные лекарства (например, таблетки от простуды или аллергии) и сильная усталость мешать безопасному управлению мотоциклом согласно MTO?",
+    "options": [
+      "Нет, опасность представляют только алкоголь и нелегальные наркотики",
+      "Рецептурные и безрецептурные препараты безопасны для вождения, если они куплены в аптеке",
+      "Да: лекарства и усталость снижают реакцию, внимание и равновесие",
+      "Только если лекарство принимается одновременно с алкоголем"
+    ],
+    "correct": 2,
+    "explanation": "Motorcycle Handbook (стр. 15, «Get into the right frame of mind» / «Avoid drugs and alcohol») прямо предупреждает: не садитесь за руль при болезни, усталости, травме или эмоциональном расстройстве; почти любые препараты — включая рецептурные и безрецептурные (например, от простуды или аллергии) — могут вызывать слабость, головокружение или сонливость и делать езду опасной или незаконной при нарушении способности управлять.",
+    "misconception": "Считать, что раз препарат легальный или выписан врачом, с ним всегда можно садиться за руль мотоцикла.",
+    "source": "MTO Motorcycle Handbook, стр. 15; Ontario.ca (Impaired driving)",
+    "v": 1,
+    "status": "VERIFIED",
+    "verification": "Проверено дословно по Motorcycle Handbook (2026), стр. 15.",
+    "examSection": "motorcycle",
+    "topicL1": "prep",
+    "topicL2": "visibility",
+    "topicL3": "fatigue-and-medications",
+    "conceptId": "motorcycle.prep.fatigue-and-otc-meds",
+    "signId": "",
+    "signFamily": "",
+    "licensingTag": false,
+    "examEligible": true,
+    "studyEligible": true,
+    "needsReview": false,
+    "verificationStatus": "VERIFIED"
+  },
+  {
+    "id": "m1-v66-042",
+    "topic": "Аварийные ситуации",
+    "difficulty": "medium",
+    "q": "На дороге прямо перед мотоциклом внезапно появилось животное. Какой подход рекомендует руководство MTO Motorcycle Handbook?",
+    "options": [
+      "Всегда ускоряться, чтобы проехать мимо животного раньше, чем оно двинется",
+      "Тормозить и избегать опасного виляния в соседний или встречный поток",
+      "Всегда резко объезжать любое животное с выездом на соседнюю или встречную полосу",
+      "Если за мотоциклом бежит собака — отмахнуться от неё ногой, не сбавляя скорости"
+    ],
+    "correct": 1,
+    "explanation": "По Motorcycle Handbook (стр. 74, «Animals on the road») следует избегать резкого объезда, который может привести к столкновению с другим автомобилем: тормозите и готовьтесь остановиться. Если остановиться не успеваете, при встрече с крупным животным (собакой, лосем) постарайтесь объехать его в пределах своей полосы; при встрече с мелким животным удар с ним безопаснее выезда под встречный транспорт. Если за вами гонится собака — не пытайтесь пинать её ногой, чтобы не потерять управление.",
+    "misconception": "Рефлекторно выкручивать руль на встречную полосу из-за мелкого животного или пытаться оттолкнуть бегущую собаку ногой.",
+    "source": "MTO Motorcycle Handbook, «Animals on the road», стр. 74",
+    "v": 1,
+    "status": "VERIFIED",
+    "verification": "Проверено дословно по Motorcycle Handbook (2026), стр. 74.",
+    "examSection": "motorcycle",
+    "topicL1": "emergency",
+    "topicL2": "emergency",
+    "topicL3": "animals-on-road",
+    "conceptId": "emergency.animal",
+    "signId": "",
+    "signFamily": "",
+    "licensingTag": false,
+    "examEligible": true,
+    "studyEligible": true,
+    "needsReview": false,
+    "verificationStatus": "VERIFIED"
+  },
+  {
+    "id": "m1-v66-043",
+    "topic": "Торможение",
+    "difficulty": "medium",
+    "q": "При экстренном торможении на мотоцикле без ABS одно из колёс заблокировалось. Как рекомендует действовать MTO (threshold braking)?",
+    "options": [
+      "Кратковременно отпустить тормоз, чтобы колесо закрутилось, и снова плавно затормозить до грани блокировки",
+      "Резко повернуть руль в сторону заноса, не ослабляя тормоз",
+      "Полностью отпустить оба тормоза и тормозить только двигателем",
+      "Увеличить давление на тормоз до полной остановки мотоцикла"
+    ],
+    "correct": 0,
+    "explanation": "По Motorcycle Handbook (стр. 72, threshold braking) при блокировке любого колеса на мотоцикле без ABS нужно кратковременно отпустить тормоз, чтобы колесо снова начало катиться, а затем плавно приложить тормозное усилие, не доводя до повторной блокировки.",
+    "misconception": "Удерживать заблокированное колесо до остановки — это ведёт к потере сцепления и падению.",
+    "source": "MTO Motorcycle Handbook, «Emergency stops / threshold braking», стр. 72",
+    "v": 1,
+    "status": "VERIFIED",
+    "verification": "Проверено дословно по Motorcycle Handbook (2026), стр. 72.",
+    "examSection": "motorcycle",
+    "topicL1": "braking",
+    "topicL2": "locked-wheel-release",
+    "topicL3": "threshold-braking",
+    "conceptId": "braking.locked-wheel-release",
+    "signId": "",
+    "signFamily": "",
     "licensingTag": false,
     "examEligible": true,
     "studyEligible": true,

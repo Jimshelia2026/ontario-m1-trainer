@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" role="img" aria-label="Школьный автобус: неразделённая и разделённая дорога, минимум 20 метров сзади">
+<title>Школьный автобус и правило Move Over</title>
+<rect width="640" height="420" fill="#ffffff"/>
+<text x="320" y="28" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="14.5" font-weight="bold" fill="#1b1f24" text-anchor="middle">Остановка перед школьным автобусом: мигающие красные огни или STOP</text>
+
+<text x="30" y="54" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="12" font-weight="bold" fill="#b42318">1. Дорога БЕЗ разделителя: останавливаются ОБА направления</text>
+<rect x="30" y="62" width="580" height="84" rx="8" fill="#e2e8f0" stroke="#94a3b8"/>
+<line x1="30" y1="104" x2="610" y2="104" stroke="#eab308" stroke-width="3"/>
+<rect x="270" y="110" width="128" height="30" rx="6" fill="#eab308" stroke="#854d0e" stroke-width="2"/>
+<text x="334" y="130" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="11" font-weight="bold" fill="#1b1f24" text-anchor="middle">ШКОЛЬНЫЙ АВТОБУС</text>
+<circle cx="272" cy="112" r="5" fill="#dc2626"/>
+<circle cx="396" cy="112" r="5" fill="#dc2626"/>
+<rect x="86" y="114" width="58" height="22" rx="5" fill="#1d6fd8"/>
+<text x="115" y="129" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="10.5" font-weight="bold" fill="#ffffff" text-anchor="middle">СТОП</text>
+<line x1="150" y1="125" x2="264" y2="125" stroke="#b42318" stroke-width="2" stroke-dasharray="5 3"/>
+<text x="207" y="119" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="11" font-weight="bold" fill="#b42318" text-anchor="middle">мин. 20 м</text>
+<rect x="468" y="72" width="66" height="24" rx="5" fill="#b42318"/>
+<text x="501" y="88" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="10.5" font-weight="bold" fill="#ffffff" text-anchor="middle">СТОП ←</text>
+
+<text x="30" y="176" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="12" font-weight="bold" fill="#1a7f37">2. Физический разделитель (median): встречный поток едет осторожно</text>
+<rect x="30" y="184" width="580" height="94" rx="8" fill="#e2e8f0" stroke="#94a3b8"/>
+<rect x="30" y="225" width="580" height="12" fill="#64748b"/>
+<text x="320" y="234" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="9.5" font-weight="bold" fill="#ffffff" text-anchor="middle">ФИЗИЧЕСКИЙ РАЗДЕЛИТЕЛЬ (MEDIAN)</text>
+<rect x="270" y="242" width="128" height="30" rx="6" fill="#eab308" stroke="#854d0e" stroke-width="2"/>
+<text x="334" y="262" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="11" font-weight="bold" fill="#1b1f24" text-anchor="middle">ШКОЛЬНЫЙ АВТОБУС</text>
+<circle cx="272" cy="244" r="5" fill="#dc2626"/>
+<circle cx="396" cy="244" r="5" fill="#dc2626"/>
+<rect x="86" y="246" width="58" height="22" rx="5" fill="#1d6fd8"/>
+<text x="115" y="261" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="10.5" font-weight="bold" fill="#ffffff" text-anchor="middle">СТОП</text>
+<text x="207" y="256" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="11" font-weight="bold" fill="#b42318" text-anchor="middle">мин. 20 м</text>
+<rect x="448" y="194" width="110" height="24" rx="5" fill="#1a7f37"/>
+<text x="503" y="210" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="10.5" font-weight="bold" fill="#ffffff" text-anchor="middle">Едет осторожно ←</text>
+
+<text x="30" y="308" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="11.5" fill="#1b1f24">• Янтарные огни — предупреждение; мигающие красные огни или знак STOP — обязательный стоп.</text>
+<text x="30" y="329" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="11.5" fill="#1b1f24">• Move Over: у стоящих спецмашин (красные / красно-синие огни) и эвакуаторов</text>
+<text x="40" y="346" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="11.5" fill="#1b1f24">(янтарные огни) снизьте скорость и перестройтесь дальше, если безопасно.</text>
+<text x="30" y="388" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="11" fill="#5b6470">Источник: MTO Driver’s Handbook, стр. 59, 97–100; HTA s. 159, s. 175.</text>
+</svg>

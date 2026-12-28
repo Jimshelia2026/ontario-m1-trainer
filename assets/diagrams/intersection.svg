@@ -1,1 +1,50 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520" role="img" aria-label="Перекрёсток: уступание и смещение"><title>Перекрёсток: уступание и смещение</title><rect width="640" height="520" fill="#ffffff"/><text x="320" y="34" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="14" font-weight="bold" fill="#1b1f24" text-anchor="middle">Перекрёсток: кто уступает и как отойти от машины</text><rect x="250" y="60" width="140" height="190" fill="#d9dee6"/><rect x="60" y="130" width="520" height="80" fill="#d9dee6"/><line x1="320" y1="60" x2="320" y2="250" stroke="#f5c542" stroke-width="3" stroke-dasharray="10 10"/><defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1a7f37"/></marker></defs><rect x="300" y="170" width="16" height="36" rx="5" fill="#1d6fd8"/><text x="282" y="198" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="11" font-weight="normal" fill="#1d6fd8" text-anchor="end">мотоцикл</text><rect x="195" y="88" width="40" height="22" rx="4" fill="#5b6470"/><text x="215" y="80" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="11" font-weight="normal" fill="#5b6470" text-anchor="middle">машина</text><line x1="324" y1="186" x2="362" y2="162" stroke="#1a7f37" stroke-width="3" marker-end="url(#a)"/><text x="30" y="290" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="13" font-weight="bold" fill="#1b1f24" text-anchor="start">Смещайтесь от машины, которая может выехать:</text><text x="30" y="312" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="13" font-weight="normal" fill="#1b1f24" text-anchor="start">• Машина справа — переместитесь влево.</text><text x="30" y="333" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="13" font-weight="normal" fill="#1b1f24" text-anchor="start">• Машина слева или встречная, поворачивающая налево — вправо.</text><text x="30" y="374" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="13" font-weight="bold" fill="#1b1f24" text-anchor="start">Правила уступания:</text><text x="30" y="396" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="12" font-weight="normal" fill="#1b1f24" text-anchor="start">• Без знаков: уступите подъезжавшему раньше; одновременно — справа.</text><text x="30" y="416" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="12" font-weight="normal" fill="#1b1f24" text-anchor="start">• Все стороны «Стоп»: уступите первому остановившемуся.</text><text x="30" y="436" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="12" font-weight="normal" fill="#1b1f24" text-anchor="start">• Поворот налево: пропустите встречных и пешеходов.</text><text x="30" y="456" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="12" font-weight="normal" fill="#1b1f24" text-anchor="start">• Поворот направо: пропустите пешеходов.</text><text x="30" y="476" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="12" font-weight="normal" fill="#1b1f24" text-anchor="start">• Перед поворотом проверьте слепую зону на велосипедистов.</text><text x="30" y="500" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="11" font-weight="normal" fill="#5b6470" text-anchor="start">Источник: Motorcycle Handbook, стр. 42; Driver’s Handbook, стр. 54.</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 545" role="img" aria-label="Перекрёсток: уступание и оборонительное смещение">
+<title>Перекрёсток: уступание и оборонительное смещение</title>
+<rect width="640" height="545" fill="#ffffff"/>
+<defs>
+  <marker id="arr-g" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1a7f37"/></marker>
+  <marker id="arr-r" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#b42318"/></marker>
+  <marker id="arr-b" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1d6fd8"/></marker>
+</defs>
+<text x="320" y="28" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="14.5" font-weight="bold" fill="#1b1f24" text-anchor="middle">Перекрёсток: позиция мотоцикла и опасность левого поворота</text>
+
+<rect x="240" y="46" width="160" height="220" fill="#d9dee6"/>
+<rect x="50" y="114" width="540" height="84" fill="#d9dee6"/>
+<line x1="320" y1="46" x2="320" y2="114" stroke="#e0a800" stroke-width="3" stroke-dasharray="10 8"/>
+<line x1="320" y1="198" x2="320" y2="266" stroke="#e0a800" stroke-width="3" stroke-dasharray="10 8"/>
+<line x1="50" y1="156" x2="240" y2="156" stroke="#e0a800" stroke-width="3" stroke-dasharray="10 8"/>
+<line x1="400" y1="156" x2="590" y2="156" stroke="#e0a800" stroke-width="3" stroke-dasharray="10 8"/>
+<line x1="324" y1="200" x2="396" y2="200" stroke="#ffffff" stroke-width="4"/>
+<line x1="244" y1="112" x2="316" y2="112" stroke="#ffffff" stroke-width="4"/>
+<line x1="238" y1="160" x2="238" y2="196" stroke="#ffffff" stroke-width="4"/>
+
+<!-- Oncoming left-turning car in LEFT lane -->
+<rect x="266" y="70" width="32" height="44" rx="6" fill="#b42318"/>
+<text x="230" y="88" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="11" font-weight="bold" fill="#b42318" text-anchor="end">Встречное авто</text>
+<text x="230" y="102" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="10.5" fill="#b42318" text-anchor="end">(поворот налево)</text>
+<path d="M 282 114 Q 286 150 360 152" fill="none" stroke="#b42318" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#arr-r)"/>
+
+<!-- Side-street car on horizontal road -->
+<rect x="156" y="164" width="46" height="28" rx="5" fill="#5b6470"/>
+<text x="179" y="214" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="10.5" fill="#5b6470" text-anchor="middle">Авто со второстепенной</text>
+
+<!-- Motorcycle properly in RIGHT northbound lane -->
+<rect x="342" y="216" width="16" height="36" rx="5" fill="#1d6fd8"/>
+<line x1="350" y1="212" x2="350" y2="184" stroke="#1d6fd8" stroke-width="2.5" marker-end="url(#arr-b)"/>
+<path d="M 358 230 Q 376 222 380 194" fill="none" stroke="#1a7f37" stroke-width="3" marker-end="url(#arr-g)"/>
+<text x="410" y="226" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="11.5" font-weight="bold" fill="#1d6fd8">Мотоцикл (правая полоса ↑)</text>
+<text x="410" y="242" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="10.5" fill="#1a7f37">Смещение правее от встречного</text>
+
+<text x="28" y="294" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="12.5" font-weight="bold" fill="#1b1f24">Оборонительное положение (Motorcycle Handbook, стр. 42, 57):</text>
+<text x="28" y="315" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="11.5" fill="#1b1f24">• Встречное авто ждёт левого поворота или машина слева — сместитесь правее.</text>
+<text x="28" y="334" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="11.5" fill="#1b1f24">• Опасность выезда машины справа — сместитесь левее в своей полосе.</text>
+<text x="28" y="353" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="11.5" fill="#1b1f24">• Снизьте скорость заранее, оставьте путь ухода и смотрите на весь перекрёсток.</text>
+
+<text x="28" y="384" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="12.5" font-weight="bold" fill="#1b1f24">Правила приоритета (Driver’s Handbook, стр. 54):</text>
+<text x="28" y="405" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="11.5" fill="#1b1f24">• Без знаков: уступите подъехавшему раньше; при одновременном — справа.</text>
+<text x="28" y="424" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="11.5" fill="#1b1f24">• Все стороны «STOP» (all-way stop): первым едет первый остановившийся.</text>
+<text x="28" y="443" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="11.5" fill="#1b1f24">• Поворот налево: пропустите встречных и пешеходов.</text>
+<text x="28" y="462" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="11.5" fill="#1b1f24">• Поворот направо: пропустите пешеходов и проверьте слепую зону (велосипеды).</text>
+<text x="28" y="494" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="11" fill="#5b6470">Движение правостороннее (Онтарио).</text>
+<text x="28" y="512" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="11" fill="#5b6470">Источник: Motorcycle Handbook, стр. 42, 57; Driver’s Handbook, стр. 54.</text>
+</svg>

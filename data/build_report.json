@@ -1,25 +1,27 @@
 {
-  "version": "6.5",
-  "total": 368,
-  "eligible": 354,
-  "previous": 336,
-  "added": 32,
+  "version": "6.6.1",
+  "total": 408,
+  "eligible": 351,
+  "previous": 368,
+  "retiredDuplicates": 3,
+  "added": 43,
+  "hiddenSignImages": 46,
   "counts": {
     "signs": {
-      "all": 173,
-      "eligible": 171,
+      "all": 172,
+      "eligible": 124,
       "concepts": 74
     },
     "rules": {
-      "all": 67,
-      "eligible": 55,
-      "concepts": 53
+      "all": 96,
+      "eligible": 87,
+      "concepts": 85
     },
     "motorcycle": {
-      "all": 128,
-      "eligible": 128,
-      "concepts": 117
+      "all": 140,
+      "eligible": 140,
+      "concepts": 127
     }
   },
-  "bankFingerprint": "b368-ee2fa024d08f2bb8"
+  "bankFingerprint": "b408-026f94facb85250e"
 }

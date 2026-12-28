@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 390" role="img" aria-label="Размещение пассажира и груза на мотоцикле">
+<title>Размещение пассажира и груза на мотоцикле</title>
+<rect width="640" height="390" fill="#ffffff"/>
+<text x="320" y="28" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="14.5" font-weight="bold" fill="#1b1f24" text-anchor="middle">Пассажир и багаж: центр тяжести и запас дистанции</text>
+
+<circle cx="170" cy="182" r="34" fill="none" stroke="#334155" stroke-width="7"/>
+<circle cx="430" cy="182" r="34" fill="none" stroke="#334155" stroke-width="7"/>
+<line x1="170" y1="182" x2="260" y2="120" stroke="#5b6470" stroke-width="7" stroke-linecap="round"/>
+<line x1="260" y1="120" x2="395" y2="126" stroke="#5b6470" stroke-width="8" stroke-linecap="round"/>
+<line x1="395" y1="126" x2="430" y2="182" stroke="#5b6470" stroke-width="6"/>
+<line x1="250" y1="120" x2="292" y2="182" stroke="#5b6470" stroke-width="6"/>
+<line x1="292" y1="182" x2="430" y2="182" stroke="#5b6470" stroke-width="6"/>
+
+<rect x="336" y="94" width="84" height="32" rx="7" fill="#dcfce7" stroke="#1a7f37" stroke-width="2.5"/>
+<text x="378" y="114" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="11.5" font-weight="bold" fill="#1a7f37" text-anchor="middle">Груз ✓</text>
+
+<rect x="444" y="86" width="96" height="32" rx="7" fill="#fee2e2" stroke="#b42318" stroke-width="2" stroke-dasharray="5 3"/>
+<text x="492" y="106" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="11" font-weight="bold" fill="#b42318" text-anchor="middle">Слишком сзади ✗</text>
+
+<line x1="430" y1="134" x2="430" y2="230" stroke="#1d6fd8" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text x="430" y="244" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="11" fill="#1d6fd8" text-anchor="middle">Задняя ось</text>
+<text x="170" y="244" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="11" fill="#5b6470" text-anchor="middle">Переднее колесо</text>
+
+<text x="30" y="274" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="11.5" fill="#1b1f24">• На лицензии M1 пассажиры запрещены; на M2/M — только при наличии</text>
+<text x="40" y="291" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="11.5" fill="#1b1f24">подходящего сиденья и подножек.</text>
+<text x="30" y="311" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="11.5" fill="#1b1f24">• Пассажир держится за талию/бёдра, ноги на подножках даже на остановке.</text>
+<text x="30" y="331" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="11.5" fill="#1b1f24">• Груз крепите низко, над задней осью или перед ней; увеличьте дистанцию.</text>
+<text x="30" y="366" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="11" fill="#5b6470">Источник: MTO Motorcycle Handbook, стр. 69–71.</text>
+</svg>
