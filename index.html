@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ontario M1 — тренажёр знаний v6.6.1</title>
+<title>Ontario M1 — тренажёр знаний v6.7.1</title>
 <style>
   :root {
     --fs: 18px;
@@ -81,6 +81,7 @@
   .btn.primary:hover:not(:disabled) { background: var(--blue-hover); border-color: var(--blue-hover); }
   .btn.danger { color: var(--red); border-color: var(--red); background: var(--card); font-weight: 600; }
   .btn.danger:hover:not(:disabled) { background: var(--redbg); }
+  .btn.diff-active { background: var(--amberbg); color: var(--amber); border-color: var(--amber); font-weight: 600; }
   .btn.subtle { background: var(--bg); }
   button:disabled { opacity: .45; cursor: default; }
 
@@ -284,7 +285,9 @@
     .bar select { margin: 4px 0 0; width: 100%; }
     .q { font-size: 1.08em; }
     .opt { padding: 11px 12px; gap: 10px; }
-    .opt .mark { padding-left: 6px; font-size: .82em; }
+    .opt { display:grid; grid-template-columns:auto minmax(0,1fr); row-gap:4px; }
+    .opt .mark { grid-column:2; margin:0; padding:0; font-size:.82em; }
+    .opt > span:nth-child(2) { hyphens:auto; }
     .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .row > .toolbar { grid-column: 1 / -1; order: 2; }
     .row > [data-act="prev"], .row > [data-act="lprev"], .row > [data-act="sprev"] { order: 0; }
@@ -293,6 +296,9 @@
     .exam-tools-left, .exam-tools-right { width: 100%; justify-content: space-between; }
     .exam-tools-right .btn { flex: 1 1 auto; }
   }
+.study-head{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin:4px 0 10px}
+.study-head button{min-height:44px}.study-head button[aria-pressed=true]{border-color:#c88315}
+summary{cursor:pointer}#stage{overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -300,7 +306,7 @@
   <h1>
     <span class="title-full">Ontario M1 — тренажёр</span>
     <span class="title-short">Ontario M1</span>
-    <span class="ver-pill">v6.6.1</span>
+    <span class="ver-pill">v6.7.1</span>
   </h1>
   <button type="button" id="menuBtn" class="menu-btn" aria-expanded="false" aria-controls="menuPanel" aria-label="Открыть меню разделов">☰</button>
   <div id="menuPanel" class="menu-panel" role="dialog" aria-modal="true" aria-label="Меню разделов">
@@ -313,7 +319,7 @@
       <button data-mode="practice">Практика</button>
       <button data-mode="exam">Симуляция M1</button>
       <button data-mode="exam64">Симуляция 64</button>
-      <button data-mode="mistakes">Ошибки</button>
+      <button data-mode="mistakes">Ошибки и трудные</button>
       <button data-mode="signs">Знаки</button>
       <button data-mode="progress">Прогресс</button>
       <button data-mode="lessons">Уроки</button>
@@ -340,11 +346,11 @@
   </div>
   <div id="stage"></div>
 </main>
-<script src="questions.js?v=6.6.1"></script>
-<script src="signs.js?v=6.6.1"></script>
-<script src="lessons.js?v=6.6.1"></script>
-<script src="app.js?v=6.6.1"></script>
-<script src="exam64.js?v=6.6.1"></script>
-<script src="mobile-nav.js?v=6.6.1"></script>
+<script src="questions.js?v=6.7.1"></script>
+<script src="signs.js?v=6.7.1"></script>
+<script src="lessons.js?v=6.7.1"></script>
+<script src="app.js?v=6.7.1"></script>
+<script src="exam64.js?v=6.7.1"></script>
+<script src="mobile-nav.js?v=6.7.1"></script>
 </body>
 </html>

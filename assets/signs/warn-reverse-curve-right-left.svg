@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Road turns sharply right then left">
+<g transform="rotate(45 120 120)">
+  <rect x="38" y="38" width="164" height="164" rx="14" fill="#facc15" stroke="#111827" stroke-width="6"/>
+  <rect x="46" y="46" width="148" height="148" rx="9" fill="none" stroke="#111827" stroke-width="3"/>
+</g>
+<path d="M88 181V122H148V79M128 94L148 72L168 94" fill="none" stroke="#111827" stroke-width="14" stroke-linejoin="round"/>
+</svg>

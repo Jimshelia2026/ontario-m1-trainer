@@ -1,4 +1,4 @@
-/* Ontario M1 Trainer v6.6.1 — симуляция «M1 — 64 вопроса» (тренировочная модель, не официальный экзамен).
+/* Ontario M1 Trainer v6.7.1 — симуляция «M1 — 64 вопроса» (тренировочная модель, не официальный экзамен).
  * Движок — чистые функции (браузер и Node): пул, генератор, проверка плана и сессии, отпечаток банка,
  * подсчёт (0.1%, раздельный учёт ошибок и пропусков, строгая цель по разделам), надёжное хранение,
  * экспорт/импорт активной сессии из памяти при недоступном localStorage и обратная связь по пропускам.
@@ -137,7 +137,7 @@
     return { sections: rep, reason: reason };
   }
 
-  function generateExam(questions, seed) {
+  function generateExam(questions, seed, opts) {
     var pool = buildPool(questions), an = analyse(pool), owners = feasibleOwners(an);
     var fp = bankFingerprint(questions);
     if (!owners.length) return { ok: false, error: 'INSUFFICIENT_POOL', shortfall: shortfall(an), bankFingerprint: fp };
@@ -171,14 +171,21 @@
         chosen[sec].push(list[Math.floor(rng() * list.length)]);
       }
     }
+    var orderedBySection = !!(opts && opts.orderedBySection);
     var all = [].concat(chosen.signs, chosen.rules, chosen.motorcycle);
-    var order = shuffle(all.map(function (q) { return q.id; }), rng);
+    var order = orderedBySection
+      ? [].concat(
+          shuffle(chosen.signs.map(function (q) { return q.id; }), rng),
+          shuffle(chosen.rules.map(function (q) { return q.id; }), rng),
+          shuffle(chosen.motorcycle.map(function (q) { return q.id; }), rng)
+        )
+      : shuffle(all.map(function (q) { return q.id; }), rng);
     var sectionOf = {}, perms = {};
     SECTIONS.forEach(function (s) { chosen[s].forEach(function (q) { sectionOf[q.id] = s; }); });
     all.forEach(function (q) { perms[q.id] = shuffle([0, 1, 2, 3], rng); });
     var check = validatePlan({ order: order, sectionOf: sectionOf, perms: perms }, questions);
     if (!check.ok) return { ok: false, error: 'INTERNAL', reason: check.reason, bankFingerprint: fp };
-    return { ok: true, seed: seed >>> 0, order: order, sectionOf: sectionOf, perms: perms, bankFingerprint: fp };
+    return { ok: true, seed: seed >>> 0, order: order, sectionOf: sectionOf, perms: perms, bankFingerprint: fp, orderedBySection: orderedBySection };
   }
 
   function validatePlan(ex, questions) {
@@ -199,6 +206,7 @@
       if (!q) return fail('вопрос «' + id + '» отсутствует в банке');
       if (!isEligible(q)) return fail('вопрос «' + id + '» больше не допускается в экзамен (изменились статус или метки)');
       var sec = ex.sectionOf[id];
+      if (ex.orderedBySection && sec!==SECTIONS[i<20?0:(i<40?1:2)]) return fail('нарушен порядок разделов');
       if (sec !== q.examSection) return fail('раздел вопроса «' + id + '» не совпадает с банком');
       if (concepts.has(q.conceptId)) return fail('повторяется тема «' + q.conceptId + '»');
       concepts.add(q.conceptId);
@@ -211,7 +219,7 @@
       }
       counts[sec]++;
       var p = ex.perms[id];
-      if (!Array.isArray(p) || p.length !== 4 || p.slice().sort().join('') !== '0123') return fail('перестановка вариантов вопроса «' + id + '» неверна');
+      if (!Array.isArray(p) || p.length !== 4 || ![0,1,2,3].every(function(n){return p.includes(n);})) return fail('перестановка вариантов вопроса «' + id + '» неверна');
     }
     for (var s = 0; s < SECTIONS.length; s++) {
       var name = SECTIONS[s];
@@ -302,6 +310,17 @@
     return { status: status, reason: reason, backupKey: backedUp ? key : null, backedUp: backedUp, wasSubmitted: !!wasSubmitted };
   }
 
+  function staleEntry(ex) {
+    return {archiveKey:'stale64:'+ex.startedAt+':'+ex.seed,mode:'exam64',abandoned:true,reason:'bank-updated',
+      date:new Date().toISOString(),size:64,answered:Object.keys(ex.answers||{}).length};
+  }
+  function upgradeSession(ex,questions) {
+    if (ex.bankFingerprint!=='b448-ade6f32c339e6702' || !Array.isArray(ex.order)) return;
+    if (!validateSession(ex,questions).ok) return;
+    const changed=questions.filter(q=>q.changed671).map(q=>q.id);
+    if(ex.order.some(id=>changed.includes(id))) return;
+    ex.previousBank=ex.bankFingerprint; ex.bankFingerprint=bankFingerprint(questions);
+  }
   function readSession(storage, questions) {
     var raw = null;
     try { raw = storage.getItem(KEY); } catch (e) { return { status: 'unavailable', reason: 'хранилище недоступно', backedUp: false }; }
@@ -311,8 +330,16 @@
     try {
       if (ex && typeof ex === 'object' && ex.schema === SCHEMA) {
         if (typeof ex.bankFingerprint !== 'string') return discard(storage, raw, 'invalid', 'нет отпечатка банка вопросов', false);
+        upgradeSession(ex,questions);
         var fp = bankFingerprint(questions);
-        if (ex.bankFingerprint !== fp) return discard(storage, raw, 'bank-changed', 'банк вопросов обновлён до v6.6.1', ex.submitted === true);
+        if (ex.bankFingerprint !== fp) {
+          if(!ex.submitted && Array.isArray(ex.order)){
+            const entry=staleEntry(ex);
+            if(!readHistory(storage).some(h=>h?.archiveKey===entry.archiveKey)) addHistory(storage,entry);
+            if(typeof window!=='undefined') window.M1Progress?.archive64(entry);
+          }
+          return discard(storage, raw, 'bank-changed', 'банк вопросов обновлён до v6.7.1', ex.submitted === true);
+        }
       }
       var v = validateSession(ex, questions);
       if (!v.ok) return discard(storage, raw, 'invalid', v.reason, false);
@@ -330,17 +357,17 @@
   function readHistory(storage) {
     try {
       var h = JSON.parse(storage.getItem(HIST) || '[]');
-      return Array.isArray(h) ? h : [];
+      return Array.isArray(h) ? h.filter(x=>x && typeof x==="object") : [];
     } catch (e) { return []; }
   }
   function writeHistory(storage, arr) {
-    try { storage.setItem(HIST, JSON.stringify((arr || []).slice(0, 30))); return true; } catch (e) { return false; }
+    try { storage.setItem(HIST, JSON.stringify((arr || []))); return true; } catch (e) { return false; }
   }
   function addHistory(storage, entry) {
     try {
       var h = readHistory(storage);
       h.unshift(entry);
-      return writeHistory(storage, h.slice(0, 30));
+      return writeHistory(storage, h);
     } catch (e) { return false; }
   }
 
@@ -358,8 +385,8 @@
 
   function statusLabelRu(q) {
     var s = q.verificationStatus || q.status;
-    if (s === 'VERIFIED') return 'проверено по официальному руководству MTO';
-    if (s === 'CORRECTED_AND_VERIFIED') return 'исправлено и проверено по официальному руководству MTO';
+    if (s === 'VERIFIED') return 'учебная карточка';
+    if (s === 'CORRECTED_AND_VERIFIED') return 'обновлённая учебная карточка';
     if (s === 'VERIFIED_WITH_LIMITATIONS') return 'проверено с ограничениями; уточнения приведены в объяснении';
     return 'статус проверки не определён';
   }
@@ -370,7 +397,7 @@
     fmtPct: fmtPct, pctNum: pctNum, mulberry32: mulberry32, isEligible: isEligible, buildPool: buildPool,
     bankFingerprint: bankFingerprint, analyse: analyse, feasibleOwners: feasibleOwners, capacityOf: capacityOf,
     generateExam: generateExam, validatePlan: validatePlan, checkExam: validatePlan, validateSession: validateSession,
-    score: score, readSession: readSession, writeSession: writeSession, clearSession: clearSession,
+    score: score, readSession: readSession, staleEntry: staleEntry, upgradeSession: upgradeSession, writeSession: writeSession, clearSession: clearSession,
     readHistory: readHistory, writeHistory: writeHistory, addHistory: addHistory,
     shortfall: shortfall, messageFor: messageFor, statusLabelRu: statusLabelRu
   };
@@ -402,9 +429,24 @@
   } catch (e) {
     storageOk = false;
     store = memStore;
+    try {
+      for (const k of [E.KEY,E.HIST]) {
+        const raw=window.localStorage.getItem(k);
+        if(raw!==null) memStore.setItem(k,raw);
+      }
+    } catch (_) {}
   }
-
-  // Публичные методы доступа к активному хранилищу (localStorage ИЛИ memStore) для полного экспорта/импорта и сброса
+  E.useMemory=function(){
+    if(storageOk){
+      E.writeHistory(memStore,E.readHistory(store));
+      const copy=E.readSession(store,Q);
+      if(copy.session) E.writeSession(memStore,copy.session);
+      storageOk=false; store=memStore;
+    }
+  };
+  function appendHistory(entry){
+    if(!E.addHistory(store,entry)){ E.useMemory(); E.addHistory(store,entry); }
+  }
   E.getActiveSession = function () {
     var st = E.readSession(store, Q);
     return st.status === 'ok' ? st.session : null;
@@ -431,8 +473,20 @@
   E.isStoragePersistent = function () { return storageOk; };
 
   var active = false, view = 'home', lastStatus = null, reviewFilter = 'all';
-  var strictTarget = false;
-  try { strictTarget = store.getItem('m1trainer.v66.exam64.strict') === '1'; } catch (e) {}
+  var strictTarget = true;
+  var bySectionMode = true;
+  try {
+    var stRaw = store.getItem('m1trainer.v66.exam64.strict');
+    if (stRaw !== null) strictTarget = stRaw === '1';
+    var bsRaw = store.getItem('m1trainer.v67.exam64.bySection');
+    if (bsRaw !== null) bySectionMode = bsRaw === '1';
+  } catch (e) {}
+
+  var sigMap = {};
+  (window.M1_SIGNS || []).forEach(function (s) { sigMap[s.id] = s; });
+  function signImgSrc(signId) {
+    return (sigMap[signId] && sigMap[signId].img) ? sigMap[signId].img : ('assets/signs/' + signId + '.jpg');
+  }
 
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function stage() { return document.getElementById('stage'); }
@@ -455,15 +509,17 @@
     var counts = {}; E.SECTIONS.forEach(function (s) { counts[s] = pool.filter(function (q) { return q.examSection === s; }).length; });
     var html = '<div class="card" data-e64="root"><h2>Симуляция M1 — 64 вопроса</h2>'
       + storageBannerHtml()
-      + '<div class="banner info"><strong>Независимая тренировочная модель.</strong> Разбивка 20 / 20 / 24 и порог 52 из 64 (81.3%) — учебная модель тренажёра. Официальная страница DriveTest указывает общий проходной порог 80% и компьютерный тест на 20 языках (включая русский; уточняйте наличие в конкретном центре DriveTest), но не публикует точное число вопросов по разделам.</div>'
+      + '<div class="banner info"><strong>Независимая тренировочная модель.</strong> Здесь 20 вопросов по знакам, 20 по правилам и 24 по мотоциклу. Общая цель — 52 из 64 (81,3%). DriveTest указывает минимум 80%. Компьютерный тест M1 доступен на русском языке. Точный состав билета и порядок экранов могут отличаться.</div>'
       + '<div class="table-wrap"><table><tr><th>Раздел</th><th>Вопросов</th><th>Строгая цель (≥ 80%)</th></tr>'
       + E.SECTIONS.map(function (s) {
           return '<tr><td>' + esc(E.SEC_RU[s]) + '</td><td>' + E.QUOTAS[s] + '</td><td>' + E.STRICT_TARGETS[s] + ' из ' + E.QUOTAS[s] + '</td></tr>';
         }).join('')
       + '<tr><th>Всего</th><th>64</th><th>52 из 64 (81.3%)</th></tr></table></div>'
+      + '<label class="toggle-row"><input type="checkbox" data-e64="bysec" ' + (bySectionMode ? 'checked' : '') + '>'
+      + '<span><strong>По разделам · учебный порядок</strong><br><span class="note" style="margin:0">Вопросы идут последовательно блоками: 1–20 Дорожные знаки → 21–40 Правила движения → 41–64 Управление мотоциклом. Снимите галочку для перемешанного режима.</span></span></label>'
       + '<label class="toggle-row"><input type="checkbox" data-e64="strict" ' + (strictTarget ? 'checked' : '') + '>'
-      + '<span><strong>Строгая тренировочная цель по разделам</strong><br><span class="note" style="margin:0">Требовать не менее 80% в каждом из трёх разделов (16/20, 16/20, 20/24), а не только общий балл 52/64. Это рекомендация для уверенной подготовки, а не официальное правило DriveTest.</span></span></label>'
-      + '<p class="note">Допущено в пул v6.6.1: знаки ' + counts.signs + ', правила ' + counts.rules + ', мотоцикл ' + counts.motorcycle + ' (всего ' + pool.length + ' проверенных вопросов; без повторов концепций и не более 2 знаков одного семейства).</p>';
+      + '<span><strong>Строгая тренировочная цель по разделам</strong><br><span class="note" style="margin:0">Отдельно проверить достижение целей в каждом разделе (16/20, 16/20, 20/24).</span></span></label>'
+      + '<p class="note">Для симуляции доступны вопросы по темам. Знаки — ' + counts.signs + ', правила ' + counts.rules + ', мотоцикл ' + counts.motorcycle + ' (всего ' + pool.length + ' вопросов). В одном тесте задания с одним и тем же кодом понятия не повторяются. Знаков одного семейства не больше двух.</p>';
     if (msg) html += '<div class="banner warn">' + esc(msg) + '</div>';
     var notice = (st.status === 'none' || st.status === 'ok') ? lastStatus : st;
     lastStatus = null;
@@ -505,13 +561,20 @@
       var cls = (isAns ? 'answered ' : '') + (i === idx ? 'cur' : '');
       return '<button type="button" class="' + cls.trim() + '" data-e64="goto" data-v="' + i + '" aria-current="' + (i === idx ? 'step' : 'false') + '" aria-label="Вопрос ' + (i + 1) + (isAns ? ', есть ответ' : ', без ответа') + '">' + (i + 1) + '</button>';
     }).join('');
-    var img = (q.signId && !q.hideSignImage) ? '<div class="signbox"><img src="assets/signs/' + esc(q.signId) + '.jpg" alt="Дорожный знак из вопроса"></div>' : '';
+    var img = (q.signId && !q.hideSignImage) ? '<div class="signbox"><img src="' + esc(signImgSrc(q.signId)) + '" alt="Дорожный знак из вопроса"></div>' : '';
     var opts = ex.perms[id].map(function (orig, d) {
       return '<button type="button" class="opt ' + (sel === d ? 'selected' : '') + '" aria-pressed="' + (sel === d) + '" data-e64="pick" data-v="' + d + '"><span class="letter">' + 'ABCD'.charAt(d) + '</span><span>' + esc(q.options[orig]) + '</span></button>';
     }).join('');
+    var secLabel = E.SEC_RU[sec];
+    if (ex.orderedBySection) {
+      var secIdx = idx < 20 ? 1 : (idx < 40 ? 2 : 3);
+      var inSecNum = idx < 20 ? (idx + 1) : (idx < 40 ? (idx - 19) : (idx - 39));
+      var inSecTot = idx < 40 ? 20 : 24;
+      secLabel = 'Раздел ' + secIdx + ' из 3: ' + E.SEC_RU[sec] + ' (' + inSecNum + '/' + inSecTot + ')';
+    }
     stage().innerHTML = '<div class="card" data-e64="root">'
       + storageBannerHtml()
-      + '<div class="meta"><span><strong>Вопрос ' + (idx + 1) + ' из 64</strong></span><span class="badge">' + esc(E.SEC_RU[sec]) + '</span><span>Отвечено: ' + answered + ' из 64</span><span>Без ответа: ' + (n - answered) + '</span></div>'
+      + '<div class="meta"><span><strong>Вопрос ' + (idx + 1) + ' из 64</strong></span><span class="badge">' + esc(secLabel) + '</span><span>Отвечено: ' + answered + ' из 64</span><span>Без ответа: ' + (n - answered) + '</span></div>'
       + '<div class="progress"><div style="width:' + Math.round(100 * answered / n) + '%"></div></div>'
       + '<div class="q">' + esc(q.q) + '</div>' + img + opts
       + '<div class="exam-nav">'
@@ -543,7 +606,7 @@
     if (!ex || !ex.submitted) { renderHome('Нет завершённой симуляции.'); return; }
     active = true; view = 'review';
     var sc = E.score(ex, Q);
-    if (window.M1Progress) window.M1Progress.recordExam64(ex, sc);
+
 
     var secRows = E.SECTIONS.map(function (s) {
       var d = sc.sectionDetails[s];
@@ -571,14 +634,16 @@
       var id = r.id, q = byId[id], a = ex.answers[id];
       var userTxt = r.skipped ? 'пропущено (ответ не выбран)' : q.options[ex.perms[id][a]];
       var statusBadge = r.ok ? '<span class="badge ok">Верно</span>' : (r.skipped ? '<span class="badge skip">Пропущено</span>' : '<span class="badge err">Неверно</span>');
+      var isDiff = !!(window.M1Progress && window.M1Progress.isDifficult && window.M1Progress.isDifficult(id));
+      var dBtn = '<button type="button" class="btn ' + (isDiff ? 'diff-active' : '') + '" data-e64="diff" data-v="' + esc(id) + '" aria-pressed="' + isDiff + '">' + (isDiff ? '✓ Трудный вопрос' : '⚑ Трудный вопрос') + '</button>';
       return '<div class="card" style="margin-top:10px"><div class="meta"><span>' + r.n + '. ' + esc(E.SEC_RU[r.section]) + ' · ' + esc(r.topic) + '</span>' + statusBadge + '</div>'
-        + (q.signId ? '<div class="signbox"><img src="assets/signs/' + esc(q.signId) + '.jpg" alt="Дорожный знак"></div>' : '')
+        + (q.signId ? '<div class="signbox"><img src="' + esc(signImgSrc(q.signId)) + '" alt="Дорожный знак"></div>' : '')
         + '<div class="q">' + esc(q.q) + '</div>'
         + '<p>Ваш ответ: <strong>' + esc(userTxt) + '</strong></p>'
         + '<div class="opt correct"><span class="letter">✓</span><span>Правильный ответ: ' + esc(q.options[q.correct]) + '</span></div>'
         + '<div class="expl">' + esc(q.explanation) + (q.misconception ? '<br><strong>Частое заблуждение:</strong> ' + esc(q.misconception) : '') + '</div>'
-        + '<div class="src">Источник: ' + esc(q.source) + ' · ID: ' + esc(id) + '</div>'
-        + '<div class="src">Статус проверки: ' + esc(E.statusLabelRu(q)) + '</div></div>';
+        + '<div class="row" style="margin-top:10px"><div><div class="src" style="margin:0">Источник: ' + esc(q.source) + ' · ID: ' + esc(id) + '</div>'
+        + '</div>' + dBtn + '</div></div>';
     }).join('');
 
     var modelVerdict = sc.passed
@@ -592,7 +657,7 @@
 
     stage().innerHTML = '<div class="card" data-e64="root"><h2>Результат: симуляция M1 — 64 вопроса</h2>'
       + storageBannerHtml()
-      + '<div class="banner info">Тренировочная модель (не официальный экзамен DriveTest). Официальный общий проходной порог DriveTest — 80%.</div>'
+      + '<div class="banner info">Тренировочная модель (не официальный экзамен DriveTest). DriveTest указывает минимум 80%. Здесь результат по разделам рассчитывается по учебной модели.</div>'
       + '<div class="grid3">'
       + '  <div class="stat"><span>Общий результат</span><strong>' + sc.correct + ' / 64</strong><small>' + sc.percentText + '</small></div>'
       + '  <div class="stat"><span>Неверных ответов</span><strong>' + sc.wrong + '</strong><small>добавлены в «Ошибки»</small></div>'
@@ -604,6 +669,7 @@
       + weakHtml
       + '<div class="toolbar" style="margin-top:14px">'
       + (missedIds.length ? '<button type="button" class="btn primary" data-e64="drill-missed">Отработать ошибки и пропуски (' + missedIds.length + ')</button>' : '')
+      + (window.M1Progress && window.M1Progress.difficultCount && window.M1Progress.difficultCount() > 0 ? '<button type="button" class="btn diff-active" data-e64="open-diff">⚑ Трудные вопросы (' + window.M1Progress.difficultCount() + ')</button>' : '')
       + '<button type="button" class="btn ' + (missedIds.length ? '' : 'primary') + '" data-e64="new">Новая симуляция 64</button>'
       + '<button type="button" class="btn" data-e64="home">На главную</button>'
       + '</div>'
@@ -623,30 +689,31 @@
     if (prev && !prev.submitted && !window.confirm('Начать новую симуляцию 64? Текущая незавершённая попытка (' + Object.keys(prev.answers).length + ' из 64 отвечено) будет сохранена в истории как прерванная.')) return;
     if (prev && !prev.submitted) {
       var abEntry = { mode: 'exam64', date: new Date().toISOString(), abandoned: true, answered: Object.keys(prev.answers).length, size: E.TOTAL, seed: prev.seed };
-      E.addHistory(store, abEntry);
+      appendHistory(abEntry);
       if (window.M1Progress && window.M1Progress.recordExam64Abandoned) window.M1Progress.recordExam64Abandoned(abEntry);
     }
     var seed = Math.floor(Math.random() * 4294967296) >>> 0;
-    var gen = E.generateExam(Q, seed);
+    var gen = E.generateExam(Q, seed, { orderedBySection: bySectionMode });
     if (!gen.ok) { renderHome(gen.error === 'INSUFFICIENT_POOL' ? 'Недостаточно вопросов: ' + gen.shortfall.reason : 'Внутренняя ошибка сборки: ' + (gen.reason || gen.error)); return; }
     reviewFilter = 'all';
-    if (!save({ startedAt: Date.now(), seed: gen.seed, order: gen.order, sectionOf: gen.sectionOf, perms: gen.perms, bankFingerprint: gen.bankFingerprint, answers: {}, cursor: 0, submitted: false })) return;
+    if (!save({ startedAt: Date.now(), seed: gen.seed, order: gen.order, sectionOf: gen.sectionOf, perms: gen.perms, bankFingerprint: gen.bankFingerprint, orderedBySection: !!gen.orderedBySection, answers: {}, cursor: 0, submitted: false })) return;
     renderExam();
   }
 
   function save(ex) {
     if (E.writeSession(store, ex)) return true;
-    storageOk = false;
-    store = memStore;
+    E.useMemory();
     E.writeSession(store, ex);
     return true;
   }
 
+  window.leave64=function(){active=false;};
+  window.refresh64Marks=function(){if(active && view==='review') renderReview();};
   window.resume64 = renderExam;
   window.renderExam64Home = renderHome;
 
   function submit() {
-    var ex = sessionOk(); if (!ex) return;
+    var ex = sessionOk(); if (!ex || ex.submitted) return;
     var n = Object.keys(ex.answers).length, un = E.TOTAL - n;
     var msg = un > 0
       ? 'Отправить тест? Отвечено ' + n + ' из 64 (осталось без ответа: ' + un + '). Пропущенные вопросы не засчитываются как верные, а изменить ответы после отправки нельзя.'
@@ -655,7 +722,8 @@
     ex.submitted = true;
     save(ex);
     var sc = E.score(ex, Q);
-    E.addHistory(store, { date: new Date().toISOString(), abandoned: false, correct: sc.correct, wrong: sc.wrong, skipped: sc.skipped, percent: sc.percent, passed: sc.passed, strictPassed: sc.strictPassed, bySection: sc.bySection, bankFingerprint: ex.bankFingerprint });
+    if (window.M1Progress) window.M1Progress.recordExam64(ex,sc);
+    appendHistory({ seed:ex.seed, startedAt:ex.startedAt, size:64, answered:sc.answered, date: new Date().toISOString(), abandoned: false, correct: sc.correct, wrong: sc.wrong, skipped: sc.skipped, percent: sc.percent, passed: sc.passed, strictPassed: sc.strictPassed, bySection: sc.bySection, bankFingerprint: ex.bankFingerprint });
     reviewFilter = 'all';
     renderReview();
   }
@@ -675,6 +743,20 @@
       reviewFilter = String(v || 'all');
       return renderReview();
     }
+    if (action === 'diff') {
+      var yD = window.scrollY || window.pageYOffset || 0;
+      if (window.M1Progress && window.M1Progress.toggleDifficult) window.M1Progress.toggleDifficult(String(v || ''));
+      renderReview();
+      window.scrollTo(0, yD);
+      return;
+    }
+    if (action === 'open-diff') {
+      if (window.M1Progress && window.M1Progress.openDifficultPractice) {
+        active = false;
+        window.M1Progress.openDifficultPractice();
+      }
+      return;
+    }
     if (action === 'drill-missed') {
       var exR = sessionOk();
       if (exR && exR.submitted && window.M1Progress && window.M1Progress.startCustomDrill) {
@@ -688,6 +770,8 @@
     if (action === 'pick') {
       var y = window.scrollY || window.pageYOffset || 0;
       ex.answers[ex.order[ex.cursor]] = +v;
+      if (!ex.answerTimes || typeof ex.answerTimes !== 'object' || Array.isArray(ex.answerTimes)) ex.answerTimes={};
+      ex.answerTimes[ex.order[ex.cursor]]=Date.now();
       save(ex);
       renderExam();
       window.scrollTo(0, y);
@@ -703,6 +787,7 @@
       }
       return window.alert('Все 64 вопроса имеют ответы. Можно нажать «Отправить тест».');
     }
+    if (['next','prev','goto','home','new','resume','review','submit'].includes(action)) window.scrollTo(0,0);
     if (action === 'next') { ex.cursor = Math.min(E.TOTAL - 1, ex.cursor + 1); save(ex); return renderExam(); }
     if (action === 'prev') { ex.cursor = Math.max(0, ex.cursor - 1); save(ex); return renderExam(); }
     if (action === 'goto') {
@@ -725,6 +810,9 @@
     if (e.target && e.target.dataset && e.target.dataset.e64 === 'strict') {
       strictTarget = !!e.target.checked;
       try { store.setItem('m1trainer.v66.exam64.strict', strictTarget ? '1' : '0'); } catch (err) {}
+    } else if (e.target && e.target.dataset && e.target.dataset.e64 === 'bysec') {
+      bySectionMode = !!e.target.checked;
+      try { store.setItem('m1trainer.v67.exam64.bySection', bySectionMode ? '1' : '0'); } catch (err) {}
     }
   });
   document.addEventListener('submit', function (e) {
@@ -744,7 +832,7 @@
 
   window.addEventListener('storage', function (e) {
     if (!active) return;
-    if (e.key === E.KEY) {
+    if (e.key === E.KEY && storageOk) {
       if (view === 'exam') renderExam();
       else if (view === 'review') renderReview();
       else renderHome('Состояние симуляции 64 обновлено из другой вкладки.');
@@ -752,7 +840,8 @@
   });
 
   try {
-    var d = JSON.parse(store.getItem('m1trainer.v3') || 'null');
-    if (d && d.ui && d.ui.mode === 'exam64') renderHome();
+    const initial=E.readSession(store,Q);
+    if(initial.status!=='ok' && initial.status!=='none') lastStatus=initial;
+    if (window.M1Progress?.mode()==='exam64') renderHome();
   } catch (e) {}
 })();

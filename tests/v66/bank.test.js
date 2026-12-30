@@ -16,11 +16,11 @@ const L = win.M1_LESSONS;
 const E = require('../../exam64.js');
 const byId = new Map(Q.map(q => [q.id, q]));
 
-test('v6.6 bank integrity: 408 active questions, 74 signs, 18 lessons with valid SVG diagrams', () => {
-  assert.equal(Q.length, 408);
-  assert.equal(byId.size, 408);
-  assert.equal(S.length, 74);
-  assert.equal(new Set(S.map(s => s.id)).size, 74);
+test('v6.7.1 bank integrity: 455 active questions, 100 signs & hand signals, 18 lessons with valid SVG diagrams', () => {
+  assert.equal(Q.length, 455);
+  assert.equal(byId.size, 455);
+  assert.equal(S.length, 100);
+  assert.equal(new Set(S.map(s => s.id)).size, 100);
   assert.equal(L.length, 18);
 
   // Legacy ID map targets must all exist and retired IDs must not be active
@@ -31,7 +31,7 @@ test('v6.6 bank integrity: 408 active questions, 74 signs, 18 lessons with valid
   }
 
   for (const q of Q) {
-    assert(q.q && q.source && q.explanation && q.conceptId && q.studyEligible, q.id);
+    assert(q.q && q.misconception && q.source && q.explanation && q.conceptId && q.studyEligible, q.id);
     assert.equal(q.options.length, 4, q.id);
     assert.equal(new Set(q.options).size, 4, q.id);
     assert(Number.isInteger(q.correct) && q.correct >= 0 && q.correct <= 3, q.id);
@@ -41,7 +41,8 @@ test('v6.6 bank integrity: 408 active questions, 74 signs, 18 lessons with valid
     assert(!/не извлечена|первичный e-Laws не проверен|официальная поисковая выдержка|выбор полосы в вопросе не проверяется/i.test(q.explanation), q.id);
   }
   for (const s of S) {
-    assert(fs.existsSync(path.join(root, 'assets/signs', s.id + '.jpg')), s.id);
+    const relImg = s.img || path.join('assets/signs', s.id + '.jpg');
+    assert(fs.existsSync(path.join(root, relImg)), `${s.id} missing ${relImg}`);
     assert(s.source && s.response, s.id);
     assert(!/ведите машину/i.test(s.response + ' ' + (s.note || '')), s.id);
   }
@@ -107,9 +108,9 @@ test('v6.6 content regressions: m1-v65-013, m1-282, m1-300, m1-v64-042, m1-v64-0
   assert.equal(byId.get('m1-010').conceptId, byId.get('m1-v66-043').conceptId);
 });
 
-test('10,000 deterministic 64-question simulations: quotas, uniqueness, fairness, and answer randomization', () => {
+for (const orderedBySection of [false,true]) test((orderedBySection?'section order ':'mixed ')+'10,000 deterministic 64-question simulations: quotas, uniqueness, fairness, and answer randomization', () => {
   const RUNS = 10000;
-  const SEED_START = 100000;
+  const SEED_START = orderedBySection?110000:100000;
   const pool = E.buildPool(Q);
   const qCount = new Map(pool.map(q => [q.id, 0]));
   const famCount = new Map();
@@ -117,7 +118,13 @@ test('10,000 deterministic 64-question simulations: quotas, uniqueness, fairness
 
   for (let i = 0; i < RUNS; i++) {
     const seed = SEED_START + i;
-    const ex = E.generateExam(Q, seed);
+    const ex = E.generateExam(Q, seed,{orderedBySection});
+    if(orderedBySection)ex.order.forEach((id,n)=>assert.equal(byId.get(id).examSection,n<20?'signs':n<40?'rules':'motorcycle'));
+    for(const pair of ['011 040','040 272','023 098','060 extra-019','093 282','extra-020 279','v64-038 v66-029','v66-010 v67-032','032 270','v65-006 v66-020','v64-021 v66-042','v64-019 v66-040','010 v66-043','053 297','038 271','008 068','052 289','033 034']){
+      const [a,b]=pair.split(' ').map(x=>'m1-'+x);
+      assert.equal(byId.get(a).conceptId,byId.get(b).conceptId);
+      assert(!ex.order.includes(a)||!ex.order.includes(b),pair);
+    }
     assert(ex.ok, `Seed ${seed} failed: ${JSON.stringify(ex)}`);
     assert(E.validatePlan(ex, Q).ok, `Seed ${seed} plan invalid`);
     assert.equal(ex.order.length, 64);
@@ -158,8 +165,13 @@ test('10,000 deterministic 64-question simulations: quotas, uniqueness, fairness
     assert(!(seenIds.has('m1-010') && seenIds.has('m1-v66-043')), `Seed ${seed} co-selected wheel-lock pair`);
   }
 
-  // Reproducibility check
+  // Reproducibility check (shuffled & DriveTest section-ordered)
   assert.deepEqual(E.generateExam(Q, 100042), E.generateExam(Q, 100042));
+  const ordered = E.generateExam(Q, 100042, { orderedBySection: true });
+  assert(ordered.ok && ordered.orderedBySection === true);
+  assert(ordered.order.slice(0, 20).every(id => byId.get(id).examSection === 'signs'));
+  assert(ordered.order.slice(20, 40).every(id => byId.get(id).examSection === 'rules'));
+  assert(ordered.order.slice(40, 64).every(id => byId.get(id).examSection === 'motorcycle'));
 
   // Every eligible question selected at least once, none selected 100% of runs
   const counts = [...qCount.values()];
@@ -188,7 +200,7 @@ test('10,000 deterministic 64-question simulations: quotas, uniqueness, fairness
     signFamilyShares: Object.fromEntries([...famCount.entries()].sort((a, b) => b[1] - a[1]))
   };
   if (process.env.SAVE_GEN_REPORT) {
-    fs.writeFileSync(process.env.SAVE_GEN_REPORT, JSON.stringify(summary, null, 2));
+    fs.writeFileSync(process.env.SAVE_GEN_REPORT+(orderedBySection?".ordered.json":".mixed.json"), JSON.stringify(summary, null, 2));
   }
   console.log('10,000-seed generator summary:', JSON.stringify(summary));
 });

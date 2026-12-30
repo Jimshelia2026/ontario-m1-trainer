@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 220" role="img" aria-label="Hand signal: left arm straight out horizontally">
+<rect x="4" y="4" width="252" height="212" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="3"/>
+<line x1="18" y1="186" x2="242" y2="186" stroke="#94a3b8" stroke-width="3" stroke-dasharray="10 6"/>
+<rect x="140" y="138" width="20" height="46" rx="8" fill="#1e293b"/>
+<path d="M126 140 Q150 122 174 140 L170 162 L130 162 Z" fill="#334155"/>
+<rect x="142" y="136" width="16" height="8" rx="3" fill="#dc2626"/>
+<line x1="112" y1="108" x2="188" y2="108" stroke="#475569" stroke-width="6" stroke-linecap="round"/>
+<path d="M128 84 Q150 76 172 84 L176 134 L124 134 Z" fill="#1d4ed8"/>
+<circle cx="150" cy="56" r="21" fill="#0f172a"/>
+<path d="M134 52 Q150 42 166 52" fill="none" stroke="#94a3b8" stroke-width="3"/>
+<path d="M170 90 L184 108" fill="none" stroke="#1d4ed8" stroke-width="11" stroke-linecap="round"/>
+<circle cx="186" cy="108" r="6" fill="#0f172a"/>
+<path d="M128 92 L52 92" fill="none" stroke="#f97316" stroke-width="12" stroke-linecap="round"/><circle cx="48" cy="92" r="7" fill="#0f172a"/><path d="M44 74 L24 92 L44 110" fill="none" stroke="#dc2626" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

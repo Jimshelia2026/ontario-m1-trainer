@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 260" role="img" aria-label="Must turn right">
+<rect x="6" y="6" width="208" height="248" rx="18" fill="#ffffff" stroke="#111827" stroke-width="6"/>
+<rect x="14" y="14" width="192" height="232" rx="12" fill="none" stroke="#111827" stroke-width="3"/>
+<circle cx="110" cy="130" r="74" fill="none" stroke="#15803d" stroke-width="14"/><path d="M84 176 L84 122 Q84 102 104 102 L144 102 M144 102 L124 84 M144 102 L124 120" fill="none" stroke="#111827" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

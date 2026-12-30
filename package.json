@@ -1,11 +1,12 @@
 {
   "name": "ontario-m1-trainer",
-  "version": "6.6.1",
+  "version": "6.7.1",
   "private": true,
-  "description": "Ontario M1 motorcycle knowledge test trainer in Russian (v6.6.1); independent training model.",
+  "description": "Ontario M1 motorcycle knowledge test trainer in Russian (v6.7.1); independent training model.",
   "scripts": {
     "test": "node --test tests/v66/*.test.js",
     "build:data": "node tools/build_data.js",
+    "test:acceptance":"python3 tests/v66/acceptance.py",
     "test:browser": "python3 tests/v66/browser.py"
   }
 }

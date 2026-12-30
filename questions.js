@@ -1,4 +1,4 @@
-// Ontario M1 Trainer v6.6.1 — Verified Question Bank
+// Ontario M1 Trainer v6.7.1 · 455
 window.M1_LEGACY_ID_MAP = {
   "m1-extra-001": "m1-018",
   "m1-201": "m1-199",
@@ -22,7 +22,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook — «Could you pass?» (стр. 13) и раздел «Driving in a group» (стр. 67–69)",
     "v": 2,
     "status": "CORRECTED_AND_VERIFIED",
-    "verification": "исправлено и проверено по официальному источнику; варианты оценены",
     "examSection": "motorcycle",
     "topicL1": "group",
     "topicL2": "staggered",
@@ -52,7 +51,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook — раздел «Driving in a group», стр. 68–69",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "проверено по тексту PDF/официальной странице (см. source); все варианты оценены",
     "examSection": "motorcycle",
     "topicL1": "group",
     "topicL2": "staggered",
@@ -64,7 +62,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Путать интервал до соседнего ряда с дистанцией до мотоцикла в том же следе."
   },
   {
     "id": "m1-003",
@@ -79,18 +78,10 @@ window.M1_QUESTIONS = [
     ],
     "correct": 0,
     "explanation": "Минимум — две секунды. Это время для реакции и для того, чтобы увидеть дорогу впереди: ямы, скользкие участки, мусор. В плохих условиях дистанцию нужно увеличить.",
-    "misconception": "Одна секунда — меньше рекомендованного минимума.",
-    "source": "Motorcycle Handbook, стр. 46 («Distance in front», два секунды)",
+    "misconception": "Сохранять всего одну секунду до машины впереди при обычном движении.",
+    "source": "MTO Motorcycle Handbook, стр. 46, Distance in front",
     "v": 1,
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "verification": "проверено по тексту руководства: Motorcycle Handbook, стр. 46 («Distance in front», два секунды)",
-    "option_assessments": [
-      "ВЕРНО: минимум две секунды до впереди идущего (стр. 46).",
-      "НЕВЕРНО: одна секунда меньше минимума (стр. 46).",
-      "НЕВЕРНО: полсекунды меньше минимума (стр. 46).",
-      "НЕВЕРНО: одна десятая секунды меньше минимума (стр. 46)."
-    ],
     "examSection": "motorcycle",
     "topicL1": "distance",
     "topicL2": "two-seconds",
@@ -120,14 +111,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook, стр. 46–47 (счёт «одна тысяча один, одна тысяча два»)",
     "v": 1,
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "verification": "проверено по тексту руководства: Motorcycle Handbook, стр. 46–47 (счёт «одна тысяча один, одна тысяча два»)",
-    "option_assessments": [
-      "НЕВЕРНО: дистанция не достаточна, если ориентир пройден раньше (стр. 47).",
-      "НЕВЕРНО: скорость не увеличивают по результатам счёта (стр. 47).",
-      "ВЕРНО: если ориентир пройден раньше счёта «одна тысяча два», вы слишком близко (стр. 47).",
-      "НЕВЕРНО: обгон по этому счёту не предписан (стр. 46–47)."
-    ],
     "examSection": "motorcycle",
     "topicL1": "distance",
     "topicL2": "counting-method",
@@ -139,7 +122,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Начинать отсчёт до того, как впереди идущий транспорт миновал ориентир."
   },
   {
     "id": "m1-005",
@@ -154,11 +138,10 @@ window.M1_QUESTIONS = [
     ],
     "correct": 2,
     "explanation": "Руководство MTO рекомендует выбирать левый или правый след автомобильных колёс (tire track) с учётом обзора, видимости и дорожных угроз (Motorcycle Handbook, стр. 51–52). Центр полосы обычно менее желателен, так как там скапливается масло и жидкости от автомобилей, делающие дорогу особенно скользкой в дождь. Единого «всегда верного» положения нет.",
-    "misconception": "След колёс (tire track) — часть полосы, по которой обычно проходят колёса автомобиля, а не глубокая колея. Положение выбирают заново при изменении условий.",
+    "misconception": "Считать, что при любых условиях нужно ехать строго по центру полосы.",
     "source": "MTO Motorcycle Handbook, стр. 51–52 («Lane position»)",
     "v": 4,
     "status": "CORRECTED_AND_VERIFIED",
-    "verification": "проверено по тексту PDF/официальной странице (см. source); все варианты оценены",
     "examSection": "motorcycle",
     "topicL1": "position",
     "topicL2": "tire-tracks",
@@ -188,14 +171,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook, стр. 46–47 («pull around the vehicle in front»)",
     "v": 2,
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "verification": "проверено по тексту руководства: Motorcycle Handbook, стр. 46–47 («pull around the vehicle in front»)",
-    "option_assessments": [
-      "НЕВЕРНО: почти вплотную — опасно (стр. 46).",
-      "НЕВЕРНО: метр не указан (стр. 46).",
-      "НЕВЕРНО: вплотную к бамперу — неверно (стр. 46).",
-      "ВЕРНО: достаточно, чтобы объехать стоящий автомобиль без отъезда назад (стр. 46–47)."
-    ],
     "examSection": "motorcycle",
     "topicL1": "distance",
     "topicL2": "stopped-gap-pull-around",
@@ -207,7 +182,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Останавливаться вплотную, лишая себя возможности объехать машину."
   },
   {
     "id": "m1-007",
@@ -222,18 +198,10 @@ window.M1_QUESTIONS = [
     ],
     "correct": 3,
     "explanation": "У больших машин большие слепые зоны с обеих сторон. Не нужно держаться в слепой зоне и следовать слишком близко: при резком торможении можно врезаться.",
-    "misconception": "Водитель крупного транспорта часто не видит, что происходит прямо за его машиной.",
+    "misconception": "Думать, что водитель грузовика всегда видит мотоцикл прямо за ним.",
     "source": "Motorcycle Handbook, стр. 49 («Blind spots» у большого транспорта)",
     "v": 1,
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "verification": "проверено по тексту руководства: Motorcycle Handbook, стр. 49 («Blind spots» у большого транспорта)",
-    "option_assessments": [
-      "НЕВЕРНО: нельзя считать, что водитель видит (стр. 49).",
-      "НЕВЕРНО: влияет на безопасность (стр. 49).",
-      "НЕВЕРНО: ехать рядом не допускается (стр. 67).",
-      "ВЕРНО: водитель, скорее всего, не видит (стр. 49)."
-    ],
     "examSection": "motorcycle",
     "topicL1": "large",
     "topicL2": "blind-spot-no-view",
@@ -260,18 +228,10 @@ window.M1_QUESTIONS = [
     ],
     "correct": 1,
     "explanation": "Большое транспортное средство тормозит на большем расстоянии. Если встать слишком близко, вы сокращаете его запас для торможения.",
-    "misconception": "Обгон крупной машины требует больше места и времени, а не только скорости.",
+    "misconception": "Считать, что для обгона достаточно более мощного двигателя.",
     "source": "Motorcycle Handbook, стр. 49 (не подрезать большой транспорт)",
     "v": 1,
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "verification": "проверено по тексту руководства: Motorcycle Handbook, стр. 49 (не подрезать большой транспорт)",
-    "option_assessments": [
-      "НЕВЕРНО: возвращаться сразу перед ним опасно (стр. 49).",
-      "ВЕРНО: оставить место — большому транспорту нужен больший тормозной путь (стр. 49).",
-      "НЕВЕРНО: оставаться в слепой зоне опасно (стр. 49).",
-      "НЕВЕРНО: меры нужны (стр. 49)."
-    ],
     "examSection": "motorcycle",
     "topicL1": "large",
     "topicL2": "passing-return-gap",
@@ -298,11 +258,10 @@ window.M1_QUESTIONS = [
     ],
     "correct": 2,
     "explanation": "Поэтому при экстренном торможении применяют оба тормоза, но основная часть силы приходится на переднее колесо.",
-    "misconception": "Использовать только задний тормоз для быстрой остановки руководство не советует: оно рекомендует оба тормоза.",
+    "misconception": "При резкой остановке пользоваться только задним тормозом.",
     "source": "Motorcycle Handbook — раздел «Emergency braking», стр. 35 и 72",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "проверено по тексту PDF/официальной странице (см. source); все варианты оценены",
     "examSection": "motorcycle",
     "topicL1": "braking",
     "topicL2": "front-wheel-share",
@@ -329,11 +288,10 @@ window.M1_QUESTIONS = [
     ],
     "correct": 1,
     "explanation": "Руководство (стр. 72): если заблокировалось любое колесо, кратковременно ослабьте тормоз, чтобы колесо снова начало вращаться, затем затормозите снова, не доводя до блокировки (торможение на пределе сцепления, threshold braking). Это правило сформулировано для любого колеса, поэтому оно относится и к заднему колесу. На мотоцикле с ABS система сама снижает давление на заблокированное колесо; руководство советует отработать экстренное торможение с ABS под наблюдением квалифицированного инструктора (стр. 72).",
-    "misconception": "Без ABS руководство требует кратко ослабить тормоз при блокировке любого колеса, затем вновь тормозить после восстановления вращения. Не переносите этот алгоритм автоматически на ABS.",
+    "misconception": "Продолжать сжимать рычаг переднего тормоза с прежней силой, когда колесо уже заблокировано.",
     "source": "Motorcycle Handbook — раздел «Emergency braking», стр. 72",
     "v": 5,
     "status": "VERIFIED",
-    "verification": "проверено по тексту PDF/официальной странице (см. source); все варианты оценены",
     "examSection": "motorcycle",
     "topicL1": "braking",
     "topicL2": "locked-wheel-release",
@@ -360,11 +318,10 @@ window.M1_QUESTIONS = [
     ],
     "correct": 3,
     "explanation": "ABS помогает сохранять управляемость при сильном торможении. В обычных условиях на сухой дороге разницы с обычными тормозами руководство описывает как незаметную.",
-    "misconception": "ABS не заменяет навыков и не отменяет законов сцепления.",
+    "misconception": "Рассчитывать, что ABS при любых условиях гарантирует короткий тормозной путь.",
     "source": "Motorcycle Handbook — раздел «Emergency braking» (ABS), стр. 72",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "проверено по тексту PDF/официальной странице (см. source); все варианты оценены",
     "examSection": "motorcycle",
     "topicL1": "abs",
     "topicL2": "no-shorter-distance",
@@ -391,18 +348,10 @@ window.M1_QUESTIONS = [
     ],
     "correct": 2,
     "explanation": "Руководство указывает, что на мокром дереве и льду удержать мотоцикл почти невозможно. Снижайте скорость заранее, до покрытия, и не тормозите на нём. При наличии сцепления руководство советует выжать его и прокатиться: это убирает торможение двигателем с заднего колеса. Это узкая рекомендация для таких покрытий, а не общее правило езды в дождь.",
-    "misconception": "Снижать скорость нужно заранее, до покрытия, а не на нём.",
+    "misconception": "Откладывать замедление до въезда на скользкий участок.",
     "source": "MTO Motorcycle Handbook, стр. 61–62 («Slippery surfaces»)",
     "v": 2,
     "status": "CORRECTED_AND_VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "verification": "проверено по тексту руководства: Motorcycle Handbook, стр. 61 («Driving on dangerous surfaces»)",
-    "option_assessments": [
-      "НЕВЕРНО: ускорение на скользком покрытии опасно (стр. 61).",
-      "НЕВЕРНО: резкое торможение на покрытии недопустимо (стр. 61).",
-      "ВЕРНО: снизить скорость заранее, не тормозить, при сцеплении выжать и прокатиться (стр. 61).",
-      "НЕВЕРНО: резкий поворот опасен (стр. 61)."
-    ],
     "examSection": "motorcycle",
     "topicL1": "surface",
     "topicL2": "wood-ice-technique",
@@ -429,18 +378,10 @@ window.M1_QUESTIONS = [
     ],
     "correct": 1,
     "explanation": "На неровном покрытии (выбоины, разбитый асфальт, дорожные работы, ж/д переезды — Motorcycle Handbook, стр. 61) снижайте скорость заранее, двигайтесь прямо и слегка привстаньте на подножках, чтобы ноги и руки сработали как амортизаторы. Отдельно учтите: продольные трамвайные или ж/д рельсы (стр. 63) нужно пересекать под чётким углом не менее 45°.",
-    "misconception": "Резкий руль или торможение на неровности усиливают потерю контроля.",
+    "misconception": "Резко тормозить или дёргать руль на самой неровности.",
     "source": "MTO Motorcycle Handbook, стр. 61 («Uneven surfaces»), стр. 63",
     "v": 2,
     "status": "CORRECTED_AND_VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "verification": "проверено по тексту руководства: Motorcycle Handbook, стр. 61 («Tips on handling uneven surfaces»)",
-    "option_assessments": [
-      "НЕВЕРНО: ускорение на неровности опасно (стр. 61).",
-      "ВЕРНО: снизить скорость, держать вертикально, не поворачивать, слегка приподняться на подножках (стр. 61).",
-      "НЕВЕРНО: резкий объезд опасен (стр. 61).",
-      "НЕВЕРНО: торможение перед неровностью опасно (стр. 61)."
-    ],
     "examSection": "motorcycle",
     "topicL1": "surface",
     "topicL2": "uneven-technique",
@@ -467,11 +408,10 @@ window.M1_QUESTIONS = [
     ],
     "correct": 1,
     "explanation": "Перевозка пассажиров на уровне M1 запрещена. Даже с лицензией M2 руководство советует не перевозить пассажиров до приобретения опыта.",
-    "misconception": "Шлем у пассажира не делает перевозку разрешённой на M1.",
+    "misconception": "Полагать, что с M1 можно везти пассажира в шлеме.",
     "source": "Motorcycle Handbook — раздел «While at Level One», стр. 6",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "проверено по тексту PDF/официальной странице (см. source); все варианты оценены",
     "examSection": "rules",
     "topicL1": "licensing",
     "topicL2": "m1-restrictions",
@@ -498,11 +438,10 @@ window.M1_QUESTIONS = [
     ],
     "correct": 0,
     "explanation": "Для M1 разрешено движение в дневное время: от получаса до восхода солнца до получаса после его заката.",
-    "misconception": "Окно разрешённого времени шире, чем «от восхода до заката».",
+    "misconception": "Считать, что разрешённый период начинается ровно на восходе и заканчивается в момент заката.",
     "source": "Motorcycle Handbook — раздел «While at Level One», стр. 6",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "проверено по тексту PDF/официальной странице (см. source); все варианты оценены",
     "examSection": "rules",
     "topicL1": "licensing",
     "topicL2": "m1-restrictions",
@@ -532,7 +471,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook — раздел «While at Level One», стр. 6",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "проверено по тексту PDF/официальной странице (см. source); все варианты оценены",
     "examSection": "rules",
     "topicL1": "licensing",
     "topicL2": "m1-restrictions",
@@ -544,7 +482,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Применять к M1 пределы, предусмотренные для опытных водителей с полными правами."
   },
   {
     "id": "m1-017",
@@ -559,11 +498,10 @@ window.M1_QUESTIONS = [
     ],
     "correct": 1,
     "explanation": "Водителю с M1 нельзя ездить по дорогам с разрешённой скоростью более 80 км/ч. Исключения — шоссе 11, 17, 61, 69, 71, 101, 102, 144 и 655. Они оставлены, потому что у некоторых водителей нет другого маршрута.",
-    "misconception": "Ограничение касается разрешённой скорости на дороге, а не вашей фактической скорости.",
+    "misconception": "Думать, что на любой дороге можно ехать с M1, если держать собственную скорость ниже 80 км/ч.",
     "source": "Motorcycle Handbook — раздел «While at Level One», стр. 6",
     "v": 1,
     "status": "CORRECTED_AND_VERIFIED",
-    "verification": "исправлено и проверено по официальному источнику; варианты оценены",
     "examSection": "rules",
     "topicL1": "licensing",
     "topicL2": "m1-restrictions",
@@ -593,7 +531,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook, стр. 6–7; https://www.ontario.ca/page/get-motorcycle-licence",
     "v": 2,
     "status": "VERIFIED",
-    "verification": "проверено по тексту PDF/официальной странице (см. source); все варианты оценены",
     "examSection": "rules",
     "topicL1": "licensing",
     "topicL2": "m1-process",
@@ -605,7 +542,8 @@ window.M1_QUESTIONS = [
     "examEligible": false,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Путать минимальное время обучения со сроком действия M1."
   },
   {
     "id": "m1-019",
@@ -620,11 +558,10 @@ window.M1_QUESTIONS = [
     ],
     "correct": 2,
     "explanation": "Лицензия M1 действительна 90 дней, поэтому дорожный экзамен лучше записать заранее, чтобы успеть до истечения срока.",
-    "misconception": "60 дней — минимальный срок пребывания на Level One, а не срок действия лицензии.",
+    "misconception": "Путать срок действия M1 с минимальным сроком до перехода на M2.",
     "source": "Motorcycle Handbook — раздел «Level One – Class M1», стр. 6",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "проверено по тексту PDF/официальной странице (см. source); все варианты оценены",
     "examSection": "rules",
     "topicL1": "licensing",
     "topicL2": "m1-process",
@@ -654,7 +591,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook — разделы «What you need to drive a motorcycle in Ontario», стр. 3, и «Level One – Class M1», стр. 5",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "проверено по тексту PDF/официальной странице (см. source); все варианты оценены",
     "examSection": "rules",
     "topicL1": "licensing",
     "topicL2": "m1-process",
@@ -666,7 +602,8 @@ window.M1_QUESTIONS = [
     "examEligible": false,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Считать, что для оформления M1 сначала обязательно получить полные автомобильные права."
   },
   {
     "id": "m1-021",
@@ -684,7 +621,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook — раздел «Driving in a group of slower-moving vehicles», стр. 69",
     "v": 3,
     "status": "VERIFIED",
-    "verification": "проверено по тексту PDF/официальной странице (см. source); все варианты оценены",
     "examSection": "motorcycle",
     "topicL1": "group",
     "topicL2": "single-file",
@@ -696,7 +632,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Сохранять ступенчатый строй даже там, где каждому нужен запас места для манёвра."
   },
   {
     "id": "m1-022",
@@ -711,11 +648,10 @@ window.M1_QUESTIONS = [
     ],
     "correct": 3,
     "explanation": "Обгон по одному снижает риск. Ведущий обгоняет первым. Затем второй водитель перемещается влево и ждёт безопасного момента.",
-    "misconception": "Группа в ступенчатом строю не обгоняет одновременно.",
+    "misconception": "Обгонять всей группой одновременно.",
     "source": "Motorcycle Handbook — раздел «Driving in a group», стр. 68",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "проверено по тексту PDF/официальной странице (см. source); все варианты оценены",
     "examSection": "motorcycle",
     "topicL1": "group",
     "topicL2": "overtake",
@@ -742,11 +678,10 @@ window.M1_QUESTIONS = [
     ],
     "correct": 0,
     "explanation": "Экстренное торможение лучше отрабатывать на безопасной свободной площадке, например на пустой парковке. По возможности практиковаться стоит под руководством квалифицированного инструктора.",
-    "misconception": "Отработка на дорогах с движением опасна для вас и других участников.",
+    "misconception": "Тренировать экстренную остановку среди машин в потоке.",
     "source": "Motorcycle Handbook — раздел «Emergency braking», стр. 72",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "проверено по тексту PDF/официальной странице (см. source); все варианты оценены",
     "examSection": "motorcycle",
     "topicL1": "braking",
     "topicL2": "practice-location",
@@ -776,14 +711,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook, стр. 1 («Driver error is the most common cause»)",
     "v": 1,
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "verification": "проверено по тексту руководства: Motorcycle Handbook, стр. 1 («Driver error is the most common cause»)",
-    "option_assessments": [
-      "НЕВЕРНО: плохие дороги не названы самой частой причиной (стр. 1).",
-      "НЕВЕРНО: неисправность не названа самой частой причиной (стр. 1).",
-      "НЕВЕРНО: погода не названа самой частой причиной (стр. 1).",
-      "ВЕРНО: ошибка водителя — наиболее частая причина (стр. 1)."
-    ],
     "examSection": "motorcycle",
     "topicL1": "safety",
     "topicL2": "driver-error-main-cause",
@@ -795,7 +722,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Недооценивать влияние выбора скорости и действий самого водителя."
   },
   {
     "id": "m1-025",
@@ -813,14 +741,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook, стр. 1–2 («losing control while speeding»)",
     "v": 1,
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "verification": "проверено по тексту руководства: Motorcycle Handbook, стр. 1–2 («losing control while speeding»)",
-    "option_assessments": [
-      "ВЕРНО: значительная доля смертельных ДТП связана с потерей контроля при превышении скорости (стр. 1–2).",
-      "НЕВЕРНО: отсутствие шлема не указано как главная причина (стр. 1–2).",
-      "НЕВЕРНО: слишком медленная езда не указана (стр. 1–2).",
-      "НЕВЕРНО: дождь не указан как главная причина (стр. 1–2)."
-    ],
     "examSection": "motorcycle",
     "topicL1": "safety",
     "topicL2": "speeding-loss-of-control",
@@ -832,7 +752,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Недооценивать влияние выбора скорости и действий самого водителя."
   },
   {
     "id": "m1-026",
@@ -850,14 +771,6 @@ window.M1_QUESTIONS = [
     "source": "MTO Motorcycle Handbook, стр. 17 («Wear protective clothing»), стр. 64 («Driving in rain»)",
     "v": 1,
     "status": "CORRECTED_AND_VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "verification": "проверено по тексту руководства: Motorcycle Handbook, стр. 17 («Bright colours and reflective items»)",
-    "option_assessments": [
-      "НЕВЕРНО: тёмная одежда снижает заметность (стр. 17).",
-      "НЕВЕРНО: близость к автомобилям не делает вас заметнее (стр. 17).",
-      "ВЕРНО: яркая одежда и светоотражающие элементы делают заметнее (стр. 17).",
-      "НЕВЕРНО: фара должна работать всегда (стр. 30)."
-    ],
     "examSection": "motorcycle",
     "topicL1": "visibility",
     "topicL2": "bright-clothing-wet",
@@ -869,7 +782,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "CORRECTED_AND_VERIFIED"
+    "verificationStatus": "CORRECTED_AND_VERIFIED",
+    "misconception": "Думать, что в хорошую погоду защитная одежда не нужна, а в дождь важна только её водостойкость."
   },
   {
     "id": "m1-027",
@@ -887,14 +801,6 @@ window.M1_QUESTIONS = [
     "source": "MTO Motorcycle Handbook, стр. 10, 16; HTA s. 104; Reg. 610",
     "v": 1,
     "status": "CORRECTED_AND_VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "verification": "проверено по тексту руководства: Motorcycle Handbook, стр. 7 (Checklist: Level One road test)",
-    "option_assessments": [
-      "ВЕРНО: одобренный шлем по Regulation 610 Highway Traffic Act (стр. 7).",
-      "НЕВЕРНО: защитный козырёк не заменяет одобренный шлем (стр. 7, 16).",
-      "НЕВЕРНО: велосипедный шлем не одобрен для мотоцикла (стр. 16).",
-      "НЕВЕРНО: шлем без маркировки соответствия не одобрен (стр. 16)."
-    ],
     "examSection": "motorcycle",
     "topicL1": "gear",
     "topicL2": "approved-helmet-required",
@@ -906,7 +812,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "CORRECTED_AND_VERIFIED"
+    "verificationStatus": "CORRECTED_AND_VERIFIED",
+    "misconception": "Считать любой спортивный шлем подходящим для езды на мотоцикле."
   },
   {
     "id": "m1-028",
@@ -924,7 +831,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook — раздел «Driving in a group», стр. 67",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "проверено по тексту PDF/официальной странице (см. source); все варианты оценены",
     "examSection": "motorcycle",
     "topicL1": "group",
     "topicL2": "no-side-by-side",
@@ -936,7 +842,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Ехать бок о бок и оставлять друг другу слишком мало места для объезда."
   },
   {
     "id": "m1-029",
@@ -954,7 +861,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook — раздел «Passing lane», стр. 52–53",
     "v": 2,
     "status": "VERIFIED",
-    "verification": "проверено по тексту PDF/официальной странице (см. source); все варианты оценены",
     "examSection": "motorcycle",
     "topicL1": "position",
     "topicL2": "passing-lane",
@@ -966,7 +872,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Считать один и тот же след колёс безопасным во всех полосах и при любом манёвре."
   },
   {
     "id": "m1-030",
@@ -981,11 +888,10 @@ window.M1_QUESTIONS = [
     ],
     "correct": 1,
     "explanation": "Руководство советует по возможности не ездить по центральной полосе такой магистрали, так как там нет блокирующего положения. Сама полоса для мотоциклов не запрещена.",
-    "misconception": "Рекомендация не означает запрет: это совет по безопасности, а не законодательное ограничение.",
+    "misconception": "Принимать рекомендацию по выбору полосы за юридический запрет.",
     "source": "Motorcycle Handbook — раздел «Centre lane», стр. 53",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "проверено по тексту PDF/официальной странице (см. source); все варианты оценены",
     "examSection": "motorcycle",
     "topicL1": "position",
     "topicL2": "avoid-centre-lane",
@@ -1015,14 +921,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook, стр. 63–64 («Driving in rain»)",
     "v": 1,
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "verification": "проверено по тексту руководства: Motorcycle Handbook, стр. 63–64 («Driving in rain»)",
-    "option_assessments": [
-      "НЕВЕРНО: в дожде тормоза не эффективнее (стр. 64).",
-      "ВЕРНО: тормоза могут быть менее эффективными, видимость снижена (стр. 63–64).",
-      "НЕВЕРНО: торможение в дождь отличается (стр. 64).",
-      "НЕВЕРНО: тормозной путь в дождь увеличивается (стр. 64)."
-    ],
     "examSection": "motorcycle",
     "topicL1": "braking",
     "topicL2": "rain-less-effective",
@@ -1034,7 +932,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Оставлять на мокром покрытии такую же дистанцию, как на сухом."
   },
   {
     "id": "m1-033",
@@ -1052,7 +951,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook — раздел «Counter-steering», стр. 34–35",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "проверено по тексту PDF/официальной странице (см. source); все варианты оценены",
     "examSection": "motorcycle",
     "topicL1": "cornering",
     "topicL2": "countersteer-direction",
@@ -1064,7 +962,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Нажимать на рукоятку с противоположной стороны при контррулении."
   },
   {
     "id": "m1-034",
@@ -1082,7 +981,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook — раздел «Counter-steering», стр. 34–35",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "проверено по тексту PDF/официальной странице (см. source); все варианты оценены",
     "examSection": "motorcycle",
     "topicL1": "cornering",
     "topicL2": "countersteer-direction",
@@ -1094,7 +992,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Нажимать на рукоятку с противоположной стороны при контррулении."
   },
   {
     "id": "m1-035",
@@ -1112,7 +1011,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook — раздел «Turning», стр. 34",
     "v": 1,
     "status": "CORRECTED_AND_VERIFIED",
-    "verification": "проверено по тексту PDF/официальной странице (см. source); все варианты оценены",
     "examSection": "motorcycle",
     "topicL1": "cornering",
     "topicL2": "slow-before-turn",
@@ -1124,7 +1022,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "CORRECTED_AND_VERIFIED"
+    "verificationStatus": "CORRECTED_AND_VERIFIED",
+    "misconception": "Откладывать выбор скорости и передачи до середины поворота."
   },
   {
     "id": "m1-036",
@@ -1142,7 +1041,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook — раздел «Turning», стр. 34",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "проверено по тексту PDF/официальной странице (см. source); все варианты оценены",
     "examSection": "motorcycle",
     "topicL1": "cornering",
     "topicL2": "look-through-turn",
@@ -1154,7 +1052,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Фиксировать взгляд перед передним колесом вместо выхода из поворота."
   },
   {
     "id": "m1-037",
@@ -1172,7 +1071,6 @@ window.M1_QUESTIONS = [
     "source": "MTO Motorcycle Handbook, стр. 35, 73",
     "v": 2,
     "status": "CORRECTED_AND_VERIFIED",
-    "verification": "проверено по тексту PDF/официальной странице (см. source); все варианты оценены",
     "examSection": "motorcycle",
     "topicL1": "cornering",
     "topicL2": "braking-in-turn-skid",
@@ -1184,7 +1082,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "CORRECTED_AND_VERIFIED"
+    "verificationStatus": "CORRECTED_AND_VERIFIED",
+    "misconception": "Считать, что в наклоне доступен тот же запас сцепления для торможения, что и на прямой."
   },
   {
     "id": "m1-038",
@@ -1202,7 +1101,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook — раздел «Emergency braking», стр. 72",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "проверено по тексту PDF/официальной странице (см. source); все варианты оценены",
     "examSection": "motorcycle",
     "topicL1": "braking",
     "topicL2": "use-both-brakes",
@@ -1214,7 +1112,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Отказываться от переднего тормоза при экстренной остановке на прямой."
   },
   {
     "id": "m1-040",
@@ -1232,19 +1131,19 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook — раздел «Emergency braking» (ABS), стр. 72",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "проверено по тексту PDF/официальной странице (см. source); все варианты оценены",
     "examSection": "motorcycle",
     "topicL1": "abs",
     "topicL2": "reduce-pressure-locked",
     "topicL3": "",
-    "conceptId": "abs.reduce-pressure-locked",
+    "conceptId": "abs.no-shorter-distance",
     "signId": "",
     "signFamily": "",
     "licensingTag": false,
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Ожидать, что ABS при любых условиях обеспечит более короткий тормозной путь."
   },
   {
     "id": "m1-042",
@@ -1262,14 +1161,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook, стр. 16 («Wear a helmet»)",
     "v": 1,
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "verification": "проверено по тексту руководства: Motorcycle Handbook, стр. 16 («Wear a helmet»)",
-    "option_assessments": [
-      "ВЕРНО: полностью закрытый шлем (full-face) даёт лучшую защиту (стр. 16).",
-      "НЕВЕРНО: велосипедный шлем не одобрен для мотоцикла (стр. 16).",
-      "НЕВЕРНО: строительный шлем не одобрен (стр. 16).",
-      "НЕВЕРНО: шлем без застёжки не удерживается (стр. 16–17)."
-    ],
     "examSection": "motorcycle",
     "topicL1": "gear",
     "topicL2": "full-face-protection",
@@ -1281,7 +1172,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Оценивать защиту только по внешнему виду шлема, без проверки посадки и застёжки."
   },
   {
     "id": "m1-043",
@@ -1299,14 +1191,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook, стр. 16 («Wear a helmet»)",
     "v": 1,
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "verification": "проверено по тексту руководства: Motorcycle Handbook, стр. 16 («Wear a helmet»)",
-    "option_assessments": [
-      "НЕВЕРНО: ремешок должен быть застёгнут (стр. 16).",
-      "НЕВЕРНО: ремешок должен быть застёгнут (стр. 16).",
-      "НЕВЕРНО: застёгивать только на шоссе не предписано (стр. 16).",
-      "ВЕРНО: ремешок надёжно застёгнут под подбородком (стр. 16)."
-    ],
     "examSection": "motorcycle",
     "topicL1": "gear",
     "topicL2": "helmet-strap-fastened",
@@ -1318,7 +1202,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Оценивать защиту только по внешнему виду шлема, без проверки посадки и застёжки."
   },
   {
     "id": "m1-044",
@@ -1336,14 +1221,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook, стр. 28 («Tires»)",
     "v": 1,
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "verification": "проверено по тексту руководства: Motorcycle Handbook, стр. 28 («Tires»)",
-    "option_assessments": [
-      "НЕВЕРНО: цвет боковины не относится к проверке (стр. 28).",
-      "НЕВЕРНО: марка не является пунктом проверки (стр. 28).",
-      "ВЕРНО: протектор и давление (стр. 28).",
-      "НЕВЕРНО: дата покупки не относится к проверке (стр. 28)."
-    ],
     "examSection": "motorcycle",
     "topicL1": "inspection",
     "topicL2": "tyre-tread-pressure",
@@ -1355,7 +1232,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Определять давление в шинах на глаз или только по глубине протектора."
   },
   {
     "id": "m1-045",
@@ -1373,14 +1251,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook, стр. 29 («Brakes»)",
     "v": 1,
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "verification": "проверено по тексту руководства: Motorcycle Handbook, стр. 29 («Brakes»)",
-    "option_assessments": [
-      "НЕВЕРНО: тормоза нужно использовать, проверка перед поездкой обязательна (стр. 29).",
-      "ВЕРНО: проверить, что каждый тормоз удерживает мотоцикл (стр. 29).",
-      "НЕВЕРНО: проверка не повышает расход топлива (стр. 29).",
-      "НЕВЕРНО: проверка тормозов не отменяет дистанцию (стр. 29, 46)."
-    ],
     "examSection": "motorcycle",
     "topicL1": "inspection",
     "topicL2": "brake-check-purpose",
@@ -1392,7 +1262,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Считать проверку одного тормоза достаточной."
   },
   {
     "id": "m1-046",
@@ -1410,14 +1281,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook, стр. 31 (Getting on…) и стр. 27",
     "v": 1,
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "verification": "проверено по тексту руководства: Motorcycle Handbook, стр. 31 (Getting on…) и стр. 27",
-    "option_assessments": [
-      "ВЕРНО: подножку поднимают полностью до начала движения (стр. 31).",
-      "НЕВЕРНО: опущенная подножка опасна при движении (стр. 27, 31).",
-      "НЕВЕРНО: снимать подножку не предписано (стр. 27, 31).",
-      "НЕВЕРНО: правило не ограничено шоссе (стр. 31)."
-    ],
     "examSection": "motorcycle",
     "topicL1": "prep",
     "topicL2": "sidestand-up",
@@ -1429,7 +1292,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Полагаться только на автоматическую блокировку при опущенной подставке."
   },
   {
     "id": "m1-047",
@@ -1447,14 +1311,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook, стр. 29 («Adjust your mirrors»)",
     "v": 1,
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "verification": "проверено по тексту руководства: Motorcycle Handbook, стр. 29 («Adjust your mirrors»)",
-    "option_assessments": [
-      "НЕВЕРНО: регулировать зеркала во время поворота опасно (стр. 29).",
-      "НЕВЕРНО: регулировка после обгона не предписана (стр. 29).",
-      "НЕВЕРНО: регулировка не привязана к дождю (стр. 29).",
-      "ВЕРНО: зеркала настраивают перед началом движения (стр. 29)."
-    ],
     "examSection": "motorcycle",
     "topicL1": "prep",
     "topicL2": "mirrors-adjust",
@@ -1466,7 +1322,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Считать, что даже правильно настроенные зеркала полностью устраняют слепые зоны."
   },
   {
     "id": "m1-048",
@@ -1484,14 +1341,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook, стр. 30 («Turn on your headlight»)",
     "v": 2,
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "verification": "проверено по тексту руководства: Motorcycle Handbook, стр. 30 («Turn on your headlight»); формулировка стема исправлена: требование, а не рекомендация (стр. 30)",
-    "option_assessments": [
-      "НЕВЕРНО: фару нельзя отключать днём (стр. 30).",
-      "НЕВЕРНО: фара должна гореть всегда, не только в дождь (стр. 30).",
-      "ВЕРНО: фара работает постоянно, днём и ночью (стр. 30).",
-      "НЕВЕРНО: закрывать фару плёнкой не допускается (стр. 30)."
-    ],
     "examSection": "motorcycle",
     "topicL1": "lights",
     "topicL2": "headlight-always-on",
@@ -1503,7 +1352,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Полагать, что исправный свет важен только в темноте."
   },
   {
     "id": "m1-051",
@@ -1521,14 +1371,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook, стр. 50 («Spray»; держаться далеко от большой машины)",
     "v": 1,
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "verification": "проверено по тексту руководства: Motorcycle Handbook, стр. 50 («Spray»; держаться далеко от большой машины)",
-    "option_assessments": [
-      "НЕВЕРНО: приближаться опасно (стр. 50).",
-      "НЕВЕРНО: выключать фару не предписано (стр. 30, 50).",
-      "НЕВЕРНО: резкое перестроение опасно (стр. 50).",
-      "ВЕРНО: держаться дальше от большой машины (стр. 50)."
-    ],
     "examSection": "motorcycle",
     "topicL1": "large",
     "topicL2": "spray-keep-distance",
@@ -1540,7 +1382,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Подъезжать вплотную к грузовику, теряя обзор и запас времени."
   },
   {
     "id": "m1-052",
@@ -1558,7 +1401,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook — раздел «Turning», стр. 34",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "проверено по тексту PDF/официальной странице (см. source); все варианты оценены",
     "examSection": "rules",
     "topicL1": "rules",
     "topicL2": "turn-signal",
@@ -1570,7 +1412,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Думать, что включённый указатель поворота сам по себе даёт преимущество."
   },
   {
     "id": "m1-053",
@@ -1588,7 +1431,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook — раздел «Turning», стр. 34",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "проверено по тексту PDF/официальной странице (см. source); все варианты оценены",
     "examSection": "rules",
     "topicL1": "rules",
     "topicL2": "lane-change",
@@ -1600,7 +1442,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Ограничиваться зеркалами и пропускать проверку через плечо."
   },
   {
     "id": "m1-054",
@@ -1618,7 +1461,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook — раздел «Driving in a group», стр. 68–69",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "проверено по тексту PDF/официальной странице (см. source); все варианты оценены",
     "examSection": "motorcycle",
     "topicL1": "group",
     "topicL2": "single-file",
@@ -1630,7 +1472,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Сохранять ступенчатый строй даже там, где каждому нужен запас места для манёвра."
   },
   {
     "id": "m1-060",
@@ -1648,14 +1491,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook, стр. 61 (wet wooden surface; «may cause skidding»)",
     "v": 1,
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "verification": "проверено по тексту руководства: Motorcycle Handbook, стр. 61 (wet wooden surface; «may cause skidding»)",
-    "option_assessments": [
-      "НЕВЕРНО: настил не всегда повышает сцепление (стр. 61).",
-      "НЕВЕРНО: запрет не только ночью (стр. 61).",
-      "ВЕРНО: очень низкое сцепление может вызвать занос (стр. 61).",
-      "НЕВЕРНО: ABS не отключает двигатель (стр. 72)."
-    ],
     "examSection": "motorcycle",
     "topicL1": "surface",
     "topicL2": "wet-wood-braking",
@@ -1667,7 +1502,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Считать, что все мокрые участки обеспечивают одинаковое сцепление."
   },
   {
     "id": "m1-061",
@@ -1685,14 +1521,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook, стр. 62 («Never drive around… a railway gate»)",
     "v": 1,
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "verification": "проверено по тексту руководства: Motorcycle Handbook, стр. 62 («Never drive around… a railway gate»)",
-    "option_assessments": [
-      "НЕВЕРНО: проезд под шлагбаумом незаконен (стр. 62).",
-      "ВЕРНО: остановиться и не объезжать шлагбаум (стр. 62).",
-      "НЕВЕРНО: объезд по обочине незаконен (стр. 62).",
-      "НЕВЕРНО: ускорение и пересечение опасны (стр. 62)."
-    ],
     "examSection": "rules",
     "topicL1": "rules",
     "topicL2": "railway",
@@ -1704,7 +1532,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Начинать движение сразу после прохода одного поезда, пока шлагбаум ещё не открылся."
   },
   {
     "id": "m1-062",
@@ -1722,14 +1551,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook, стр. 62 (ждать прекращения мигания и подъёма шлагбаума)",
     "v": 1,
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "verification": "проверено по тексту руководства: Motorcycle Handbook, стр. 62 (ждать прекращения мигания и подъёма шлагбаума)",
-    "option_assessments": [
-      "ВЕРНО: после прекращения мигания и подъёма шлагбаума, при безопасном пути (стр. 62).",
-      "НЕВЕРНО: пока поезд проехал и сигналы мигают — нельзя (стр. 62).",
-      "НЕВЕРНО: пока шлагбаум поднимается — нельзя (стр. 62).",
-      "НЕВЕРНО: в любой момент — нельзя (стр. 62)."
-    ],
     "examSection": "rules",
     "topicL1": "rules",
     "topicL2": "railway",
@@ -1741,7 +1562,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Начинать движение сразу после прохода одного поезда, пока шлагбаум ещё не открылся."
   },
   {
     "id": "m1-063",
@@ -1759,14 +1581,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook, стр. 62 («Make sure you have enough room to cross the tracks completely»)",
     "v": 1,
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "verification": "проверено по тексту руководства: Motorcycle Handbook, стр. 62 («Make sure you have enough room to cross the tracks completely»)",
-    "option_assessments": [
-      "НЕВЕРНО: остановка на путях запрещена (стр. 62).",
-      "НЕВЕРНО: аварийная сигнализация не разрешает (стр. 62).",
-      "НЕВЕРНО: далёкий поезд не даёт права (стр. 62).",
-      "ВЕРНО: ждать место для полного пересечения (стр. 62)."
-    ],
     "examSection": "rules",
     "topicL1": "rules",
     "topicL2": "railway",
@@ -1778,7 +1592,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Въезжать на пути в расчёте, что затор за переездом рассосётся."
   },
   {
     "id": "m1-064",
@@ -1796,14 +1611,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook, стр. 62 («Avoid shifting gears while crossing tracks»)",
     "v": 1,
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "verification": "проверено по тексту руководства: Motorcycle Handbook, стр. 62 («Avoid shifting gears while crossing tracks»)",
-    "option_assessments": [
-      "НЕВЕРНО: двукратное переключение не предписано (стр. 62).",
-      "НЕВЕРНО: нейтраль не предписана (стр. 62).",
-      "ВЕРНО: переключать передачи на путях лучше избегать (стр. 62).",
-      "НЕВЕРНО: единственного безопасного способа нет (стр. 62)."
-    ],
     "examSection": "motorcycle",
     "topicL1": "rules",
     "topicL2": "railway",
@@ -1815,7 +1622,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Выбирать передачу уже на путях, рискуя заглохнуть."
   },
   {
     "id": "m1-065",
@@ -1833,14 +1641,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook, стр. 62 («immediately leave your vehicle and move to a safe place»)",
     "v": 1,
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "verification": "проверено по тексту руководства: Motorcycle Handbook, стр. 62 («immediately leave your vehicle and move to a safe place»)",
-    "option_assessments": [
-      "НЕВЕРНО: оставаться на месте опасно (стр. 62).",
-      "ВЕРНО: немедленно покинуть транспорт, уйти в безопасное место, связаться с властями (стр. 62).",
-      "НЕВЕРНО: лежать рядом не предписано (стр. 62).",
-      "НЕВЕРНО: заводить двигатель при приближении поезда опасно (стр. 62)."
-    ],
     "examSection": "rules",
     "topicL1": "rules",
     "topicL2": "railway",
@@ -1852,7 +1652,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Тратить время на спасение мотоцикла, оставаясь на путях."
   },
   {
     "id": "m1-066",
@@ -1870,14 +1671,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook, стр. 50 (уступать автобусу, возвращающемуся в поток — закон)",
     "v": 1,
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "verification": "проверено по тексту руководства: Motorcycle Handbook, стр. 50 (уступать автобусу, возвращающемуся в поток — закон)",
-    "option_assessments": [
-      "ВЕРНО: уступить дорогу при приближении по соседней полосе (стр. 50).",
-      "НЕВЕРНО: блокировать выезд опасно (стр. 50).",
-      "НЕВЕРНО: проезд рядом с автобусом не разрешён (стр. 50).",
-      "НЕВЕРНО: объезд по тротуару не разрешён (стр. 50)."
-    ],
     "examSection": "rules",
     "topicL1": "rules",
     "topicL2": "transit",
@@ -1889,7 +1682,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Путать выезд автобуса из остановочного кармана с обычной сменой полосы."
   },
   {
     "id": "m1-067",
@@ -1907,14 +1701,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook, стр. 50 («Turbulence»)",
     "v": 1,
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "verification": "проверено по тексту руководства: Motorcycle Handbook, стр. 50 («Turbulence»)",
-    "option_assessments": [
-      "НЕВЕРНО: воздух не полностью неподвижен (стр. 50).",
-      "НЕВЕРНО: не только попутный ветер (стр. 50).",
-      "НЕВЕРНО: турбулентность влияет и на мотоциклы (стр. 50).",
-      "ВЕРНО: потоки воздуха могут изменить устойчивость мотоцикла (стр. 50)."
-    ],
     "examSection": "motorcycle",
     "topicL1": "large",
     "topicL2": "turbulence",
@@ -1926,7 +1712,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Подъезжать вплотную к грузовику, теряя обзор и запас времени."
   },
   {
     "id": "m1-068",
@@ -1944,14 +1731,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook, стр. 49 (больший тормозной путь большой машины)",
     "v": 1,
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "verification": "проверено по тексту руководства: Motorcycle Handbook, стр. 49 (больший тормозной путь большой машины)",
-    "option_assessments": [
-      "НЕВЕРНО: ускорение грузовиков не является причиной (стр. 49).",
-      "НЕВЕРНО: ночного запрета нет (стр. 49).",
-      "ВЕРНО: большому транспорту нужно больше места для остановки (стр. 49).",
-      "НЕВЕРНО: зеркала работают (стр. 49)."
-    ],
     "examSection": "motorcycle",
     "topicL1": "large",
     "topicL2": "passing-return-gap",
@@ -1963,7 +1742,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Возвращаться сразу перед кабиной грузовика, как только обогнали её."
   },
   {
     "id": "m1-075",
@@ -1981,14 +1761,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook, стр. 7 («Level Two»)",
     "v": 1,
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "verification": "проверено по тексту руководства: Motorcycle Handbook, стр. 7 («Level Two»)",
-    "option_assessments": [
-      "НЕВЕРНО: 60 дней — минимум на Level One, не на Level Two (стр. 6–7).",
-      "НЕВЕРНО: 6 месяцев не соответствует правилу (стр. 7).",
-      "НЕВЕРНО: 5 месяцев не соответствует правилу (стр. 7).",
-      "ВЕРНО: минимум 22 месяца на Level Two (стр. 7)."
-    ],
     "examSection": "rules",
     "topicL1": "licensing",
     "topicL2": "m2-process",
@@ -2000,7 +1772,8 @@ window.M1_QUESTIONS = [
     "examEligible": false,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Засчитывать сокращённый срок без прохождения утверждённого курса."
   },
   {
     "id": "m1-076",
@@ -2018,14 +1791,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook, стр. 7–8 («Level Two»)",
     "v": 1,
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "verification": "проверено по тексту руководства: Motorcycle Handbook, стр. 7–8 («Level Two»)",
-    "option_assessments": [
-      "НЕВЕРНО: сокращение на 12 месяцев не указано (стр. 7–8).",
-      "НЕВЕРНО: 22 месяца — полный срок, а не сокращение (стр. 7).",
-      "ВЕРНО: одобренный курс сокращает срок на четыре месяца (стр. 7–8).",
-      "НЕВЕРНО: курс сокращает срок (стр. 8)."
-    ],
     "examSection": "rules",
     "topicL1": "licensing",
     "topicL2": "m2-process",
@@ -2037,7 +1802,8 @@ window.M1_QUESTIONS = [
     "examEligible": false,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Засчитывать сокращённый срок без прохождения утверждённого курса."
   },
   {
     "id": "m1-077",
@@ -2055,14 +1821,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook, стр. 7 (Checklist: Level One road test) и стр. 10",
     "v": 1,
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "verification": "проверено по тексту руководства: Motorcycle Handbook, стр. 7 (Checklist: Level One road test) и стр. 10",
-    "option_assessments": [
-      "НЕВЕРНО: две недели не указаны (стр. 7).",
-      "ВЕРНО: сертификат курса действителен шесть месяцев (стр. 7, 10).",
-      "НЕВЕРНО: два года не указаны (стр. 7).",
-      "НЕВЕРНО: сертификат имеет ограниченный срок (стр. 7)."
-    ],
     "examSection": "rules",
     "topicL1": "licensing",
     "topicL2": "course-and-test",
@@ -2074,7 +1832,8 @@ window.M1_QUESTIONS = [
     "examEligible": false,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Считать, что документ об окончании курса можно предъявить в любое время."
   },
   {
     "id": "m1-078",
@@ -2092,14 +1851,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook, стр. 7 (Checklist: Level One road test)",
     "v": 1,
     "status": "CORRECTED_AND_VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "verification": "исправлено и проверено по тексту руководства: Motorcycle Handbook, стр. 7 (Checklist: Level One road test)",
-    "option_assessments": [
-      "ВЕРНО: из списка стр. 7 — лицензия M1 и одобренный шлем.",
-      "НЕВЕРНО: банковская карта не входит в список (стр. 7).",
-      "НЕВЕРНО: лицензия G не является M1 (стр. 7).",
-      "НЕВЕРНО: фотография мотоцикла не входит в список (стр. 7)."
-    ],
     "examSection": "rules",
     "topicL1": "licensing",
     "topicL2": "course-and-test",
@@ -2111,7 +1862,8 @@ window.M1_QUESTIONS = [
     "examEligible": false,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "CORRECTED_AND_VERIFIED"
+    "verificationStatus": "CORRECTED_AND_VERIFIED",
+    "misconception": "Считать, что достаточно подтверждения записи на экзамен."
   },
   {
     "id": "m1-080",
@@ -2129,14 +1881,6 @@ window.M1_QUESTIONS = [
     "source": "Driver’s Handbook, стр. 89; https://www.ontario.ca/page/high-occupancy-vehicle-hov-lanes; https://www.ontario.ca/laws/regulation/050620 (s.3; официальная поисковая выдержка)",
     "v": 3,
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "verification": "проверено по тексту руководства: Motorcycle Handbook/Driver’s Handbook, стр. 89 (буферная разметка HOV)",
-    "option_assessments": [
-      "НЕВЕРНО: поворотник не разрешает пересечение (стр. 89).",
-      "НЕВЕРНО: отсутствие других машин не разрешает (стр. 89).",
-      "ВЕРНО: пересекать штрихованную разметку нельзя, это незаконно и небезопасно (стр. 89).",
-      "НЕВЕРНО: мотоцикл не исключение (стр. 89)."
-    ],
     "examSection": "rules",
     "topicL1": "rules",
     "topicL2": "hov",
@@ -2148,7 +1892,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED_WITH_LIMITATIONS"
+    "verificationStatus": "VERIFIED_WITH_LIMITATIONS",
+    "misconception": "Считать, что право пользоваться полосой HOV разрешает пересекать её буфер в любом месте."
   },
   {
     "id": "m1-081",
@@ -2167,13 +1912,6 @@ window.M1_QUESTIONS = [
     "v": 1,
     "status": "VERIFIED",
     "signId": "key-stop",
-    "option_assessments": [
-      "НЕВЕРНО: знак STOP не требует только снижения скорости (стр. 118).",
-      "ВЕРНО: знак STOP — обязательная полная остановка (стр. 118).",
-      "НЕВЕРНО: уступка без остановки — значение знака «Уступите дорогу» (стр. 118).",
-      "НЕВЕРНО: запрет левого поворота — значение другого знака (стр. 120)."
-    ],
-    "verification": "проверено по тексту руководства (стр. 118); изображение знака key-stop",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "stop-yield",
@@ -2185,7 +1923,8 @@ window.M1_QUESTIONS = [
     "studyEligible": true,
     "needsReview": false,
     "verificationStatus": "VERIFIED",
-    "hideSignImage": true
+    "hideSignImage": true,
+    "misconception": "Замедлиться у знака без полной остановки."
   },
   {
     "id": "m1-082",
@@ -2204,13 +1943,6 @@ window.M1_QUESTIONS = [
     "v": 1,
     "status": "VERIFIED",
     "signId": "key-yield",
-    "option_assessments": [
-      "ВЕРНО: перевёрнутый треугольник с красной каймой — «Уступите дорогу» (стр. 118).",
-      "НЕВЕРНО: полная остановка — значение знака STOP (стр. 118).",
-      "НЕВЕРНО: движение только прямо — значение другого знака (стр. 120).",
-      "НЕВЕРНО: начало автомагистрали — другой знак (стр. 140)."
-    ],
-    "verification": "проверено по тексту руководства (стр. 118); изображение знака key-yield",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "stop-yield",
@@ -2222,7 +1954,8 @@ window.M1_QUESTIONS = [
     "studyEligible": true,
     "needsReview": false,
     "verificationStatus": "VERIFIED",
-    "hideSignImage": true
+    "hideSignImage": true,
+    "misconception": "Считать, что при свободной дороге всегда нужна полная остановка."
   },
   {
     "id": "m1-083",
@@ -2240,14 +1973,6 @@ window.M1_QUESTIONS = [
     "source": "Driver’s Handbook — раздел «Temporary condition signs», стр. 135–137",
     "v": 1,
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "НЕВЕРНО: см. запись знака.",
-      "НЕВЕРНО: см. запись знака.",
-      "НЕВЕРНО: см. запись знака.",
-      "НЕВЕРНО: см. запись знака."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. см. source); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "generic",
@@ -2259,7 +1984,8 @@ window.M1_QUESTIONS = [
     "examEligible": false,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Путать предупреждение об опасности с обязательным направлением движения."
   },
   {
     "id": "m1-084",
@@ -2277,14 +2003,6 @@ window.M1_QUESTIONS = [
     "source": "MTO Driver’s Handbook — раздел «Warning signs», стр. 126–127",
     "v": 1,
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "НЕВЕРНО: см. запись знака.",
-      "НЕВЕРНО: см. запись знака.",
-      "НЕВЕРНО: см. запись знака.",
-      "НЕВЕРНО: см. запись знака."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. см. source); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "generic",
@@ -2296,7 +2014,8 @@ window.M1_QUESTIONS = [
     "examEligible": false,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Путать предупреждение об опасности с обязательным направлением движения."
   },
   {
     "id": "m1-086",
@@ -2311,18 +2030,10 @@ window.M1_QUESTIONS = [
     ],
     "correct": 2,
     "explanation": "Для коммерческого грузовика нужны как минимум два человека с учётом водителя, длина менее 6,5 м и полная масса не более 4 500 кг.",
-    "misconception": "Двоих в кабине недостаточно, если грузовик превышает допустимые размеры или массу.",
+    "misconception": "Учитывать только число людей в кабине и забывать об ограничениях по длине и массе грузовика.",
     "source": "Ontario.ca — https://www.ontario.ca/page/high-occupancy-vehicle-hov-lanes",
     "v": 2,
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "verification": "проверено по тексту руководства: Driver’s Handbook, стр. 89 (крупные грузовики не допускаются)",
-    "option_assessments": [
-      "НЕВЕРНО: два человека в кабине не делают грузовик допустимым (стр. 89).",
-      "НЕВЕРНО: аварийная сигнализация не даёт права (стр. 89).",
-      "ВЕРНО: крупные грузовики не допускаются независимо от числа пассажиров (стр. 89).",
-      "НЕВЕРНО: ночного исключения нет (стр. 89)."
-    ],
     "examSection": "rules",
     "topicL1": "rules",
     "topicL2": "hov",
@@ -2349,18 +2060,10 @@ window.M1_QUESTIONS = [
     ],
     "correct": 1,
     "explanation": "Руководство описывает HOV-полосы на провинциальных шоссе (Driver’s Handbook, стр. 89). Проверяйте знаки на конкретном участке.",
-    "misconception": "Не все особые полосы одинаковы: правила провинциальной HOV-полосы нельзя переносить на любую другую полосу.",
+    "misconception": "Применять правила провинциальных полос HOV ко всем выделенным полосам без проверки местных знаков.",
     "source": "Driver’s Handbook, стр. 89 («HOV lanes on provincial highways»)",
     "v": 1,
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "verification": "проверено по тексту руководства: Driver’s Handbook, стр. 89 («HOV lanes on provincial highways»)",
-    "option_assessments": [
-      "НЕВЕРНО: правила не на всех дорогах, муниципальные не включены (стр. 89).",
-      "ВЕРНО: правила HOV относятся к провинциальным шоссе (стр. 89).",
-      "НЕВЕРНО: только Торонто не указано (стр. 89).",
-      "НЕВЕРНО: не все разделённые полосы (стр. 89)."
-    ],
     "examSection": "rules",
     "topicL1": "rules",
     "topicL2": "hov",
@@ -2387,11 +2090,10 @@ window.M1_QUESTIONS = [
     ],
     "correct": 2,
     "explanation": "Руководство указывает, что ступенчатый строй подходит для прямого открытого участка, а на поворотах, при повороте и при въезде на автомагистраль или съезде с неё нужно ехать в одну линию.",
-    "misconception": "Ступенчатый строй — не универсальный выбор: на въезде и съезде с автомагистрали он не применяется.",
+    "misconception": "Сохранять ступенчатый строй при въезде на автомагистраль.",
     "source": "Motorcycle Handbook — раздел «Driving in a group», стр. 68",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "проверено по тексту PDF/официальной странице (см. source); все варианты оценены",
     "examSection": "motorcycle",
     "topicL1": "group",
     "topicL2": "single-file",
@@ -2421,7 +2123,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook — раздел «Driving in a group», стр. 68",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "проверено по тексту PDF/официальной странице (см. source); все варианты оценены",
     "examSection": "motorcycle",
     "topicL1": "group",
     "topicL2": "staggered",
@@ -2433,7 +2134,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Путать интервал до соседнего ряда с дистанцией до мотоцикла в том же следе."
   },
   {
     "id": "m1-091",
@@ -2448,11 +2150,10 @@ window.M1_QUESTIONS = [
     ],
     "correct": 1,
     "explanation": "Третий водитель едет слева на расстоянии около двух секунд позади первого. Второй водитель, в отличие от него, держится около одной секунды.",
-    "misconception": "Одна секунда — интервал второго водителя, а не третьего.",
+    "misconception": "Оставлять между первым и третьим водителями всего одну секунду.",
     "source": "Motorcycle Handbook — раздел «Driving in a group», стр. 68",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "проверено по тексту PDF/официальной странице (см. source); все варианты оценены",
     "examSection": "motorcycle",
     "topicL1": "group",
     "topicL2": "staggered",
@@ -2482,7 +2183,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook — раздел «Driving in a group», стр. 69",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "проверено по тексту PDF/официальной странице (см. source); все варианты оценены",
     "examSection": "motorcycle",
     "topicL1": "group",
     "topicL2": "pace",
@@ -2494,7 +2194,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Ориентироваться только на темп первых участников группы."
   },
   {
     "id": "m1-093",
@@ -2512,14 +2213,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook, стр. 61 («Stay in the tire tracks away from the loose gravel»)",
     "v": 1,
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "verification": "проверено по тексту руководства: Motorcycle Handbook, стр. 61 («Stay in the tire tracks away from the loose gravel»)",
-    "option_assessments": [
-      "НЕВЕРНО: рыхлый гравий на краю опасен (стр. 61).",
-      "ВЕРНО: по следам колёс, подальше от рыхлого гравия (стр. 61).",
-      "НЕВЕРНО: ускорение на гравии опасно (стр. 61).",
-      "НЕВЕРНО: резкое торможение на гравии опасно (стр. 61)."
-    ],
     "examSection": "motorcycle",
     "topicL1": "surface",
     "topicL2": "gravel-tire-tracks",
@@ -2531,7 +2224,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Съезжать в рыхлый гравий у края дороги или резко менять направление."
   },
   {
     "id": "m1-094",
@@ -2546,18 +2240,10 @@ window.M1_QUESTIONS = [
     ],
     "correct": 3,
     "explanation": "Руководство требует пересекать такие пути под углом не менее 45 градусов, чтобы не застрять в рельсах и не потерять управление. Не пытайтесь переезжать путь вдоль колеи и не тормозите сильно на путях.",
-    "misconception": "Рельсы трамвая и железной дороги очень скользкие: сильное торможение на них опасно.",
+    "misconception": "Пересекать продольные рельсы под слишком острым углом, рискуя попасть колесом в колею.",
     "source": "Motorcycle Handbook, стр. 63 (параллельные рельсы — не менее 45°)",
     "v": 1,
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "verification": "проверено по тексту руководства: Motorcycle Handbook, стр. 63 (параллельные рельсы — не менее 45°)",
-    "option_assessments": [
-      "НЕВЕРНО: 10° — меньше минимума (стр. 63).",
-      "НЕВЕРНО: 20° — меньше минимума (стр. 63).",
-      "НЕВЕРНО: 30° — меньше минимума (стр. 63).",
-      "ВЕРНО: не менее 45° (стр. 63)."
-    ],
     "examSection": "motorcycle",
     "topicL1": "surface",
     "topicL2": "tracks-crossing-angle-45",
@@ -2587,14 +2273,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook, стр. 63 («Avoid overreacting… gentle but firm grip»)",
     "v": 1,
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "verification": "проверено по тексту руководства: Motorcycle Handbook, стр. 63 («Avoid overreacting… gentle but firm grip»)",
-    "option_assessments": [
-      "НЕВЕРНО: резкий поворот опасен (стр. 63).",
-      "НЕВЕРНО: экстренное торможение опасно (стр. 63).",
-      "ВЕРНО: мягкий, но уверенный хват, плавное движение (стр. 63).",
-      "НЕВЕРНО: остановка на покрытии опасна (стр. 63)."
-    ],
     "examSection": "motorcycle",
     "topicL1": "surface",
     "topicL2": "grooves-gentle-grip",
@@ -2606,7 +2284,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Напрягать руки и резко исправлять каждое небольшое отклонение."
   },
   {
     "id": "m1-096",
@@ -2624,14 +2303,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook, стр. 61 («Drive with extra care in a construction area»)",
     "v": 1,
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "verification": "проверено по тексту руководства: Motorcycle Handbook, стр. 61 («Drive with extra care in a construction area»)",
-    "option_assessments": [
-      "НЕВЕРНО: ускорение в зоне работ опасно (стр. 61).",
-      "ВЕРНО: снизить скорость — возможны колеи, грязь, повреждения (стр. 61).",
-      "НЕВЕРНО: езда по неровной части опасна (стр. 61).",
-      "НЕВЕРНО: игнорировать знаки недопустимо."
-    ],
     "examSection": "motorcycle",
     "topicL1": "surface",
     "topicL2": "construction-reduce-speed",
@@ -2643,7 +2314,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Начинать резкое торможение уже на участке с плохим сцеплением."
   },
   {
     "id": "m1-097",
@@ -2661,7 +2333,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook — раздел «Emergency braking» (ABS), стр. 72",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "проверено по тексту PDF/официальной странице (см. source); все варианты оценены",
     "examSection": "motorcycle",
     "topicL1": "abs",
     "topicL2": "vibration-expected",
@@ -2673,7 +2344,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Ожидать, что ABS при любых условиях обеспечит более короткий тормозной путь."
   },
   {
     "id": "m1-098",
@@ -2691,19 +2363,19 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook — раздел «Emergency braking» (ABS), стр. 72",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "проверено по тексту PDF/официальной странице (см. source); все варианты оценены",
     "examSection": "motorcycle",
     "topicL1": "braking",
     "topicL2": "practice-supervised",
     "topicL3": "",
-    "conceptId": "braking.practice-supervised",
+    "conceptId": "braking.practice-location",
     "signId": "",
     "signFamily": "",
     "licensingTag": false,
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Впервые пробовать экстренную остановку в потоке."
   },
   {
     "id": "m1-extra-003",
@@ -2721,14 +2393,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook, стр. 17 («make sure your helmet fits snugly»)",
     "v": 2,
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "verification": "проверено по тексту руководства: Motorcycle Handbook, стр. 17 («make sure your helmet fits snugly»)",
-    "option_assessments": [
-      "ВЕРНО: плотно, без соскальзывания (стр. 17).",
-      "НЕВЕРНО: свободный шлем слетает при столкновении (стр. 17).",
-      "НЕВЕРНО: ремень должен быть застёгнут (стр. 17).",
-      "НЕВЕРНО: требование «только макушка» не указано (стр. 17)."
-    ],
     "examSection": "motorcycle",
     "topicL1": "gear",
     "topicL2": "helmet-snug-fit",
@@ -2740,7 +2404,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Оценивать защиту только по внешнему виду шлема, без проверки посадки и застёжки."
   },
   {
     "id": "m1-extra-005",
@@ -2758,14 +2423,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook, стр. 20 («Front brake lever»)",
     "v": 2,
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "verification": "проверено по тексту руководства: Motorcycle Handbook, стр. 20 («Front brake lever»)",
-    "option_assessments": [
-      "ВЕРНО: передний тормоз — на правой рукоятке перед газом (стр. 20).",
-      "НЕВЕРНО: левая нога — рычаг переключения (стр. 19–20).",
-      "НЕВЕРНО: под сиденьем не расположен (стр. 19–20).",
-      "НЕВЕРНО: на левой рукоятке — сцепление (стр. 21)."
-    ],
     "examSection": "motorcycle",
     "topicL1": "controls",
     "topicL2": "front-brake-lever",
@@ -2777,7 +2434,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Путать рычаг переднего тормоза с педалью заднего."
   },
   {
     "id": "m1-extra-006",
@@ -2795,14 +2453,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook, стр. 19 («Throttle»)",
     "v": 1,
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "verification": "проверено по тексту руководства: Motorcycle Handbook, стр. 19 («Throttle»)",
-    "option_assessments": [
-      "ВЕРНО: газ — поворотная правая рукоятка (стр. 19).",
-      "НЕВЕРНО: левой педали для газа нет (стр. 19).",
-      "НЕВЕРНО: передний тормоз — рычаг, а не газ (стр. 20).",
-      "НЕВЕРНО: поворотник не управляет газом (стр. 19)."
-    ],
     "examSection": "motorcycle",
     "topicL1": "controls",
     "topicL2": "throttle-right-grip",
@@ -2814,7 +2464,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Искать органы управления взглядом на ходу."
   },
   {
     "id": "m1-extra-007",
@@ -2832,14 +2483,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook, стр. 28 («Pressure»)",
     "v": 2,
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "verification": "проверено по тексту руководства: Motorcycle Handbook, стр. 28 («Pressure»)",
-    "option_assessments": [
-      "ВЕРНО: давление измеряют на холодных шинах (стр. 28).",
-      "НЕВЕРНО: только во время дождя не предписано (стр. 28).",
-      "НЕВЕРНО: после долгой поездки не предписано (стр. 28).",
-      "НЕВЕРНО: только после торможения не предписано (стр. 28)."
-    ],
     "examSection": "motorcycle",
     "topicL1": "inspection",
     "topicL2": "tyre-pressure-cold",
@@ -2851,7 +2494,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Определять давление в шинах на глаз или только по глубине протектора."
   },
   {
     "id": "m1-extra-008",
@@ -2869,14 +2513,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook, стр. 29 («Brakes»)",
     "v": 1,
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "verification": "проверено по тексту руководства: Motorcycle Handbook, стр. 29 («Brakes»)",
-    "option_assessments": [
-      "ВЕРНО: передний и задний тормоз проверяют по отдельности (стр. 29).",
-      "НЕВЕРНО: проверка только переднего недостаточна (стр. 29).",
-      "НЕВЕРНО: проверка только заднего недостаточна (стр. 29).",
-      "НЕВЕРНО: тормоза нужно проверять до начала движения (стр. 29)."
-    ],
     "examSection": "motorcycle",
     "topicL1": "inspection",
     "topicL2": "brake-check-each",
@@ -2888,7 +2524,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Считать проверку одного тормоза достаточной."
   },
   {
     "id": "m1-extra-009",
@@ -2906,14 +2543,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook, стр. 29 («Lights»)",
     "v": 1,
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "verification": "проверено по тексту руководства: Motorcycle Handbook, стр. 29 («Lights»)",
-    "option_assessments": [
-      "ВЕРНО: проверить работу и чистоту огней (стр. 29).",
-      "НЕВЕРНО: задний фонарь нужно проверять, а не отключать (стр. 29).",
-      "НЕВЕРНО: аварийная сигнализация не заменяет проверку огней (стр. 29).",
-      "НЕВЕРНО: проверка не только ночью (стр. 29)."
-    ],
     "examSection": "motorcycle",
     "topicL1": "inspection",
     "topicL2": "lights-check",
@@ -2925,7 +2554,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Полагать, что исправный свет важен только в темноте."
   },
   {
     "id": "m1-extra-013",
@@ -2943,14 +2573,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook, стр. 20 («Rear brake lever»)",
     "v": 1,
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "verification": "проверено по тексту руководства: Motorcycle Handbook, стр. 20 («Rear brake lever»)",
-    "option_assessments": [
-      "ВЕРНО: тормоз включает стоп-сигнал, и другие видят торможение (стр. 20).",
-      "НЕВЕРНО: фара не связана с торможением (стр. 20).",
-      "НЕВЕРНО: поворотник не связан с торможением (стр. 20).",
-      "НЕВЕРНО: блокировать заднее колесо нельзя (стр. 72)."
-    ],
     "examSection": "motorcycle",
     "topicL1": "braking",
     "topicL2": "brake-light-signal",
@@ -2962,7 +2584,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Ожидать, что при одном только закрытии газа водители сзади обязательно увидят стоп-сигнал."
   },
   {
     "id": "m1-extra-015",
@@ -2980,14 +2603,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook, стр. 46 («Distance in front»)",
     "v": 2,
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "verification": "проверено по тексту руководства: Motorcycle Handbook, стр. 46 («Distance in front»)",
-    "option_assessments": [
-      "ВЕРНО: при ухудшении условий дистанцию увеличивают (стр. 46).",
-      "НЕВЕРНО: уменьшать дистанцию при плохих условиях не предписано (стр. 46).",
-      "НЕВЕРНО: дистанция меняется в любой погоде (стр. 46).",
-      "НЕВЕРНО: следовать вплотную за грузовиком недопустимо (стр. 46, 49)."
-    ],
     "examSection": "motorcycle",
     "topicL1": "distance",
     "topicL2": "adverse-conditions",
@@ -2999,7 +2614,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Оставлять на мокром покрытии такую же дистанцию, как на сухом."
   },
   {
     "id": "m1-extra-018",
@@ -3017,14 +2633,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook, стр. 61 («Dangerous surfaces»)",
     "v": 1,
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "verification": "проверено по тексту руководства: Motorcycle Handbook, стр. 61 («Dangerous surfaces»)",
-    "option_assessments": [
-      "ВЕРНО: снизить скорость заранее (стр. 61).",
-      "НЕВЕРНО: резкое торможение на участке опасно (стр. 61).",
-      "НЕВЕРНО: резкий поворот руля опасен (стр. 61).",
-      "НЕВЕРНО: ускорение на скользком участке опасно (стр. 61)."
-    ],
     "examSection": "motorcycle",
     "topicL1": "surface",
     "topicL2": "low-grip-reduce-speed-before",
@@ -3036,7 +2644,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Начинать резкое торможение уже на участке с плохим сцеплением."
   },
   {
     "id": "m1-extra-019",
@@ -3054,26 +2663,19 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook, стр. 61 (wet wooden surfaces)",
     "v": 1,
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "verification": "проверено по тексту руководства: Motorcycle Handbook, стр. 61 (wet wooden surfaces)",
-    "option_assessments": [
-      "ВЕРНО: мокрые деревянные доски скользкие (стр. 61).",
-      "НЕВЕРНО: сухой асфальт не всегда одинаков при намокании (стр. 61, 64).",
-      "НЕВЕРНО: сухой бетон не является описанной опасностью (стр. 61).",
-      "НЕВЕРНО: разметка не всегда одинаково цепкая (стр. 64)."
-    ],
     "examSection": "motorcycle",
     "topicL1": "surface",
     "topicL2": "wet-wood-identify",
     "topicL3": "",
-    "conceptId": "surface.wet-wood-identify",
+    "conceptId": "surface.wet-wood-braking",
     "signId": "",
     "signFamily": "",
     "licensingTag": false,
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Считать, что все мокрые участки обеспечивают одинаковое сцепление."
   },
   {
     "id": "m1-extra-020",
@@ -3091,14 +2693,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook, стр. 49 («Blind spots»)",
     "v": 1,
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "verification": "проверено по тексту руководства: Motorcycle Handbook, стр. 49 («Blind spots»)",
-    "option_assessments": [
-      "ВЕРНО: в слепой зоне грузовика водитель может не видеть мотоцикл (стр. 49).",
-      "НЕВЕРНО: скорость грузовика не является причиной (стр. 49).",
-      "НЕВЕРНО: запрета мотоциклам рядом с грузовиком не указано (стр. 49).",
-      "НЕВЕРНО: зеркала у грузовиков есть (стр. 49)."
-    ],
     "examSection": "motorcycle",
     "topicL1": "large",
     "topicL2": "blind-spot-no-view",
@@ -3110,7 +2704,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Считать, что водитель соседней машины всегда видит мотоцикл в зеркалах."
   },
   {
     "id": "m1-extra-021",
@@ -3128,14 +2723,6 @@ window.M1_QUESTIONS = [
     "source": "MTO Motorcycle Handbook, стр. 49 («Wide turns»)",
     "v": 1,
     "status": "CORRECTED_AND_VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "verification": "проверено по тексту руководства: Motorcycle Handbook, стр. 49 («right turn» грузовика)",
-    "option_assessments": [
-      "ВЕРНО: протискиваться между грузовиком и бордюром нельзя (стр. 49).",
-      "НЕВЕРНО: увеличение дистанции рекомендовано (стр. 49).",
-      "НЕВЕРНО: наблюдение за сигналами рекомендовано (стр. 49).",
-      "НЕВЕРНО: выбор безопасного положения рекомендован (стр. 49)."
-    ],
     "examSection": "motorcycle",
     "topicL1": "large",
     "topicL2": "right-turn-squeeze",
@@ -3147,7 +2734,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "CORRECTED_AND_VERIFIED"
+    "verificationStatus": "CORRECTED_AND_VERIFIED",
+    "misconception": "Увидеть свободное место справа от поворачивающего грузовика и попытаться проехать в него."
   },
   {
     "id": "m1-106",
@@ -3166,14 +2754,6 @@ window.M1_QUESTIONS = [
     "v": 4,
     "signId": "key-stop",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "ВЕРНО: значение/название знака «Стоп» (стр. 118, сверено по тексту руководства).",
-      "НЕВЕРНО: значение другого знака — «Уступите дорогу» (стр. 118).",
-      "НЕВЕРНО: значение другого знака — «Железнодорожный переезд (знак X)» (стр. 118).",
-      "НЕВЕРНО: значение другого знака — «Школьная зона» (стр. 118)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 118); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "stop-yield",
@@ -3184,7 +2764,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Замедлиться у знака без полной остановки."
   },
   {
     "id": "m1-107",
@@ -3193,24 +2774,16 @@ window.M1_QUESTIONS = [
     "q": "Как следует действовать при этом дорожном знаке?",
     "options": [
       "Полностью остановитесь перед стоп-линией; если её нет — перед обозначенным или необозначенным пешеходным переходом; если перехода нет — у края тротуара; если нет тротуара — у края перекрёстка. Продолжайте только когда это разрешено и безопасно.",
-      "Снизьте скорость, ведите машину особенно осторожно и следите за детьми.",
+      "Снизьте скорость, двигайтесь особенно осторожно и следите за детьми.",
       "Снизьте скорость, посмотрите в обе стороны на поезда и будьте готовы остановиться.",
-      "Пропустите транспорт в перекрёстке или рядом с ним. При необходимости остановитесь и двигайтесь только при свободной дороге."
+      "Пропустите транспорт на перекрёстке или рядом с ним. При необходимости остановитесь и двигайтесь только при свободной дороге."
     ],
     "correct": 0,
     "explanation": "Полностью остановитесь перед стоп-линией; если её нет — перед обозначенным или необозначенным пешеходным переходом; если перехода нет — у края тротуара; если нет тротуара — у края перекрёстка. Продолжайте только когда это разрешено и безопасно. Знак восьмиугольный, красный, с белыми буквами.",
     "source": "Driver's Handbook, «Traffic signs», стр. 118",
-    "v": 4,
+    "v": 5,
     "signId": "key-stop",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "ВЕРНО: значение/название знака «Стоп» (стр. 118, сверено по тексту руководства).",
-      "НЕВЕРНО: значение другого знака — «Школьная зона» (стр. 118).",
-      "НЕВЕРНО: значение другого знака — «Железнодорожный переезд (знак X)» (стр. 118).",
-      "НЕВЕРНО: значение другого знака — «Уступите дорогу» (стр. 118)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 118); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "stop-yield",
@@ -3221,7 +2794,9 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Замедлиться у знака без полной остановки.",
+    "changed671": true
   },
   {
     "id": "m1-108",
@@ -3240,14 +2815,6 @@ window.M1_QUESTIONS = [
     "v": 3,
     "signId": "key-stop",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "ВЕРНО: значение/название знака «Стоп» (стр. 118, сверено по тексту руководства).",
-      "НЕВЕРНО: значение другого знака — «Железнодорожный переезд (знак X)» (стр. 118).",
-      "НЕВЕРНО: значение другого знака — «Уступите дорогу» (стр. 118).",
-      "НЕВЕРНО: значение другого знака — «Школьная зона» (стр. 118)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 118); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "stop-yield",
@@ -3259,7 +2826,8 @@ window.M1_QUESTIONS = [
     "studyEligible": true,
     "needsReview": false,
     "verificationStatus": "VERIFIED",
-    "hideSignImage": true
+    "hideSignImage": true,
+    "misconception": "Замедлиться у знака без полной остановки."
   },
   {
     "id": "m1-109",
@@ -3278,14 +2846,6 @@ window.M1_QUESTIONS = [
     "v": 4,
     "signId": "key-school-zone",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "НЕВЕРНО: значение другого знака — «Железнодорожный переезд (знак X)» (стр. 118).",
-      "НЕВЕРНО: значение другого знака — «Уступите дорогу» (стр. 118).",
-      "НЕВЕРНО: значение другого знака — «Стоп» (стр. 118).",
-      "ВЕРНО: значение/название знака «Школьная зона» (стр. 118, сверено по тексту руководства)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 118); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "school",
@@ -3296,7 +2856,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Ждать появления детей, прежде чем снизить скорость."
   },
   {
     "id": "m1-110",
@@ -3306,23 +2867,15 @@ window.M1_QUESTIONS = [
     "options": [
       "Полностью остановитесь перед стоп-линией; если её нет — перед обозначенным или необозначенным пешеходным переходом; если перехода нет — у края тротуара; если нет тротуара — у края перекрёстка. Продолжайте только когда это разрешено и безопасно.",
       "Снизьте скорость, посмотрите в обе стороны на поезда и будьте готовы остановиться.",
-      "Пропустите транспорт в перекрёстке или рядом с ним. При необходимости остановитесь и двигайтесь только при свободной дороге.",
-      "Снизьте скорость, ведите машину особенно осторожно и следите за детьми."
+      "Пропустите транспорт на перекрёстке или рядом с ним. При необходимости остановитесь и двигайтесь только при свободной дороге.",
+      "Снизьте скорость, двигайтесь особенно осторожно и следите за детьми."
     ],
     "correct": 3,
-    "explanation": "Снизьте скорость, ведите машину особенно осторожно и следите за детьми. Знак пятиугольный, ярко-жёлто-зелёный, с чёрными символами.",
+    "explanation": "Снизьте скорость, двигайтесь особенно осторожно и следите за детьми. Знак пятиугольный, ярко-жёлто-зелёный, с чёрными символами.",
     "source": "Driver’s Handbook, стр. 118 («Traffic signs», школьная зона)",
-    "v": 4,
+    "v": 5,
     "signId": "key-school-zone",
     "status": "VERIFIED",
-    "quarantine_reason": "реакция водителя сформулирована составителем и не подтверждена дословно в руководстве",
-    "option_assessments": [
-      "НЕВЕРНО: полная остановка у стоп-линии — значение знака STOP (стр. 118); для школьной зоны не предписано.",
-      "НЕВЕРНО: снижать скорость и смотреть на поезда — значение знака железнодорожного переезда (стр. 118).",
-      "НЕВЕРНО: пропуск транспорта в перекрёстке — значение знака «Уступите дорогу» (стр. 118).",
-      "ВЕРНО: «Slow down, drive with extra caution and watch for children» (стр. 118)."
-    ],
-    "verification": "проверено по тексту руководства (дословно); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "school",
@@ -3333,7 +2886,9 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Ждать появления детей, прежде чем снизить скорость.",
+    "changed671": true
   },
   {
     "id": "m1-111",
@@ -3352,14 +2907,6 @@ window.M1_QUESTIONS = [
     "v": 3,
     "signId": "key-school-zone",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "НЕВЕРНО: значение другого знака — «Стоп» (стр. 118).",
-      "НЕВЕРНО: значение другого знака — «Железнодорожный переезд (знак X)» (стр. 118).",
-      "НЕВЕРНО: значение другого знака — «Уступите дорогу» (стр. 118).",
-      "ВЕРНО: значение/название знака «Школьная зона» (стр. 118, сверено по тексту руководства)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 118); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "school",
@@ -3371,7 +2918,8 @@ window.M1_QUESTIONS = [
     "studyEligible": true,
     "needsReview": false,
     "verificationStatus": "VERIFIED",
-    "hideSignImage": true
+    "hideSignImage": true,
+    "misconception": "Ждать появления детей, прежде чем снизить скорость."
   },
   {
     "id": "m1-112",
@@ -3390,14 +2938,6 @@ window.M1_QUESTIONS = [
     "v": 4,
     "signId": "key-yield",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "НЕВЕРНО: значение другого знака — «Железнодорожный переезд (знак X)» (стр. 118).",
-      "НЕВЕРНО: значение другого знака — «Школьная зона» (стр. 118).",
-      "НЕВЕРНО: значение другого знака — «Стоп» (стр. 118).",
-      "ВЕРНО: значение/название знака «Уступите дорогу» (стр. 118, сверено по тексту руководства)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 118); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "stop-yield",
@@ -3408,7 +2948,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Считать, что при свободной дороге всегда нужна полная остановка."
   },
   {
     "id": "m1-113",
@@ -3427,14 +2968,6 @@ window.M1_QUESTIONS = [
     "v": 4,
     "signId": "key-yield",
     "status": "CORRECTED_AND_VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "НЕВЕРНО: значение другого знака — «Железнодорожный переезд (знак X)» (стр. 118).",
-      "НЕВЕРНО: значение другого знака — «Школьная зона» (стр. 118).",
-      "ВЕРНО: значение/название знака «Уступите дорогу» (стр. 118, сверено по тексту руководства).",
-      "НЕВЕРНО: значение другого знака — «Стоп» (стр. 118)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 118); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "stop-yield",
@@ -3445,7 +2978,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "CORRECTED_AND_VERIFIED"
+    "verificationStatus": "CORRECTED_AND_VERIFIED",
+    "misconception": "Считать, что при свободной дороге всегда нужна полная остановка."
   },
   {
     "id": "m1-114",
@@ -3464,14 +2998,6 @@ window.M1_QUESTIONS = [
     "v": 3,
     "signId": "key-yield",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "НЕВЕРНО: значение другого знака — «Школьная зона» (стр. 118).",
-      "НЕВЕРНО: значение другого знака — «Железнодорожный переезд (знак X)» (стр. 118).",
-      "НЕВЕРНО: значение другого знака — «Стоп» (стр. 118).",
-      "ВЕРНО: значение/название знака «Уступите дорогу» (стр. 118, сверено по тексту руководства)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 118); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "stop-yield",
@@ -3483,7 +3009,8 @@ window.M1_QUESTIONS = [
     "studyEligible": true,
     "needsReview": false,
     "verificationStatus": "VERIFIED",
-    "hideSignImage": true
+    "hideSignImage": true,
+    "misconception": "Считать, что при свободной дороге всегда нужна полная остановка."
   },
   {
     "id": "m1-115",
@@ -3502,14 +3029,6 @@ window.M1_QUESTIONS = [
     "v": 5,
     "signId": "key-railway-crossing-x",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "НЕВЕРНО: значение другого знака — «Стоп» (стр. 118).",
-      "НЕВЕРНО: значение другого знака — «Уступите дорогу» (стр. 118).",
-      "ВЕРНО: значение/название знака «Железнодорожный переезд (знак X)» (стр. 118, сверено по тексту руководства).",
-      "НЕВЕРНО: значение другого знака — «Школьная зона» (стр. 118)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 118); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "railway",
@@ -3520,7 +3039,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Путать обозначение самого переезда с предупреждением о нём заранее."
   },
   {
     "id": "m1-116",
@@ -3539,14 +3059,6 @@ window.M1_QUESTIONS = [
     "v": 5,
     "signId": "key-railway-crossing-x",
     "status": "CORRECTED_AND_VERIFIED",
-    "quarantine_reason": "реакция водителя сформулирована составителем и не подтверждена дословно в руководстве",
-    "option_assessments": [
-      "НЕВЕРНО: полная остановка у стоп-линии — значение знака STOP (стр. 118).",
-      "НЕВЕРНО: пропуск транспорта — значение знака «Уступите дорогу» (стр. 118).",
-      "НЕВЕРНО: снижать скорость и следить за детьми — значение знака школьной зоны (стр. 118).",
-      "ВЕРНО: «Slow down and look both ways for trains. Be prepared to stop» (стр. 118)."
-    ],
-    "verification": "проверено по тексту руководства (дословно); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "railway",
@@ -3557,7 +3069,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "CORRECTED_AND_VERIFIED"
+    "verificationStatus": "CORRECTED_AND_VERIFIED",
+    "misconception": "Путать обозначение самого переезда с предупреждением о нём заранее."
   },
   {
     "id": "m1-117",
@@ -3576,14 +3089,6 @@ window.M1_QUESTIONS = [
     "v": 4,
     "signId": "key-railway-crossing-x",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "НЕВЕРНО: значение другого знака — «Стоп» (стр. 118).",
-      "НЕВЕРНО: значение другого знака — «Школьная зона» (стр. 118).",
-      "НЕВЕРНО: значение другого знака — «Уступите дорогу» (стр. 118).",
-      "ВЕРНО: значение/название знака «Железнодорожный переезд (знак X)» (стр. 118, сверено по тексту руководства)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 118); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "railway",
@@ -3595,7 +3100,8 @@ window.M1_QUESTIONS = [
     "studyEligible": true,
     "needsReview": false,
     "verificationStatus": "VERIFIED",
-    "hideSignImage": true
+    "hideSignImage": true,
+    "misconception": "Путать обозначение самого переезда с предупреждением о нём заранее."
   },
   {
     "id": "m1-118",
@@ -3614,14 +3120,6 @@ window.M1_QUESTIONS = [
     "v": 4,
     "signId": "reg-snowmobiles-permitted",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "ВЕРНО: значение/название знака «Разрешено движение снегоходов» (стр. 119, сверено по тексту руководства).",
-      "НЕВЕРНО: значение другого знака — «Зона посадки в школьный автобус» (стр. 126).",
-      "НЕВЕРНО: значение другого знака — «Зона безопасности сообщества» (стр. 122).",
-      "НЕВЕРНО: значение другого знака — «Движение пешеходов запрещено» (стр. 121)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 119); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "community-permission",
@@ -3632,7 +3130,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Принимать разрешение для снегоходов за разрешение для всех видов транспорта."
   },
   {
     "id": "m1-119",
@@ -3651,13 +3150,6 @@ window.M1_QUESTIONS = [
     "v": 4,
     "signId": "reg-snowmobiles-permitted",
     "status": "CORRECTED_AND_VERIFIED",
-    "option_assessments": [
-      "НЕВЕРНО: значение знака зоны посадки в школьный автобус (стр. 126).",
-      "ВЕРНО: «Snowmobiles may use this road» (стр. 119).",
-      "НЕВЕРНО: значение знака «Зона безопасности сообщества» (стр. 122).",
-      "НЕВЕРНО: значение знака «Движение пешеходов запрещено» (стр. 121)."
-    ],
-    "verification": "переписано по тексту руководства (значение знака дословно); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "community-permission",
@@ -3668,7 +3160,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "CORRECTED_AND_VERIFIED"
+    "verificationStatus": "CORRECTED_AND_VERIFIED",
+    "misconception": "Принимать разрешение для снегоходов за разрешение для всех видов транспорта."
   },
   {
     "id": "m1-120",
@@ -3676,7 +3169,7 @@ window.M1_QUESTIONS = [
     "difficulty": "medium",
     "q": "Какой знак изображает СНЕГОХОД внутри зелёного разрешающего круга?",
     "options": [
-      "Зона безопасности сообщества",
+      "Зона повышенной безопасности (Community Safety Zone)",
       "Разрешено движение снегоходов",
       "Движение пешеходов запрещено",
       "Зона посадки в школьный автобус"
@@ -3684,16 +3177,9 @@ window.M1_QUESTIONS = [
     "correct": 1,
     "explanation": "Зелёный круг с изображением снегохода означает, что снегоходам разрешено пользоваться этой дорогой.",
     "source": "Driver's Handbook, «Regulatory signs», стр. 119",
-    "v": 4,
+    "v": 5,
     "signId": "reg-snowmobiles-permitted",
     "status": "VERIFIED",
-    "option_assessments": [
-      "НЕВЕРНО: зона безопасности сообщества — другой знак (стр. 122).",
-      "ВЕРНО: разрешено движение снегоходов — зелёный круг со снегоходом (стр. 119).",
-      "НЕВЕРНО: запрет движения пешеходов — другой знак (стр. 121).",
-      "НЕВЕРНО: зона посадки в школьный автобус — другой знак (стр. 126)."
-    ],
-    "verification": "проверено по тексту руководства (стр. 119); изображение знака reg-snowmobiles-permitted",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "community-permission",
@@ -3705,7 +3191,9 @@ window.M1_QUESTIONS = [
     "studyEligible": true,
     "needsReview": false,
     "verificationStatus": "VERIFIED",
-    "hideSignImage": true
+    "hideSignImage": true,
+    "misconception": "Принимать разрешение для снегоходов за разрешение для всех видов транспорта.",
+    "changed671": true
   },
   {
     "id": "m1-121",
@@ -3724,14 +3212,6 @@ window.M1_QUESTIONS = [
     "v": 4,
     "signId": "reg-do-not-enter",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "НЕВЕРНО: значение другого знака — «Зона посадки в школьный автобус» (стр. 126).",
-      "НЕВЕРНО: значение другого знака — «Ограничение 40 км/ч в школьной зоне при мигающих жёлтых огнях» (стр. 123).",
-      "НЕВЕРНО: значение другого знака — «Правый поворот на красный сигнал запрещён» (стр. 121).",
-      "ВЕРНО: значение/название знака «Въезд запрещён» (стр. 120, сверено по тексту руководства)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 120); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "prohibited-manoeuvre",
@@ -3742,7 +3222,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Путать запрет въезда с запретом стоянки."
   },
   {
     "id": "m1-122",
@@ -3752,23 +3233,15 @@ window.M1_QUESTIONS = [
     "options": [
       "Не въезжайте на эту дорогу.",
       "Не поворачивайте направо на красный сигнал светофора.",
-      "Во время школы, при мигающих жёлтых огнях, не превышайте скорость, указанную на знаке (40 км/ч).",
+      "Когда мигают жёлтые огни, не превышайте скорость, указанную на знаке (40 км/ч).",
       "Учитывайте, что здесь школьные автобусы сажают и высаживают детей без красных мигающих огней и стоп-знака."
     ],
     "correct": 0,
     "explanation": "Не въезжайте на эту дорогу. Красный круг с горизонтальной полосой: действие запрещено.",
     "source": "Driver's Handbook, «Regulatory signs», стр. 120",
-    "v": 4,
+    "v": 5,
     "signId": "reg-do-not-enter",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "ВЕРНО: значение/название знака «Въезд запрещён» (стр. 120, сверено по тексту руководства).",
-      "НЕВЕРНО: значение другого знака — «Правый поворот на красный сигнал запрещён» (стр. 121).",
-      "НЕВЕРНО: значение другого знака — «Ограничение 40 км/ч в школьной зоне при мигающих жёлтых огнях» (стр. 123).",
-      "НЕВЕРНО: значение другого знака — «Зона посадки в школьный автобус» (стр. 126)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 120); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "prohibited-manoeuvre",
@@ -3779,7 +3252,9 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Путать запрет въезда с запретом стоянки.",
+    "changed671": true
   },
   {
     "id": "m1-123",
@@ -3798,14 +3273,6 @@ window.M1_QUESTIONS = [
     "v": 3,
     "signId": "reg-do-not-enter",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "НЕВЕРНО: значение другого знака — «Правый поворот на красный сигнал запрещён» (стр. 121).",
-      "НЕВЕРНО: значение другого знака — «Зона посадки в школьный автобус» (стр. 126).",
-      "ВЕРНО: значение/название знака «Въезд запрещён» (стр. 120, сверено по тексту руководства).",
-      "НЕВЕРНО: значение другого знака — «Ограничение 40 км/ч в школьной зоне при мигающих жёлтых огнях» (стр. 123)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 120); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "prohibited-manoeuvre",
@@ -3817,7 +3284,8 @@ window.M1_QUESTIONS = [
     "studyEligible": true,
     "needsReview": false,
     "verificationStatus": "VERIFIED",
-    "hideSignImage": true
+    "hideSignImage": true,
+    "misconception": "Путать запрет въезда с запретом стоянки."
   },
   {
     "id": "m1-124",
@@ -3836,14 +3304,6 @@ window.M1_QUESTIONS = [
     "v": 4,
     "signId": "reg-no-left-turn",
     "status": "CORRECTED_AND_VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "ВЕРНО: значение/название знака «Поворот налево запрещён» (стр. 120, сверено по тексту руководства).",
-      "НЕВЕРНО: значение другого знака — «Стрелки направления по полосам» (стр. 123).",
-      "НЕВЕРНО: значение другого знака — «Поворот налево в указанное время запрещён» (стр. 121).",
-      "НЕВЕРНО: значение другого знака — «Медленный транспорт держится правее» (стр. 122)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 120); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "prohibited-manoeuvre",
@@ -3854,7 +3314,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "CORRECTED_AND_VERIFIED"
+    "verificationStatus": "CORRECTED_AND_VERIFIED",
+    "misconception": "Полагать, что поворот разрешён после полной остановки."
   },
   {
     "id": "m1-125",
@@ -3873,14 +3334,6 @@ window.M1_QUESTIONS = [
     "v": 4,
     "signId": "reg-no-left-turn",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "ВЕРНО: значение/название знака «Поворот налево запрещён» (стр. 120, сверено по тексту руководства).",
-      "НЕВЕРНО: значение другого знака — «Поворот налево в указанное время запрещён» (стр. 121).",
-      "НЕВЕРНО: значение другого знака — «Медленный транспорт держится правее» (стр. 122).",
-      "НЕВЕРНО: значение другого знака — «Стрелки направления по полосам» (стр. 123)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 120); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "prohibited-manoeuvre",
@@ -3891,7 +3344,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Полагать, что поворот разрешён после полной остановки."
   },
   {
     "id": "m1-126",
@@ -3910,14 +3364,6 @@ window.M1_QUESTIONS = [
     "v": 4,
     "signId": "reg-no-left-turn",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "ВЕРНО: значение/название знака «Поворот налево запрещён» (стр. 120, сверено по тексту руководства).",
-      "НЕВЕРНО: значение другого знака — «Поворот налево в указанное время запрещён» (стр. 121).",
-      "НЕВЕРНО: значение другого знака — «Медленный транспорт держится правее» (стр. 122).",
-      "НЕВЕРНО: значение другого знака — «Стрелки направления по полосам» (стр. 123)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 120); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "prohibited-manoeuvre",
@@ -3928,7 +3374,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Полагать, что поворот разрешён после полной остановки."
   },
   {
     "id": "m1-127",
@@ -3947,14 +3394,6 @@ window.M1_QUESTIONS = [
     "v": 4,
     "signId": "reg-no-straight-through",
     "status": "CORRECTED_AND_VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "НЕВЕРНО: значение другого знака — «Зона посадки в школьный автобус» (стр. 126).",
-      "НЕВЕРНО: значение другого знака — «Одностороннее движение» (стр. 124).",
-      "НЕВЕРНО: значение другого знака — «Ограничение 40 км/ч в школьной зоне при мигающих жёлтых огнях» (стр. 123).",
-      "ВЕРНО: значение/название знака «Проезд прямо через перекрёсток запрещён» (стр. 120, сверено по тексту руководства)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 120); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "prohibited-manoeuvre",
@@ -3965,7 +3404,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "CORRECTED_AND_VERIFIED"
+    "verificationStatus": "CORRECTED_AND_VERIFIED",
+    "misconception": "Считать, что запрещены также любые повороты."
   },
   {
     "id": "m1-128",
@@ -3973,7 +3413,7 @@ window.M1_QUESTIONS = [
     "difficulty": "medium",
     "q": "Как следует действовать при этом дорожном знаке?",
     "options": [
-      "Во время школы, при мигающих жёлтых огнях, не превышайте скорость, указанную на знаке (40 км/ч).",
+      "Когда мигают жёлтые огни, не превышайте скорость, указанную на знаке (40 км/ч).",
       "Двигайтесь только в направлении стрелки.",
       "Не проезжайте перекрёсток прямо.",
       "Учитывайте, что здесь школьные автобусы сажают и высаживают детей без красных мигающих огней и стоп-знака."
@@ -3981,17 +3421,9 @@ window.M1_QUESTIONS = [
     "correct": 2,
     "explanation": "Не проезжайте перекрёсток прямо. Красный круг с изображением движения прямо.",
     "source": "Driver's Handbook, «Regulatory signs», стр. 120",
-    "v": 4,
+    "v": 5,
     "signId": "reg-no-straight-through",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "НЕВЕРНО: значение другого знака — «Ограничение 40 км/ч в школьной зоне при мигающих жёлтых огнях» (стр. 123).",
-      "НЕВЕРНО: значение другого знака — «Одностороннее движение» (стр. 124).",
-      "ВЕРНО: значение/название знака «Проезд прямо через перекрёсток запрещён» (стр. 120, сверено по тексту руководства).",
-      "НЕВЕРНО: значение другого знака — «Зона посадки в школьный автобус» (стр. 126)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 120); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "prohibited-manoeuvre",
@@ -4002,7 +3434,9 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Считать, что запрещены также любые повороты.",
+    "changed671": true
   },
   {
     "id": "m1-129",
@@ -4021,14 +3455,6 @@ window.M1_QUESTIONS = [
     "v": 3,
     "signId": "reg-no-straight-through",
     "status": "CORRECTED_AND_VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "ВЕРНО: значение/название знака «Проезд прямо через перекрёсток запрещён» (стр. 120, сверено по тексту руководства).",
-      "НЕВЕРНО: значение другого знака — «Зона посадки в школьный автобус» (стр. 126).",
-      "НЕВЕРНО: значение другого знака — «Ограничение 40 км/ч в школьной зоне при мигающих жёлтых огнях» (стр. 123).",
-      "НЕВЕРНО: значение другого знака — «Одностороннее движение» (стр. 124)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 120); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "prohibited-manoeuvre",
@@ -4040,7 +3466,8 @@ window.M1_QUESTIONS = [
     "studyEligible": true,
     "needsReview": false,
     "verificationStatus": "CORRECTED_AND_VERIFIED",
-    "hideSignImage": true
+    "hideSignImage": true,
+    "misconception": "Считать, что запрещены также любые повороты."
   },
   {
     "id": "m1-130",
@@ -4059,14 +3486,6 @@ window.M1_QUESTIONS = [
     "v": 4,
     "signId": "reg-no-u-turn",
     "status": "CORRECTED_AND_VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "НЕВЕРНО: значение другого знака — «Поворот налево запрещён» (стр. 120).",
-      "НЕВЕРНО: значение другого знака — «Медленный транспорт держится правее» (стр. 122).",
-      "ВЕРНО: значение/название знака «Разворот запрещён» (стр. 121, сверено по тексту руководства).",
-      "НЕВЕРНО: значение другого знака — «Въезд запрещён» (стр. 120)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 121); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "prohibited-manoeuvre",
@@ -4077,7 +3496,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "CORRECTED_AND_VERIFIED"
+    "verificationStatus": "CORRECTED_AND_VERIFIED",
+    "misconception": "Путать запрет разворота с запретом любого левого поворота."
   },
   {
     "id": "m1-131",
@@ -4096,14 +3516,6 @@ window.M1_QUESTIONS = [
     "v": 4,
     "signId": "reg-no-u-turn",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "НЕВЕРНО: значение другого знака — «Поворот налево запрещён» (стр. 120).",
-      "ВЕРНО: значение/название знака «Разворот запрещён» (стр. 121, сверено по тексту руководства).",
-      "НЕВЕРНО: значение другого знака — «Въезд запрещён» (стр. 120).",
-      "НЕВЕРНО: значение другого знака — «Медленный транспорт держится правее» (стр. 122)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 121); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "prohibited-manoeuvre",
@@ -4114,7 +3526,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Путать запрет разворота с запретом любого левого поворота."
   },
   {
     "id": "m1-132",
@@ -4133,14 +3546,6 @@ window.M1_QUESTIONS = [
     "v": 3,
     "signId": "reg-no-u-turn",
     "status": "CORRECTED_AND_VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "НЕВЕРНО: значение другого знака — «Медленный транспорт держится правее» (стр. 122).",
-      "ВЕРНО: значение/название знака «Разворот запрещён» (стр. 121, сверено по тексту руководства).",
-      "НЕВЕРНО: значение другого знака — «Въезд запрещён» (стр. 120).",
-      "НЕВЕРНО: значение другого знака — «Поворот налево запрещён» (стр. 120)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 121); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "prohibited-manoeuvre",
@@ -4152,7 +3557,8 @@ window.M1_QUESTIONS = [
     "studyEligible": true,
     "needsReview": false,
     "verificationStatus": "CORRECTED_AND_VERIFIED",
-    "hideSignImage": true
+    "hideSignImage": true,
+    "misconception": "Путать запрет разворота с запретом любого левого поворота."
   },
   {
     "id": "m1-133",
@@ -4171,14 +3577,6 @@ window.M1_QUESTIONS = [
     "v": 4,
     "signId": "reg-no-right-turn-on-red",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "НЕВЕРНО: значение другого знака — «Зона посадки в школьный автобус» (стр. 126).",
-      "НЕВЕРНО: значение другого знака — «Зона безопасности сообщества» (стр. 122).",
-      "НЕВЕРНО: значение другого знака — «Проезд прямо через перекрёсток запрещён» (стр. 120).",
-      "ВЕРНО: значение/название знака «Правый поворот на красный сигнал запрещён» (стр. 121, сверено по тексту руководства)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 121); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "prohibited-manoeuvre",
@@ -4189,7 +3587,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Считать, что после остановки всегда можно повернуть на красный."
   },
   {
     "id": "m1-134",
@@ -4208,14 +3607,6 @@ window.M1_QUESTIONS = [
     "v": 4,
     "signId": "reg-no-right-turn-on-red",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "НЕВЕРНО: значение другого знака — «Проезд прямо через перекрёсток запрещён» (стр. 120).",
-      "НЕВЕРНО: значение другого знака — «Зона безопасности сообщества» (стр. 122).",
-      "НЕВЕРНО: значение другого знака — «Зона посадки в школьный автобус» (стр. 126).",
-      "ВЕРНО: значение/название знака «Правый поворот на красный сигнал запрещён» (стр. 121, сверено по тексту руководства)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 121); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "prohibited-manoeuvre",
@@ -4226,7 +3617,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Считать, что после остановки всегда можно повернуть на красный."
   },
   {
     "id": "m1-135",
@@ -4236,23 +3628,15 @@ window.M1_QUESTIONS = [
     "options": [
       "Зона посадки в школьный автобус",
       "Правый поворот на красный сигнал запрещён",
-      "Зона безопасности сообщества",
+      "Зона повышенной безопасности (Community Safety Zone)",
       "Проезд прямо через перекрёсток запрещён"
     ],
     "correct": 1,
     "explanation": "Это знак Do not turn right when facing a red light: Правый поворот на красный сигнал светофора запрещён",
     "source": "Driver's Handbook, «Regulatory signs», стр. 121",
-    "v": 3,
+    "v": 4,
     "signId": "reg-no-right-turn-on-red",
     "status": "CORRECTED_AND_VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "НЕВЕРНО: значение другого знака — «Зона посадки в школьный автобус» (стр. 126).",
-      "ВЕРНО: значение/название знака «Правый поворот на красный сигнал запрещён» (стр. 121, сверено по тексту руководства).",
-      "НЕВЕРНО: значение другого знака — «Зона безопасности сообщества» (стр. 122).",
-      "НЕВЕРНО: значение другого знака — «Проезд прямо через перекрёсток запрещён» (стр. 120)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 121); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "prohibited-manoeuvre",
@@ -4263,7 +3647,9 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "CORRECTED_AND_VERIFIED"
+    "verificationStatus": "CORRECTED_AND_VERIFIED",
+    "misconception": "Считать, что после остановки всегда можно повернуть на красный.",
+    "changed671": true
   },
   {
     "id": "m1-136",
@@ -4282,14 +3668,6 @@ window.M1_QUESTIONS = [
     "v": 4,
     "signId": "reg-no-left-turn-times",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "НЕВЕРНО: значение другого знака — «Зона посадки в школьный автобус» (стр. 126).",
-      "ВЕРНО: значение/название знака «Поворот налево в указанное время запрещён» (стр. 121, сверено по тексту руководства).",
-      "НЕВЕРНО: значение другого знака — «Правый поворот на красный сигнал запрещён» (стр. 121).",
-      "НЕВЕРНО: значение другого знака — «Ограничение 40 км/ч в школьной зоне при мигающих жёлтых огнях» (стр. 123)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 121); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "prohibited-manoeuvre",
@@ -4300,7 +3678,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Не учитывать часы и дни, указанные под символом."
   },
   {
     "id": "m1-137",
@@ -4308,7 +3687,7 @@ window.M1_QUESTIONS = [
     "difficulty": "medium",
     "q": "Как следует действовать при этом дорожном знаке?",
     "options": [
-      "Во время школы, при мигающих жёлтых огнях, не превышайте скорость, указанную на знаке (40 км/ч).",
+      "Когда мигают жёлтые огни, не превышайте скорость, указанную на знаке (40 км/ч).",
       "Не поворачивайте направо на красный сигнал светофора.",
       "Не поворачивайте налево в часы, указанные на знаке.",
       "Учитывайте, что здесь школьные автобусы сажают и высаживают детей без красных мигающих огней и стоп-знака."
@@ -4316,17 +3695,9 @@ window.M1_QUESTIONS = [
     "correct": 2,
     "explanation": "Не поворачивайте налево в часы, указанные на знаке. На знаке указано время действия запрета.",
     "source": "Driver's Handbook, «Regulatory signs», стр. 121",
-    "v": 4,
+    "v": 5,
     "signId": "reg-no-left-turn-times",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "НЕВЕРНО: значение другого знака — «Ограничение 40 км/ч в школьной зоне при мигающих жёлтых огнях» (стр. 123).",
-      "НЕВЕРНО: значение другого знака — «Правый поворот на красный сигнал запрещён» (стр. 121).",
-      "ВЕРНО: значение/название знака «Поворот налево в указанное время запрещён» (стр. 121, сверено по тексту руководства).",
-      "НЕВЕРНО: значение другого знака — «Зона посадки в школьный автобус» (стр. 126)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 121); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "prohibited-manoeuvre",
@@ -4337,7 +3708,9 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Не учитывать часы и дни, указанные под символом.",
+    "changed671": true
   },
   {
     "id": "m1-138",
@@ -4356,7 +3729,6 @@ window.M1_QUESTIONS = [
     "v": 3,
     "signId": "reg-no-left-turn-times",
     "status": "CORRECTED_AND_VERIFIED",
-    "verification": "исправлено и проверено по официальному источнику; варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "prohibited-manoeuvre",
@@ -4368,7 +3740,8 @@ window.M1_QUESTIONS = [
     "studyEligible": true,
     "needsReview": false,
     "verificationStatus": "CORRECTED_AND_VERIFIED",
-    "hideSignImage": true
+    "hideSignImage": true,
+    "misconception": "Не учитывать часы и дни, указанные под символом."
   },
   {
     "id": "m1-139",
@@ -4387,14 +3760,6 @@ window.M1_QUESTIONS = [
     "v": 4,
     "signId": "reg-no-bicycles",
     "status": "CORRECTED_AND_VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "НЕВЕРНО: значение другого знака — «Поворот налево запрещён» (стр. 120).",
-      "ВЕРНО: значение/название знака «Движение велосипедов запрещено» (стр. 121, сверено по тексту руководства).",
-      "НЕВЕРНО: значение другого знака — «Остановка при мигающих сигналах школьного автобуса (в обоих направлениях)» (стр. 123).",
-      "НЕВЕРНО: значение другого знака — «Медленный транспорт держится правее» (стр. 122)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 121); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "vulnerable-users",
@@ -4405,7 +3770,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "CORRECTED_AND_VERIFIED"
+    "verificationStatus": "CORRECTED_AND_VERIFIED",
+    "misconception": "Распространять запрет для велосипедов на мотоциклы."
   },
   {
     "id": "m1-140",
@@ -4424,13 +3790,6 @@ window.M1_QUESTIONS = [
     "v": 5,
     "signId": "reg-no-bicycles",
     "status": "CORRECTED_AND_VERIFIED",
-    "option_assessments": [
-      "НЕВЕРНО: значение знака «Поворот налево запрещён» (стр. 120).",
-      "НЕВЕРНО: значение знака школьного автобуса (стр. 123, 126).",
-      "ВЕРНО: «No bicycles allowed on this road» (стр. 121).",
-      "НЕВЕРНО: значение знака «Медленный транспорт держится правее» (стр. 122)."
-    ],
-    "verification": "переписано по тексту руководства (значение знака дословно); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "vulnerable-users",
@@ -4441,7 +3800,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "CORRECTED_AND_VERIFIED"
+    "verificationStatus": "CORRECTED_AND_VERIFIED",
+    "misconception": "Распространять запрет для велосипедов на мотоциклы."
   },
   {
     "id": "m1-141",
@@ -4460,14 +3820,6 @@ window.M1_QUESTIONS = [
     "v": 4,
     "signId": "reg-no-bicycles",
     "status": "CORRECTED_AND_VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "НЕВЕРНО: значение другого знака — «Остановка при мигающих сигналах школьного автобуса (в обоих направлениях)» (стр. 123).",
-      "ВЕРНО: значение/название знака «Движение велосипедов запрещено» (стр. 121, сверено по тексту руководства).",
-      "НЕВЕРНО: значение другого знака — «Поворот налево запрещён» (стр. 120).",
-      "НЕВЕРНО: значение другого знака — «Медленный транспорт держится правее» (стр. 122)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 121); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "vulnerable-users",
@@ -4479,7 +3831,8 @@ window.M1_QUESTIONS = [
     "studyEligible": true,
     "needsReview": false,
     "verificationStatus": "CORRECTED_AND_VERIFIED",
-    "hideSignImage": true
+    "hideSignImage": true,
+    "misconception": "Распространять запрет для велосипедов на мотоциклы."
   },
   {
     "id": "m1-142",
@@ -4498,14 +3851,6 @@ window.M1_QUESTIONS = [
     "v": 4,
     "signId": "reg-no-pedestrians",
     "status": "CORRECTED_AND_VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "НЕВЕРНО: значение другого знака — «Зона безопасности сообщества» (стр. 122).",
-      "НЕВЕРНО: значение другого знака — «Поворот налево запрещён» (стр. 120).",
-      "НЕВЕРНО: значение другого знака — «Стрелки направления по полосам» (стр. 123).",
-      "ВЕРНО: значение/название знака «Движение пешеходов запрещено» (стр. 121, сверено по тексту руководства)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 121); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "vulnerable-users",
@@ -4516,7 +3861,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "CORRECTED_AND_VERIFIED"
+    "verificationStatus": "CORRECTED_AND_VERIFIED",
+    "misconception": "Принимать перечёркнутый силуэт за обозначение пешеходного перехода."
   },
   {
     "id": "m1-143",
@@ -4535,13 +3881,6 @@ window.M1_QUESTIONS = [
     "v": 5,
     "signId": "reg-no-pedestrians",
     "status": "CORRECTED_AND_VERIFIED",
-    "option_assessments": [
-      "НЕВЕРНО: значение знака «Стрелки направления по полосам» (стр. 123).",
-      "ВЕРНО: «No pedestrians allowed on this road» (стр. 121).",
-      "НЕВЕРНО: значение знака «Поворот налево запрещён» (стр. 120).",
-      "НЕВЕРНО: значение знака «Зона безопасности сообщества» (стр. 122)."
-    ],
-    "verification": "переписано по тексту руководства (значение знака дословно); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "vulnerable-users",
@@ -4552,7 +3891,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "CORRECTED_AND_VERIFIED"
+    "verificationStatus": "CORRECTED_AND_VERIFIED",
+    "misconception": "Принимать перечёркнутый силуэт за обозначение пешеходного перехода."
   },
   {
     "id": "m1-144",
@@ -4561,24 +3901,16 @@ window.M1_QUESTIONS = [
     "q": "Какой дорожный знак Онтарио изображает силуэт пешехода внутри перечёркнутого красного круга?",
     "options": [
       "Поворот налево запрещён",
-      "Зона безопасности сообщества",
+      "Зона повышенной безопасности (Community Safety Zone)",
       "Движение пешеходов запрещено",
       "Стрелки направления по полосам"
     ],
     "correct": 2,
     "explanation": "Это знак No pedestrians allowed on this road: Движение пешеходов по этой дороге запрещено",
     "source": "Driver's Handbook, «Regulatory signs», стр. 121",
-    "v": 3,
+    "v": 4,
     "signId": "reg-no-pedestrians",
     "status": "CORRECTED_AND_VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "НЕВЕРНО: значение другого знака — «Поворот налево запрещён» (стр. 120).",
-      "НЕВЕРНО: значение другого знака — «Зона безопасности сообщества» (стр. 122).",
-      "ВЕРНО: значение/название знака «Движение пешеходов запрещено» (стр. 121, сверено по тексту руководства).",
-      "НЕВЕРНО: значение другого знака — «Стрелки направления по полосам» (стр. 123)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 121); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "vulnerable-users",
@@ -4590,7 +3922,9 @@ window.M1_QUESTIONS = [
     "studyEligible": true,
     "needsReview": false,
     "verificationStatus": "CORRECTED_AND_VERIFIED",
-    "hideSignImage": true
+    "hideSignImage": true,
+    "misconception": "Принимать перечёркнутый силуэт за обозначение пешеходного перехода.",
+    "changed671": true
   },
   {
     "id": "m1-145",
@@ -4609,14 +3943,6 @@ window.M1_QUESTIONS = [
     "v": 4,
     "signId": "reg-slow-traffic-keep-right",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "НЕВЕРНО: значение другого знака — «Зона безопасности сообщества» (стр. 122).",
-      "НЕВЕРНО: значение другого знака — «Въезд запрещён» (стр. 120).",
-      "ВЕРНО: значение/название знака «Медленный транспорт держится правее» (стр. 122, сверено по тексту руководства).",
-      "НЕВЕРНО: значение другого знака — «Движение пешеходов запрещено» (стр. 121)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 122); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "lanes-direction",
@@ -4627,7 +3953,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Занимать левую полосу, мешая более быстрому потоку."
   },
   {
     "id": "m1-146",
@@ -4646,14 +3973,6 @@ window.M1_QUESTIONS = [
     "v": 4,
     "signId": "reg-slow-traffic-keep-right",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "НЕВЕРНО: значение другого знака — «Въезд запрещён» (стр. 120).",
-      "ВЕРНО: значение/название знака «Медленный транспорт держится правее» (стр. 122, сверено по тексту руководства).",
-      "НЕВЕРНО: значение другого знака — «Движение пешеходов запрещено» (стр. 121).",
-      "НЕВЕРНО: значение другого знака — «Зона безопасности сообщества» (стр. 122)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 122); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "lanes-direction",
@@ -4664,7 +3983,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Занимать левую полосу, мешая более быстрому потоку."
   },
   {
     "id": "m1-147",
@@ -4675,15 +3995,14 @@ window.M1_QUESTIONS = [
       "Въезд запрещён",
       "Медленный транспорт держится правее",
       "Движение пешеходов запрещено",
-      "Зона безопасности сообщества"
+      "Зона повышенной безопасности (Community Safety Zone)"
     ],
     "correct": 1,
     "explanation": "Это знак Slow traffic on multi-lane roads must keep right: Медленный транспорт на многополосной дороге держится правее",
     "source": "Driver's Handbook, «Regulatory signs», стр. 122",
-    "v": 3,
+    "v": 4,
     "signId": "reg-slow-traffic-keep-right",
     "status": "CORRECTED_AND_VERIFIED",
-    "verification": "исправлено и проверено по официальному источнику; варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "lanes-direction",
@@ -4695,7 +4014,9 @@ window.M1_QUESTIONS = [
     "studyEligible": true,
     "needsReview": false,
     "verificationStatus": "CORRECTED_AND_VERIFIED",
-    "hideSignImage": true
+    "hideSignImage": true,
+    "misconception": "Занимать левую полосу, мешая более быстрому потоку.",
+    "changed671": true
   },
   {
     "id": "m1-148",
@@ -4714,14 +4035,6 @@ window.M1_QUESTIONS = [
     "v": 4,
     "signId": "reg-community-safety-zone",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "НЕВЕРНО: значение другого знака — «Стрелки направления по полосам» (стр. 123).",
-      "НЕВЕРНО: значение другого знака — «Движение пешеходов запрещено» (стр. 121).",
-      "ВЕРНО: значение/название знака «Зона безопасности сообщества» (стр. 122, сверено по тексту руководства).",
-      "НЕВЕРНО: значение другого знака — «Правый поворот на красный сигнал запрещён» (стр. 121)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 122); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "community-permission",
@@ -4732,7 +4045,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Полагать, что знак сам по себе устанавливает новый предел скорости."
   },
   {
     "id": "m1-149",
@@ -4751,13 +4065,6 @@ window.M1_QUESTIONS = [
     "v": 4,
     "signId": "reg-community-safety-zone",
     "status": "CORRECTED_AND_VERIFIED",
-    "option_assessments": [
-      "НЕВЕРНО: значение знака «Стрелки направления по полосам» (стр. 123).",
-      "НЕВЕРНО: значение знака «Правый поворот на красный запрещён» (стр. 121).",
-      "ВЕРНО: «Indicates areas where the community has identified special risk to pedestrians… increased fines» (стр. 122).",
-      "НЕВЕРНО: значение знака «Движение пешеходов запрещено» (стр. 121)."
-    ],
-    "verification": "переписано по тексту руководства (значение знака дословно); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "community-permission",
@@ -4768,7 +4075,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "CORRECTED_AND_VERIFIED"
+    "verificationStatus": "CORRECTED_AND_VERIFIED",
+    "misconception": "Полагать, что знак сам по себе устанавливает новый предел скорости."
   },
   {
     "id": "m1-150",
@@ -4777,24 +4085,16 @@ window.M1_QUESTIONS = [
     "q": "Какой знак соответствует описанию: белый прямоугольный знак с надписью «COMMUNITY SAFETY ZONE» и строкой «FINES INCREASED».",
     "options": [
       "Правый поворот на красный сигнал запрещён",
-      "Зона безопасности сообщества",
+      "Зона повышенной безопасности (Community Safety Zone)",
       "Движение пешеходов запрещено",
       "Стрелки направления по полосам"
     ],
     "correct": 1,
     "explanation": "Это знак Community safety zone: Зона повышенной безопасности: штрафы за нарушения в зоне увеличены",
     "source": "Driver's Handbook, «Regulatory signs», стр. 122",
-    "v": 3,
+    "v": 4,
     "signId": "reg-community-safety-zone",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "НЕВЕРНО: значение другого знака — «Правый поворот на красный сигнал запрещён» (стр. 121).",
-      "ВЕРНО: значение/название знака «Зона безопасности сообщества» (стр. 122, сверено по тексту руководства).",
-      "НЕВЕРНО: значение другого знака — «Движение пешеходов запрещено» (стр. 121).",
-      "НЕВЕРНО: значение другого знака — «Стрелки направления по полосам» (стр. 123)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 122); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "community-permission",
@@ -4806,7 +4106,9 @@ window.M1_QUESTIONS = [
     "studyEligible": true,
     "needsReview": false,
     "verificationStatus": "VERIFIED",
-    "hideSignImage": true
+    "hideSignImage": true,
+    "misconception": "Полагать, что знак сам по себе устанавливает новый предел скорости.",
+    "changed671": true
   },
   {
     "id": "m1-151",
@@ -4825,14 +4127,6 @@ window.M1_QUESTIONS = [
     "v": 4,
     "signId": "reg-school-zone-speed-40",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "НЕВЕРНО: значение другого знака — «Остановка при мигающих сигналах школьного автобуса (в обоих направлениях)» (стр. 123).",
-      "ВЕРНО: значение/название знака «Ограничение 40 км/ч в школьной зоне при мигающих жёлтых огнях» (стр. 123, сверено по тексту руководства).",
-      "НЕВЕРНО: значение другого знака — «Движение велосипедов запрещено» (стр. 121).",
-      "НЕВЕРНО: значение другого знака — «Правый поворот на красный сигнал запрещён» (стр. 121)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 123); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "school",
@@ -4843,7 +4137,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Игнорировать мигающие огни, если детей пока не видно."
   },
   {
     "id": "m1-152",
@@ -4854,22 +4149,14 @@ window.M1_QUESTIONS = [
       "При остановившемся школьном автобусе с мигающими верхними красными огнями или выдвинутым STOP-рычагом остановитесь. Без физического разделителя — с обеих сторон, с разделителем — только при приближении сзади. Сзади остановитесь не ближе 20 м. Янтарные огни предупреждают: снизьте скорость и приготовьтесь остановиться. Возобновляйте движение после того, как автобус тронется, красные огни погаснут и STOP-рычаг будет убран.",
       "Не ожидайте велосипедистов на этой дороге: их движение здесь запрещено.",
       "Не поворачивайте направо на красный сигнал светофора.",
-      "Во время школы, при мигающих жёлтых огнях, не превышайте скорость, указанную на знаке (40 км/ч)."
+      "Когда мигают жёлтые огни, не превышайте скорость, указанную на знаке (40 км/ч)."
     ],
     "correct": 3,
-    "explanation": "Во время школы, при мигающих жёлтых огнях, не превышайте скорость, указанную на знаке (40 км/ч). Ограничение действует в часы школьных занятий при мигающих жёлтых огнях.",
+    "explanation": "Когда мигают жёлтые огни, не превышайте скорость, указанную на знаке (40 км/ч). Ограничение действует в часы школьных занятий при мигающих жёлтых огнях.",
     "source": "Driver's Handbook, «Regulatory signs», стр. 123",
-    "v": 4,
+    "v": 5,
     "signId": "reg-school-zone-speed-40",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "НЕВЕРНО: значение другого знака — «Остановка при мигающих сигналах школьного автобуса (в обоих направлениях)» (стр. 123).",
-      "НЕВЕРНО: не совпадает со значением знака «Ограничение 40 км/ч в школьной зоне при мигающих жёлтых огнях» по руководству (стр. 123).",
-      "НЕВЕРНО: значение другого знака — «Правый поворот на красный сигнал запрещён» (стр. 121).",
-      "ВЕРНО: значение/название знака «Ограничение 40 км/ч в школьной зоне при мигающих жёлтых огнях» (стр. 123, сверено по тексту руководства)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 123); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "school",
@@ -4880,7 +4167,9 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Игнорировать мигающие огни, если детей пока не видно.",
+    "changed671": true
   },
   {
     "id": "m1-153",
@@ -4899,13 +4188,6 @@ window.M1_QUESTIONS = [
     "v": 5,
     "signId": "reg-school-zone-speed-40",
     "status": "VERIFIED",
-    "option_assessments": [
-      "ВЕРНО: ограничение 40 км/ч в школьной зоне при мигающих жёлтых огнях (стр. 123).",
-      "НЕВЕРНО: правый поворот на красный — другой знак (стр. 121).",
-      "НЕВЕРНО: остановка при сигналах школьного автобуса — другой знак (стр. 123).",
-      "НЕВЕРНО: движение велосипедов запрещено — другой знак (стр. 121)."
-    ],
-    "verification": "проверено по тексту руководства (стр. 123); изображение знака reg-school-zone-speed-40",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "school",
@@ -4917,7 +4199,8 @@ window.M1_QUESTIONS = [
     "studyEligible": true,
     "needsReview": false,
     "verificationStatus": "VERIFIED",
-    "hideSignImage": true
+    "hideSignImage": true,
+    "misconception": "Игнорировать мигающие огни, если детей пока не видно."
   },
   {
     "id": "m1-154",
@@ -4936,14 +4219,6 @@ window.M1_QUESTIONS = [
     "v": 4,
     "signId": "reg-school-bus-stop-both-directions",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "ВЕРНО: значение/название знака «Остановка при мигающих сигналах школьного автобуса (в обоих направлениях)» (стр. 123, сверено по тексту руководства).",
-      "НЕВЕРНО: значение другого знака — «Зона посадки в школьный автобус» (стр. 126).",
-      "НЕВЕРНО: значение другого знака — «Медленный транспорт держится правее» (стр. 122).",
-      "НЕВЕРНО: значение другого знака — «Движение пешеходов запрещено» (стр. 121)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 123); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "school",
@@ -4954,7 +4229,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Принимать дорожную разметку за физический разделитель встречных потоков."
   },
   {
     "id": "m1-155",
@@ -4973,14 +4249,6 @@ window.M1_QUESTIONS = [
     "v": 6,
     "signId": "reg-school-bus-stop-both-directions",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "НЕВЕРНО: значение другого знака — «Медленный транспорт держится правее» (стр. 122).",
-      "НЕВЕРНО: значение другого знака — «Движение пешеходов запрещено» (стр. 121).",
-      "НЕВЕРНО: не совпадает со значением знака «Остановка при мигающих сигналах школьного автобуса (в обоих направлениях)» по руководству (стр. 123).",
-      "ВЕРНО: значение/название знака «Остановка при мигающих сигналах школьного автобуса (в обоих направлениях)» (стр. 123, сверено по тексту руководства)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 123); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "school",
@@ -4991,7 +4259,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Принимать дорожную разметку за физический разделитель встречных потоков."
   },
   {
     "id": "m1-157",
@@ -5010,14 +4279,6 @@ window.M1_QUESTIONS = [
     "v": 4,
     "signId": "reg-lane-direction-arrows",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "НЕВЕРНО: значение другого знака — «Поворот налево в указанное время запрещён» (стр. 121).",
-      "ВЕРНО: значение/название знака «Стрелки направления по полосам» (стр. 123, сверено по тексту руководства).",
-      "НЕВЕРНО: значение другого знака — «Разворот запрещён» (стр. 121).",
-      "НЕВЕРНО: значение другого знака — «Правый поворот на красный сигнал запрещён» (стр. 121)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 123); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "lanes-direction",
@@ -5028,7 +4289,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Руководствоваться стрелкой соседней полосы."
   },
   {
     "id": "m1-158",
@@ -5047,14 +4309,6 @@ window.M1_QUESTIONS = [
     "v": 4,
     "signId": "reg-lane-direction-arrows",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "ВЕРНО: значение/название знака «Стрелки направления по полосам» (стр. 123, сверено по тексту руководства).",
-      "НЕВЕРНО: значение другого знака — «Поворот налево в указанное время запрещён» (стр. 121).",
-      "НЕВЕРНО: значение другого знака — «Разворот запрещён» (стр. 121).",
-      "НЕВЕРНО: значение другого знака — «Правый поворот на красный сигнал запрещён» (стр. 121)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 123); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "lanes-direction",
@@ -5065,7 +4319,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Руководствоваться стрелкой соседней полосы."
   },
   {
     "id": "m1-159",
@@ -5084,14 +4339,6 @@ window.M1_QUESTIONS = [
     "v": 3,
     "signId": "reg-lane-direction-arrows",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "НЕВЕРНО: значение другого знака — «Правый поворот на красный сигнал запрещён» (стр. 121).",
-      "НЕВЕРНО: значение другого знака — «Поворот налево в указанное время запрещён» (стр. 121).",
-      "НЕВЕРНО: значение другого знака — «Разворот запрещён» (стр. 121).",
-      "ВЕРНО: значение/название знака «Стрелки направления по полосам» (стр. 123, сверено по тексту руководства)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 123); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "lanes-direction",
@@ -5103,7 +4350,8 @@ window.M1_QUESTIONS = [
     "studyEligible": true,
     "needsReview": false,
     "verificationStatus": "VERIFIED",
-    "hideSignImage": true
+    "hideSignImage": true,
+    "misconception": "Руководствоваться стрелкой соседней полосы."
   },
   {
     "id": "m1-160",
@@ -5122,14 +4370,6 @@ window.M1_QUESTIONS = [
     "v": 4,
     "signId": "reg-one-way",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "НЕВЕРНО: значение другого знака — «Медленный транспорт держится правее» (стр. 122).",
-      "ВЕРНО: значение/название знака «Одностороннее движение» (стр. 124, сверено по тексту руководства).",
-      "НЕВЕРНО: значение другого знака — «Зона безопасности сообщества» (стр. 122).",
-      "НЕВЕРНО: значение другого знака — «Стрелки направления по полосам» (стр. 123)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 124); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "lanes-direction",
@@ -5140,7 +4380,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Путать направление движения всей улицы с разрешением поворота только из одной полосы."
   },
   {
     "id": "m1-161",
@@ -5159,14 +4400,6 @@ window.M1_QUESTIONS = [
     "v": 5,
     "signId": "reg-one-way",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "НЕВЕРНО: значение другого знака — «Медленный транспорт держится правее» (стр. 122).",
-      "НЕВЕРНО: значение другого знака — «Стрелки направления по полосам» (стр. 123).",
-      "ВЕРНО: значение/название знака «Одностороннее движение» (стр. 124, сверено по тексту руководства).",
-      "НЕВЕРНО: значение другого знака — «Зона безопасности сообщества» (стр. 122)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 124); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "lanes-direction",
@@ -5177,7 +4410,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Путать направление движения всей улицы с разрешением поворота только из одной полосы."
   },
   {
     "id": "m1-162",
@@ -5186,24 +4420,16 @@ window.M1_QUESTIONS = [
     "q": "Какой знак представляет собой чёрный горизонтальный прямоугольник с одной крупной белой стрелкой вправо?",
     "options": [
       "Медленный транспорт держится правее",
-      "Зона безопасности сообщества",
+      "Зона повышенной безопасности (Community Safety Zone)",
       "Одностороннее движение",
       "Стрелки направления по полосам"
     ],
     "correct": 2,
     "explanation": "Это знак «One way» (Одностороннее движение): движение по этой улице разрешено только в направлении, указанном стрелкой (Driver’s Handbook, стр. 124).",
     "source": "Driver's Handbook, «Regulatory signs», стр. 124",
-    "v": 3,
+    "v": 4,
     "signId": "reg-one-way",
     "status": "CORRECTED_AND_VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "НЕВЕРНО: значение другого знака — «Медленный транспорт держится правее» (стр. 122).",
-      "НЕВЕРНО: значение другого знака — «Зона безопасности сообщества» (стр. 122).",
-      "ВЕРНО: значение/название знака «Одностороннее движение» (стр. 124, сверено по тексту руководства).",
-      "НЕВЕРНО: значение другого знака — «Стрелки направления по полосам» (стр. 123)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 124); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "lanes-direction",
@@ -5215,7 +4441,9 @@ window.M1_QUESTIONS = [
     "studyEligible": true,
     "needsReview": false,
     "verificationStatus": "CORRECTED_AND_VERIFIED",
-    "hideSignImage": true
+    "hideSignImage": true,
+    "misconception": "Путать направление движения всей улицы с разрешением поворота только из одной полосы.",
+    "changed671": true
   },
   {
     "id": "m1-163",
@@ -5234,14 +4462,6 @@ window.M1_QUESTIONS = [
     "v": 4,
     "signId": "reg-school-bus-loading-zone",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "ВЕРНО: значение/название знака «Зона посадки в школьный автобус» (стр. 126, сверено по тексту руководства).",
-      "НЕВЕРНО: значение другого знака — «Зона безопасности сообщества» (стр. 122).",
-      "НЕВЕРНО: значение другого знака — «Въезд запрещён» (стр. 120).",
-      "НЕВЕРНО: значение другого знака — «Стрелки направления по полосам» (стр. 123)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 126); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "school",
@@ -5252,7 +4472,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Ожидать обязательного включения красных огней в обозначенной зоне посадки."
   },
   {
     "id": "m1-164",
@@ -5271,14 +4492,6 @@ window.M1_QUESTIONS = [
     "v": 4,
     "signId": "reg-school-bus-loading-zone",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "НЕВЕРНО: значение другого знака — «Въезд запрещён» (стр. 120).",
-      "НЕВЕРНО: значение другого знака — «Стрелки направления по полосам» (стр. 123).",
-      "НЕВЕРНО: значение другого знака — «Зона безопасности сообщества» (стр. 122).",
-      "ВЕРНО: значение/название знака «Зона посадки в школьный автобус» (стр. 126, сверено по тексту руководства)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 126); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "school",
@@ -5289,7 +4502,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Ожидать обязательного включения красных огней в обозначенной зоне посадки."
   },
   {
     "id": "m1-165",
@@ -5297,7 +4511,7 @@ window.M1_QUESTIONS = [
     "difficulty": "medium",
     "q": "Какой знак соответствует описанию: белый прямоугольный знак с надписью «SCHOOL BUS LOADING ZONE» и стрелкой вправо.",
     "options": [
-      "Зона безопасности сообщества",
+      "Зона повышенной безопасности (Community Safety Zone)",
       "Зона посадки в школьный автобус",
       "Стрелки направления по полосам",
       "Въезд запрещён"
@@ -5305,10 +4519,9 @@ window.M1_QUESTIONS = [
     "correct": 1,
     "explanation": "Это знак School bus loading zone: Зона посадки и высадки детей из школьного автобуса",
     "source": "Driver's Handbook, «Regulatory signs», стр. 126",
-    "v": 3,
+    "v": 4,
     "signId": "reg-school-bus-loading-zone",
     "status": "CORRECTED_AND_VERIFIED",
-    "verification": "исправлено и проверено по официальному источнику; варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "school",
@@ -5320,7 +4533,9 @@ window.M1_QUESTIONS = [
     "studyEligible": true,
     "needsReview": false,
     "verificationStatus": "CORRECTED_AND_VERIFIED",
-    "hideSignImage": true
+    "hideSignImage": true,
+    "misconception": "Ожидать обязательного включения красных огней в обозначенной зоне посадки.",
+    "changed671": true
   },
   {
     "id": "m1-166",
@@ -5339,7 +4554,6 @@ window.M1_QUESTIONS = [
     "v": 4,
     "signId": "reg-hov-two-or-more",
     "status": "CORRECTED_AND_VERIFIED",
-    "verification": "исправлено и проверено по официальному источнику; варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "hov",
@@ -5350,7 +4564,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "CORRECTED_AND_VERIFIED"
+    "verificationStatus": "CORRECTED_AND_VERIFIED",
+    "misconception": "Считать число людей на знаке универсальным требованием даже для разрешённых исключений."
   },
   {
     "id": "m1-167",
@@ -5358,7 +4573,7 @@ window.M1_QUESTIONS = [
     "difficulty": "medium",
     "q": "Как следует действовать при этом дорожном знаке?",
     "options": [
-      "Во время школы, при мигающих жёлтых огнях, не превышайте скорость, указанную на знаке (40 км/ч).",
+      "Когда мигают жёлтые огни, не превышайте скорость, указанную на знаке (40 км/ч).",
       "Не поворачивайте направо на красный сигнал светофора.",
       "На провинциальных HOV-полосах обычный автомобиль должен перевозить минимум двух человек, включая водителя. Мотоцикл допускается с одним водителем, но ограничения класса M1 на дороги сохраняются. Не пересекайте буферную зону; пользуйтесь обозначенными точками входа и выхода. Для специальных категорий существуют исключения; муниципальные полосы и HOT могут отличаться.",
       "При остановившемся школьном автобусе с мигающими верхними красными огнями или выдвинутым STOP-рычагом остановитесь. Без физического разделителя — с обеих сторон, с разделителем — только при приближении сзади. Сзади остановитесь не ближе 20 м. Янтарные огни предупреждают: снизьте скорость и приготовьтесь остановиться. Возобновляйте движение после того, как автобус тронется, красные огни погаснут и STOP-рычаг будет убран."
@@ -5366,17 +4581,9 @@ window.M1_QUESTIONS = [
     "correct": 2,
     "explanation": "На провинциальных HOV-полосах обычный автомобиль должен перевозить минимум двух человек, включая водителя. Мотоцикл допускается с одним водителем, но ограничения класса M1 на дороги сохраняются. Не пересекайте буферную зону; пользуйтесь обозначенными точками входа и выхода. Для специальных категорий существуют исключения; муниципальные полосы и HOT могут отличаться.",
     "source": "Driver's Handbook, «High-Occupancy Vehicle (HOV) Lane», стр. 89; «Regulatory signs», стр. 126; https://www.ontario.ca/page/high-occupancy-vehicle-hov-lanes",
-    "v": 4,
+    "v": 5,
     "signId": "reg-hov-two-or-more",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "НЕВЕРНО: значение другого знака — «Ограничение 40 км/ч в школьной зоне при мигающих жёлтых огнях» (стр. 123).",
-      "НЕВЕРНО: значение другого знака — «Правый поворот на красный сигнал запрещён» (стр. 121).",
-      "ВЕРНО: значение/название знака «Полоса HOV (2 и более человека)» (стр. 89, сверено по тексту руководства).",
-      "НЕВЕРНО: значение другого знака — «Остановка при мигающих сигналах школьного автобуса (в обоих направлениях)» (стр. 123)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 89); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "hov",
@@ -5387,7 +4594,9 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Считать число людей на знаке универсальным требованием даже для разрешённых исключений.",
+    "changed671": true
   },
   {
     "id": "m1-168",
@@ -5406,7 +4615,6 @@ window.M1_QUESTIONS = [
     "v": 4,
     "signId": "reg-hov-two-or-more",
     "status": "CORRECTED_AND_VERIFIED",
-    "verification": "исправлено и проверено по официальному источнику; варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "hov",
@@ -5418,7 +4626,8 @@ window.M1_QUESTIONS = [
     "studyEligible": true,
     "needsReview": false,
     "verificationStatus": "CORRECTED_AND_VERIFIED",
-    "hideSignImage": true
+    "hideSignImage": true,
+    "misconception": "Считать число людей на знаке универсальным требованием даже для разрешённых исключений."
   },
   {
     "id": "m1-169",
@@ -5437,14 +4646,6 @@ window.M1_QUESTIONS = [
     "v": 4,
     "signId": "warn-roundabout-ahead",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "ВЕРНО: значение/название знака «Впереди круговое движение» (стр. 127, сверено по тексту руководства).",
-      "НЕВЕРНО: значение другого знака — «Впереди низкий проезд (высота 3,9 м)» (стр. 132).",
-      "НЕВЕРНО: значение другого знака — «Впереди неровность покрытия» (стр. 132).",
-      "НЕВЕРНО: значение другого знака — «Покрытие скользкое в мокрую погоду» (стр. 130)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 127); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "junction-warning",
@@ -5455,7 +4656,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Въезжать, не уступая уже движущемуся по кругу транспорту."
   },
   {
     "id": "m1-170",
@@ -5474,14 +4676,6 @@ window.M1_QUESTIONS = [
     "v": 4,
     "signId": "warn-roundabout-ahead",
     "status": "CORRECTED_AND_VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "НЕВЕРНО: в круге движение против часовой стрелки (стр. 127).",
-      "НЕВЕРНО: значение знака низкого проезда (стр. 132).",
-      "ВЕРНО: круговое движение против часовой стрелки; снизить скорость (стр. 127).",
-      "НЕВЕРНО: полная остановка знаком круга не предписана (стр. 127)."
-    ],
-    "verification": "исправлено при втором проходе: дистракторы без общих формулировок; ключ сверен с текстом стр. 127",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "junction-warning",
@@ -5492,7 +4686,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "CORRECTED_AND_VERIFIED"
+    "verificationStatus": "CORRECTED_AND_VERIFIED",
+    "misconception": "Въезжать, не уступая уже движущемуся по кругу транспорту."
   },
   {
     "id": "m1-171",
@@ -5511,14 +4706,6 @@ window.M1_QUESTIONS = [
     "v": 3,
     "signId": "warn-roundabout-ahead",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "НЕВЕРНО: значение другого знака — «Покрытие скользкое в мокрую погоду» (стр. 130).",
-      "ВЕРНО: значение/название знака «Впереди круговое движение» (стр. 127, сверено по тексту руководства).",
-      "НЕВЕРНО: значение другого знака — «Впереди неровность покрытия» (стр. 132).",
-      "НЕВЕРНО: значение другого знака — «Впереди низкий проезд (высота 3,9 м)» (стр. 132)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 127); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "junction-warning",
@@ -5530,7 +4717,8 @@ window.M1_QUESTIONS = [
     "studyEligible": true,
     "needsReview": false,
     "verificationStatus": "VERIFIED",
-    "hideSignImage": true
+    "hideSignImage": true,
+    "misconception": "Въезжать, не уступая уже движущемуся по кругу транспорту."
   },
   {
     "id": "m1-172",
@@ -5549,14 +4737,6 @@ window.M1_QUESTIONS = [
     "v": 5,
     "signId": "warn-chevron-sharp-curve",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "НЕВЕРНО: значение другого знака — «Возможен камнепад» (стр. 133).",
-      "ВЕРНО: значение/название знака «Шеврон: резкий поворот» (стр. 128, сверено по тексту руководства).",
-      "НЕВЕРНО: значение другого знака — «Впереди светофор» (стр. 131).",
-      "НЕВЕРНО: значение другого знака — «Впереди крутой уклон» (стр. 131)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 128); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "curve-warning",
@@ -5567,7 +4747,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Принимать шеврон за обозначение односторонней улицы."
   },
   {
     "id": "m1-173",
@@ -5586,13 +4767,6 @@ window.M1_QUESTIONS = [
     "v": 6,
     "signId": "warn-chevron-sharp-curve",
     "status": "CORRECTED_AND_VERIFIED",
-    "option_assessments": [
-      "НЕВЕРНО: значение знака «Возможен камнепад» (стр. 133).",
-      "ВЕРНО: «Chevron signs are posted in groups to guide drivers around sharp curves» (стр. 128).",
-      "НЕВЕРНО: значение знака «Крутой уклон» (стр. 131).",
-      "НЕВЕРНО: значение знака «Впереди светофор» (стр. 131)."
-    ],
-    "verification": "переписано по тексту руководства (значение знака дословно); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "curve-warning",
@@ -5603,7 +4777,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "CORRECTED_AND_VERIFIED"
+    "verificationStatus": "CORRECTED_AND_VERIFIED",
+    "misconception": "Принимать шеврон за обозначение односторонней улицы."
   },
   {
     "id": "m1-174",
@@ -5622,14 +4797,6 @@ window.M1_QUESTIONS = [
     "v": 4,
     "signId": "warn-chevron-sharp-curve",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "НЕВЕРНО: значение другого знака — «Впереди крутой уклон» (стр. 131).",
-      "НЕВЕРНО: значение другого знака — «Впереди светофор» (стр. 131).",
-      "НЕВЕРНО: значение другого знака — «Возможен камнепад» (стр. 133).",
-      "ВЕРНО: значение/название знака «Шеврон: резкий поворот» (стр. 128, сверено по тексту руководства)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 128); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "curve-warning",
@@ -5641,7 +4808,8 @@ window.M1_QUESTIONS = [
     "studyEligible": true,
     "needsReview": false,
     "verificationStatus": "VERIFIED",
-    "hideSignImage": true
+    "hideSignImage": true,
+    "misconception": "Принимать шеврон за обозначение односторонней улицы."
   },
   {
     "id": "m1-175",
@@ -5660,14 +4828,6 @@ window.M1_QUESTIONS = [
     "v": 4,
     "signId": "warn-bicycle-crossing",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "НЕВЕРНО: значение другого знака — «Шеврон: резкий поворот» (стр. 128).",
-      "НЕВЕРНО: значение другого знака — «Впереди низкий проезд (высота 3,9 м)» (стр. 132).",
-      "ВЕРНО: значение/название знака «Впереди переезд велосипедистов» (стр. 129, сверено по тексту руководства).",
-      "НЕВЕРНО: значение другого знака — «Максимальная безопасная скорость на съезде» (стр. 133)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 129); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "vulnerable-users",
@@ -5678,7 +4838,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Принимать пересечение с велодорожкой за выделенную полосу на всей дороге."
   },
   {
     "id": "m1-176",
@@ -5697,13 +4858,6 @@ window.M1_QUESTIONS = [
     "v": 4,
     "signId": "warn-bicycle-crossing",
     "status": "CORRECTED_AND_VERIFIED",
-    "option_assessments": [
-      "НЕВЕРНО: значение знака низкого проезда (стр. 132).",
-      "НЕВЕРНО: значение знака съезда (стр. 133).",
-      "ВЕРНО: «Bicycle crossing ahead» (стр. 129).",
-      "НЕВЕРНО: значение шеврона (стр. 128)."
-    ],
-    "verification": "переписано по тексту руководства (значение знака дословно); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "vulnerable-users",
@@ -5714,7 +4868,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "CORRECTED_AND_VERIFIED"
+    "verificationStatus": "CORRECTED_AND_VERIFIED",
+    "misconception": "Принимать пересечение с велодорожкой за выделенную полосу на всей дороге."
   },
   {
     "id": "m1-177",
@@ -5733,14 +4888,6 @@ window.M1_QUESTIONS = [
     "v": 3,
     "signId": "warn-bicycle-crossing",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "НЕВЕРНО: значение другого знака — «Максимальная безопасная скорость на съезде» (стр. 133).",
-      "ВЕРНО: значение/название знака «Впереди переезд велосипедистов» (стр. 129, сверено по тексту руководства).",
-      "НЕВЕРНО: значение другого знака — «Шеврон: резкий поворот» (стр. 128).",
-      "НЕВЕРНО: значение другого знака — «Впереди низкий проезд (высота 3,9 м)» (стр. 132)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 129); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "vulnerable-users",
@@ -5752,7 +4899,8 @@ window.M1_QUESTIONS = [
     "studyEligible": true,
     "needsReview": false,
     "verificationStatus": "VERIFIED",
-    "hideSignImage": true
+    "hideSignImage": true,
+    "misconception": "Принимать пересечение с велодорожкой за выделенную полосу на всей дороге."
   },
   {
     "id": "m1-178",
@@ -5771,14 +4919,6 @@ window.M1_QUESTIONS = [
     "v": 4,
     "signId": "warn-stop-sign-ahead",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "НЕВЕРНО: значение другого знака — «Возможен камнепад» (стр. 133).",
-      "ВЕРНО: значение/название знака «Впереди знак «Стоп»» (стр. 129, сверено по тексту руководства).",
-      "НЕВЕРНО: значение другого знака — «Впереди пешеходы» (стр. 133).",
-      "НЕВЕРНО: значение другого знака — «Впереди круговое движение» (стр. 127)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 129); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "stop-yield",
@@ -5789,7 +4929,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Резко останавливаться прямо у предупреждающего знака при свободной дороге."
   },
   {
     "id": "m1-179",
@@ -5808,14 +4949,6 @@ window.M1_QUESTIONS = [
     "v": 5,
     "signId": "warn-stop-sign-ahead",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "НЕВЕРНО: значение другого знака — «Возможен камнепад» (стр. 133).",
-      "НЕВЕРНО: значение другого знака — «Впереди пешеходы» (стр. 133).",
-      "ВЕРНО: значение/название знака «Впереди знак «Стоп»» (стр. 129, сверено по тексту руководства).",
-      "НЕВЕРНО: значение другого знака — «Впереди круговое движение» (стр. 127)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 129); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "stop-yield",
@@ -5826,7 +4959,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Резко останавливаться прямо у предупреждающего знака при свободной дороге."
   },
   {
     "id": "m1-180",
@@ -5845,14 +4979,6 @@ window.M1_QUESTIONS = [
     "v": 3,
     "signId": "warn-stop-sign-ahead",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "НЕВЕРНО: значение другого знака — «Впереди пешеходы» (стр. 133).",
-      "ВЕРНО: значение/название знака «Впереди знак «Стоп»» (стр. 129, сверено по тексту руководства).",
-      "НЕВЕРНО: значение другого знака — «Впереди круговое движение» (стр. 127).",
-      "НЕВЕРНО: значение другого знака — «Возможен камнепад» (стр. 133)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 129); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "stop-yield",
@@ -5864,7 +4990,8 @@ window.M1_QUESTIONS = [
     "studyEligible": true,
     "needsReview": false,
     "verificationStatus": "VERIFIED",
-    "hideSignImage": true
+    "hideSignImage": true,
+    "misconception": "Резко останавливаться прямо у предупреждающего знака при свободной дороге."
   },
   {
     "id": "m1-181",
@@ -5883,14 +5010,6 @@ window.M1_QUESTIONS = [
     "v": 4,
     "signId": "warn-traffic-lights-ahead",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "НЕВЕРНО: значение другого знака — «Возможен камнепад» (стр. 133).",
-      "НЕВЕРНО: значение другого знака — «Впереди круговое движение» (стр. 127).",
-      "НЕВЕРНО: значение другого знака — «Покрытие скользкое в мокрую погоду» (стр. 130).",
-      "ВЕРНО: значение/название знака «Впереди светофор» (стр. 131, сверено по тексту руководства)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 131); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "junction-warning",
@@ -5901,7 +5020,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Считать, что жёлтый ромб сам заменяет сигнал светофора."
   },
   {
     "id": "m1-182",
@@ -5920,14 +5040,6 @@ window.M1_QUESTIONS = [
     "v": 4,
     "signId": "warn-traffic-lights-ahead",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "НЕВЕРНО: значение другого знака — «Покрытие скользкое в мокрую погоду» (стр. 130).",
-      "НЕВЕРНО: значение другого знака — «Впереди круговое движение» (стр. 127).",
-      "ВЕРНО: значение/название знака «Впереди светофор» (стр. 131, сверено по тексту руководства).",
-      "НЕВЕРНО: значение другого знака — «Возможен камнепад» (стр. 133)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 131); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "junction-warning",
@@ -5938,7 +5050,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Считать, что жёлтый ромб сам заменяет сигнал светофора."
   },
   {
     "id": "m1-183",
@@ -5957,14 +5070,6 @@ window.M1_QUESTIONS = [
     "v": 3,
     "signId": "warn-traffic-lights-ahead",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "ВЕРНО: значение/название знака «Впереди светофор» (стр. 131, сверено по тексту руководства).",
-      "НЕВЕРНО: значение другого знака — «Впереди круговое движение» (стр. 127).",
-      "НЕВЕРНО: значение другого знака — «Покрытие скользкое в мокрую погоду» (стр. 130).",
-      "НЕВЕРНО: значение другого знака — «Возможен камнепад» (стр. 133)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 131); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "junction-warning",
@@ -5976,7 +5081,8 @@ window.M1_QUESTIONS = [
     "studyEligible": true,
     "needsReview": false,
     "verificationStatus": "VERIFIED",
-    "hideSignImage": true
+    "hideSignImage": true,
+    "misconception": "Считать, что жёлтый ромб сам заменяет сигнал светофора."
   },
   {
     "id": "m1-184",
@@ -5995,14 +5101,6 @@ window.M1_QUESTIONS = [
     "v": 4,
     "signId": "warn-steep-hill-18",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "НЕВЕРНО: значение другого знака — «Впереди пешеходы» (стр. 133).",
-      "НЕВЕРНО: значение другого знака — «Впереди переезд велосипедистов» (стр. 129).",
-      "ВЕРНО: значение/название знака «Впереди крутой уклон» (стр. 131, сверено по тексту руководства).",
-      "НЕВЕРНО: значение другого знака — «Максимальная безопасная скорость на съезде» (стр. 133)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 131); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "structure-speed-grade",
@@ -6013,7 +5111,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Читать процент уклона как ограничение скорости."
   },
   {
     "id": "m1-185",
@@ -6032,14 +5131,6 @@ window.M1_QUESTIONS = [
     "v": 4,
     "signId": "warn-steep-hill-18",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "ВЕРНО: значение/название знака «Впереди крутой уклон» (стр. 131, сверено по тексту руководства).",
-      "НЕВЕРНО: значение другого знака — «Впереди переезд велосипедистов» (стр. 129).",
-      "НЕВЕРНО: значение другого знака — «Впереди пешеходы» (стр. 133).",
-      "НЕВЕРНО: значение другого знака — «Максимальная безопасная скорость на съезде» (стр. 133)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 131); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "structure-speed-grade",
@@ -6050,7 +5141,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Читать процент уклона как ограничение скорости."
   },
   {
     "id": "m1-186",
@@ -6069,14 +5161,6 @@ window.M1_QUESTIONS = [
     "v": 3,
     "signId": "warn-steep-hill-18",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "НЕВЕРНО: значение другого знака — «Максимальная безопасная скорость на съезде» (стр. 133).",
-      "НЕВЕРНО: значение другого знака — «Впереди переезд велосипедистов» (стр. 129).",
-      "ВЕРНО: значение/название знака «Впереди крутой уклон» (стр. 131, сверено по тексту руководства).",
-      "НЕВЕРНО: значение другого знака — «Впереди пешеходы» (стр. 133)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 131); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "structure-speed-grade",
@@ -6088,7 +5172,8 @@ window.M1_QUESTIONS = [
     "studyEligible": true,
     "needsReview": false,
     "verificationStatus": "VERIFIED",
-    "hideSignImage": true
+    "hideSignImage": true,
+    "misconception": "Читать процент уклона как ограничение скорости."
   },
   {
     "id": "m1-187",
@@ -6107,14 +5192,6 @@ window.M1_QUESTIONS = [
     "v": 4,
     "signId": "warn-slippery-when-wet",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "НЕВЕРНО: значение другого знака — «Здесь переходят дорогу олени» (стр. 132).",
-      "ВЕРНО: значение/название знака «Покрытие скользкое в мокрую погоду» (стр. 130, сверено по тексту руководства).",
-      "НЕВЕРНО: значение другого знака — «Впереди переезд велосипедистов» (стр. 129).",
-      "НЕВЕРНО: значение другого знака — «Впереди крутой уклон» (стр. 131)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 130); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "road-surface-warning",
@@ -6125,7 +5202,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Ожидать опасности только во время сильного ливня."
   },
   {
     "id": "m1-188",
@@ -6144,14 +5222,6 @@ window.M1_QUESTIONS = [
     "v": 4,
     "signId": "warn-slippery-when-wet",
     "status": "VERIFIED",
-    "quarantine_reason": "реакция водителя сформулирована составителем и не подтверждена дословно в руководстве",
-    "option_assessments": [
-      "НЕВЕРНО: внимательность к животным — значение знака «Здесь переходят дорогу олени» (стр. 132).",
-      "ВЕРНО: «Pavement is slippery when wet. Slow down and drive with caution» (стр. 130).",
-      "НЕВЕРНО: велосипедисты на дороге — значение знака «Впереди переезд велосипедистов» (стр. 129).",
-      "НЕВЕРНО: пониженная передача — значение знака «Крутой уклон» (стр. 131)."
-    ],
-    "verification": "проверено по тексту руководства (дословно); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "road-surface-warning",
@@ -6162,7 +5232,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Ожидать опасности только во время сильного ливня."
   },
   {
     "id": "m1-189",
@@ -6181,14 +5252,6 @@ window.M1_QUESTIONS = [
     "v": 4,
     "signId": "warn-slippery-when-wet",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "ВЕРНО: значение/название знака «Покрытие скользкое в мокрую погоду» (стр. 130, сверено по тексту руководства).",
-      "НЕВЕРНО: значение другого знака — «Впереди крутой уклон» (стр. 131).",
-      "НЕВЕРНО: значение другого знака — «Здесь переходят дорогу олени» (стр. 132).",
-      "НЕВЕРНО: значение другого знака — «Впереди переезд велосипедистов» (стр. 129)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 130); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "road-surface-warning",
@@ -6200,7 +5263,8 @@ window.M1_QUESTIONS = [
     "studyEligible": true,
     "needsReview": false,
     "verificationStatus": "VERIFIED",
-    "hideSignImage": true
+    "hideSignImage": true,
+    "misconception": "Ожидать опасности только во время сильного ливня."
   },
   {
     "id": "m1-190",
@@ -6219,14 +5283,6 @@ window.M1_QUESTIONS = [
     "v": 4,
     "signId": "warn-underpass-3-9m",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "ВЕРНО: значение/название знака «Впереди низкий проезд (высота 3,9 м)» (стр. 132, сверено по тексту руководства).",
-      "НЕВЕРНО: значение другого знака — «Впереди пешеходы» (стр. 133).",
-      "НЕВЕРНО: значение другого знака — «Максимальная безопасная скорость на съезде» (стр. 133).",
-      "НЕВЕРНО: значение другого знака — «Впереди неровность покрытия» (стр. 132)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 132); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "structure-speed-grade",
@@ -6237,7 +5293,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Путать ограничение высоты с шириной проезда."
   },
   {
     "id": "m1-191",
@@ -6256,14 +5313,6 @@ window.M1_QUESTIONS = [
     "v": 4,
     "signId": "warn-underpass-3-9m",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "НЕВЕРНО: значение другого знака — «Максимальная безопасная скорость на съезде» (стр. 133).",
-      "НЕВЕРНО: значение другого знака — «Впереди пешеходы» (стр. 133).",
-      "НЕВЕРНО: значение другого знака — «Впереди неровность покрытия» (стр. 132).",
-      "ВЕРНО: значение/название знака «Впереди низкий проезд (высота 3,9 м)» (стр. 132, сверено по тексту руководства)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 132); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "structure-speed-grade",
@@ -6274,7 +5323,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Путать ограничение высоты с шириной проезда."
   },
   {
     "id": "m1-192",
@@ -6293,14 +5343,6 @@ window.M1_QUESTIONS = [
     "v": 3,
     "signId": "warn-underpass-3-9m",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "НЕВЕРНО: значение другого знака — «Максимальная безопасная скорость на съезде» (стр. 133).",
-      "НЕВЕРНО: значение другого знака — «Впереди неровность покрытия» (стр. 132).",
-      "ВЕРНО: значение/название знака «Впереди низкий проезд (высота 3,9 м)» (стр. 132, сверено по тексту руководства).",
-      "НЕВЕРНО: значение другого знака — «Впереди пешеходы» (стр. 133)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 132); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "structure-speed-grade",
@@ -6312,7 +5354,8 @@ window.M1_QUESTIONS = [
     "studyEligible": true,
     "needsReview": false,
     "verificationStatus": "VERIFIED",
-    "hideSignImage": true
+    "hideSignImage": true,
+    "misconception": "Путать ограничение высоты с шириной проезда."
   },
   {
     "id": "m1-193",
@@ -6331,14 +5374,6 @@ window.M1_QUESTIONS = [
     "v": 4,
     "signId": "warn-bump",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "ВЕРНО: значение/название знака «Впереди неровность покрытия» (стр. 132, сверено по тексту руководства).",
-      "НЕВЕРНО: значение другого знака — «Покрытие скользкое в мокрую погоду» (стр. 130).",
-      "НЕВЕРНО: значение другого знака — «Впереди низкий проезд (высота 3,9 м)» (стр. 132).",
-      "НЕВЕРНО: значение другого знака — «Впереди переезд велосипедистов» (стр. 129)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 132); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "road-surface-warning",
@@ -6349,7 +5384,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Путать неровность с крутым подъёмом."
   },
   {
     "id": "m1-194",
@@ -6368,14 +5404,6 @@ window.M1_QUESTIONS = [
     "v": 4,
     "signId": "warn-bump",
     "status": "CORRECTED_AND_VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "ВЕРНО: «Watch for… bump… slow down and keep control» (стр. 132).",
-      "НЕВЕРНО: значение знака низкого проезда (стр. 132).",
-      "НЕВЕРНО: противоречит требованию снизить скорость на неровности (стр. 132).",
-      "НЕВЕРНО: значение знака «Впереди переезд велосипедистов» (стр. 129)."
-    ],
-    "verification": "исправлено при втором проходе: дистракторы без общих формулировок; ключ сверен с текстом стр. 132",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "road-surface-warning",
@@ -6386,7 +5414,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "CORRECTED_AND_VERIFIED"
+    "verificationStatus": "CORRECTED_AND_VERIFIED",
+    "misconception": "Путать неровность с крутым подъёмом."
   },
   {
     "id": "m1-195",
@@ -6405,14 +5434,6 @@ window.M1_QUESTIONS = [
     "v": 3,
     "signId": "warn-bump",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "ВЕРНО: значение/название знака «Впереди неровность покрытия» (стр. 132, сверено по тексту руководства).",
-      "НЕВЕРНО: значение другого знака — «Впереди низкий проезд (высота 3,9 м)» (стр. 132).",
-      "НЕВЕРНО: значение другого знака — «Впереди переезд велосипедистов» (стр. 129).",
-      "НЕВЕРНО: значение другого знака — «Покрытие скользкое в мокрую погоду» (стр. 130)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 132); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "road-surface-warning",
@@ -6424,7 +5445,8 @@ window.M1_QUESTIONS = [
     "studyEligible": true,
     "needsReview": false,
     "verificationStatus": "VERIFIED",
-    "hideSignImage": true
+    "hideSignImage": true,
+    "misconception": "Путать неровность с крутым подъёмом."
   },
   {
     "id": "m1-196",
@@ -6443,14 +5465,6 @@ window.M1_QUESTIONS = [
     "v": 4,
     "signId": "warn-deer-crossing",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "НЕВЕРНО: значение другого знака — «Впереди знак «Стоп»» (стр. 129).",
-      "ВЕРНО: значение/название знака «Здесь переходят дорогу олени» (стр. 132, сверено по тексту руководства).",
-      "НЕВЕРНО: значение другого знака — «Впереди круговое движение» (стр. 127).",
-      "НЕВЕРНО: значение другого знака — «Максимальная безопасная скорость на съезде» (стр. 133)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 132); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "wildlife-rockfall",
@@ -6461,7 +5475,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Искать животное только у самого знака."
   },
   {
     "id": "m1-197",
@@ -6480,13 +5495,6 @@ window.M1_QUESTIONS = [
     "v": 4,
     "signId": "warn-deer-crossing",
     "status": "CORRECTED_AND_VERIFIED",
-    "option_assessments": [
-      "НЕВЕРНО: значение знака съезда (стр. 133).",
-      "ВЕРНО: «Deer regularly cross this road; be alert for animals» (стр. 132).",
-      "НЕВЕРНО: противоречит «Slow down; be careful» (стр. 132).",
-      "НЕВЕРНО: вторая часть относится к кольцевому движению (стр. 127), не к оленям."
-    ],
-    "verification": "переписано по тексту руководства (значение знака дословно); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "wildlife-rockfall",
@@ -6497,7 +5505,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "CORRECTED_AND_VERIFIED"
+    "verificationStatus": "CORRECTED_AND_VERIFIED",
+    "misconception": "Искать животное только у самого знака."
   },
   {
     "id": "m1-198",
@@ -6516,14 +5525,6 @@ window.M1_QUESTIONS = [
     "v": 3,
     "signId": "warn-deer-crossing",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "НЕВЕРНО: значение другого знака — «Максимальная безопасная скорость на съезде» (стр. 133).",
-      "ВЕРНО: значение/название знака «Здесь переходят дорогу олени» (стр. 132, сверено по тексту руководства).",
-      "НЕВЕРНО: значение другого знака — «Впереди круговое движение» (стр. 127).",
-      "НЕВЕРНО: значение другого знака — «Впереди знак «Стоп»» (стр. 129)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 132); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "wildlife-rockfall",
@@ -6535,7 +5536,8 @@ window.M1_QUESTIONS = [
     "studyEligible": true,
     "needsReview": false,
     "verificationStatus": "VERIFIED",
-    "hideSignImage": true
+    "hideSignImage": true,
+    "misconception": "Искать животное только у самого знака."
   },
   {
     "id": "m1-199",
@@ -6554,14 +5556,6 @@ window.M1_QUESTIONS = [
     "v": 5,
     "signId": "warn-ramp-speed-50",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "НЕВЕРНО: значение другого знака — «Впереди низкий проезд (высота 3,9 м)» (стр. 132).",
-      "НЕВЕРНО: значение другого знака — «Впереди светофор» (стр. 131).",
-      "НЕВЕРНО: значение другого знака — «Покрытие скользкое в мокрую погоду» (стр. 130).",
-      "ВЕРНО: значение/название знака «Максимальная безопасная скорость на съезде» (стр. 133, сверено по тексту руководства)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 133); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "structure-speed-grade",
@@ -6572,7 +5566,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Считать жёлтую табличку обычным белым знаком ограничения скорости."
   },
   {
     "id": "m1-200",
@@ -6591,14 +5586,6 @@ window.M1_QUESTIONS = [
     "v": 4,
     "signId": "warn-ramp-speed-50",
     "status": "CORRECTED_AND_VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "НЕВЕРНО: превышение указанной безопасной скорости опасно (стр. 133).",
-      "НЕВЕРНО: значение знака светофора впереди (стр. 131).",
-      "ВЕРНО: «Shows maximum safe speed on ramp» (стр. 133).",
-      "НЕВЕРНО: значение знака низкого проезда (стр. 132)."
-    ],
-    "verification": "исправлено при втором проходе: дистракторы без общих формулировок; ключ сверен с текстом стр. 133",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "structure-speed-grade",
@@ -6609,7 +5596,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "CORRECTED_AND_VERIFIED"
+    "verificationStatus": "CORRECTED_AND_VERIFIED",
+    "misconception": "Считать жёлтую табличку обычным белым знаком ограничения скорости."
   },
   {
     "id": "m1-202",
@@ -6628,14 +5616,6 @@ window.M1_QUESTIONS = [
     "v": 4,
     "signId": "warn-pedestrians",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "НЕВЕРНО: значение другого знака — «Впереди низкий проезд (высота 3,9 м)» (стр. 132).",
-      "НЕВЕРНО: значение другого знака — «Впереди крутой уклон» (стр. 131).",
-      "НЕВЕРНО: значение другого знака — «Шеврон: резкий поворот» (стр. 128).",
-      "ВЕРНО: значение/название знака «Впереди пешеходы» (стр. 133, сверено по тексту руководства)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 133); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "vulnerable-users",
@@ -6646,7 +5626,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Принимать предупреждающий знак за точную границу перехода."
   },
   {
     "id": "m1-203",
@@ -6665,14 +5646,6 @@ window.M1_QUESTIONS = [
     "v": 4,
     "signId": "warn-pedestrians",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "НЕВЕРНО: значение другого знака — «Шеврон: резкий поворот» (стр. 128).",
-      "НЕВЕРНО: значение другого знака — «Впереди крутой уклон» (стр. 131).",
-      "НЕВЕРНО: значение другого знака — «Впереди низкий проезд (высота 3,9 м)» (стр. 132).",
-      "ВЕРНО: значение/название знака «Впереди пешеходы» (стр. 133, сверено по тексту руководства)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 133); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "vulnerable-users",
@@ -6683,7 +5656,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Принимать предупреждающий знак за точную границу перехода."
   },
   {
     "id": "m1-204",
@@ -6702,14 +5676,6 @@ window.M1_QUESTIONS = [
     "v": 3,
     "signId": "warn-pedestrians",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "НЕВЕРНО: значение другого знака — «Впереди крутой уклон» (стр. 131).",
-      "НЕВЕРНО: значение другого знака — «Впереди низкий проезд (высота 3,9 м)» (стр. 132).",
-      "НЕВЕРНО: значение другого знака — «Шеврон: резкий поворот» (стр. 128).",
-      "ВЕРНО: значение/название знака «Впереди пешеходы» (стр. 133, сверено по тексту руководства)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 133); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "vulnerable-users",
@@ -6721,7 +5687,8 @@ window.M1_QUESTIONS = [
     "studyEligible": true,
     "needsReview": false,
     "verificationStatus": "VERIFIED",
-    "hideSignImage": true
+    "hideSignImage": true,
+    "misconception": "Принимать предупреждающий знак за точную границу перехода."
   },
   {
     "id": "m1-205",
@@ -6740,14 +5707,6 @@ window.M1_QUESTIONS = [
     "v": 4,
     "signId": "warn-falling-rock",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "НЕВЕРНО: значение другого знака — «Впереди низкий проезд (высота 3,9 м)» (стр. 132).",
-      "НЕВЕРНО: значение другого знака — «Здесь переходят дорогу олени» (стр. 132).",
-      "ВЕРНО: значение/название знака «Возможен камнепад» (стр. 133, сверено по тексту руководства).",
-      "НЕВЕРНО: значение другого знака — «Впереди неровность покрытия» (стр. 132)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 133); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "wildlife-rockfall",
@@ -6758,7 +5717,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Следить только за склоном и пропустить камни на дороге."
   },
   {
     "id": "m1-206",
@@ -6777,14 +5737,6 @@ window.M1_QUESTIONS = [
     "v": 4,
     "signId": "warn-falling-rock",
     "status": "CORRECTED_AND_VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "НЕВЕРНО: значение знака низкого проезда (стр. 132).",
-      "НЕВЕРНО: значение знака «Здесь переходят дорогу олени» (стр. 132).",
-      "НЕВЕРНО: противоречит «Watch for fallen rock» (стр. 133).",
-      "ВЕРНО: «Watch for fallen rock and be prepared to avoid a collision» (стр. 133)."
-    ],
-    "verification": "исправлено при втором проходе: дистракторы без общих формулировок; ключ сверен с текстом стр. 133",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "wildlife-rockfall",
@@ -6795,7 +5747,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "CORRECTED_AND_VERIFIED"
+    "verificationStatus": "CORRECTED_AND_VERIFIED",
+    "misconception": "Следить только за склоном и пропустить камни на дороге."
   },
   {
     "id": "m1-207",
@@ -6814,14 +5767,6 @@ window.M1_QUESTIONS = [
     "v": 3,
     "signId": "warn-falling-rock",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "НЕВЕРНО: значение другого знака — «Впереди неровность покрытия» (стр. 132).",
-      "ВЕРНО: значение/название знака «Возможен камнепад» (стр. 133, сверено по тексту руководства).",
-      "НЕВЕРНО: значение другого знака — «Впереди низкий проезд (высота 3,9 м)» (стр. 132).",
-      "НЕВЕРНО: значение другого знака — «Здесь переходят дорогу олени» (стр. 132)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 133); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "wildlife-rockfall",
@@ -6833,7 +5778,8 @@ window.M1_QUESTIONS = [
     "studyEligible": true,
     "needsReview": false,
     "verificationStatus": "VERIFIED",
-    "hideSignImage": true
+    "hideSignImage": true,
+    "misconception": "Следить только за склоном и пропустить камни на дороге."
   },
   {
     "id": "m1-208",
@@ -6852,14 +5798,6 @@ window.M1_QUESTIONS = [
     "v": 5,
     "signId": "tmp-construction-1km",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "ВЕРНО: значение/название знака «Дорожные работы через 1 км» (стр. 135, сверено по тексту руководства).",
-      "НЕВЕРНО: значение другого знака — «Следуйте по маркерам объезда» (стр. 137).",
-      "НЕВЕРНО: значение другого знака — «Впереди дорожные работы» (стр. 135).",
-      "НЕВЕРНО: значение другого знака — «Впереди работает геодезическая бригада» (стр. 135)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 135); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "temporary-works",
@@ -6870,7 +5808,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Принимать указанное расстояние за длину участка работ."
   },
   {
     "id": "m1-209",
@@ -6889,13 +5828,6 @@ window.M1_QUESTIONS = [
     "v": 4,
     "signId": "tmp-construction-1km",
     "status": "CORRECTED_AND_VERIFIED",
-    "option_assessments": [
-      "НЕВЕРНО: значение знака регулировщика (стр. 136).",
-      "ВЕРНО: «Construction work one kilometre ahead» (стр. 135).",
-      "НЕВЕРНО: значение знака объезда (стр. 137).",
-      "НЕВЕРНО: значение знака геодезической бригады (стр. 135)."
-    ],
-    "verification": "переписано по тексту руководства (значение знака дословно); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "temporary-works",
@@ -6906,7 +5838,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "CORRECTED_AND_VERIFIED"
+    "verificationStatus": "CORRECTED_AND_VERIFIED",
+    "misconception": "Принимать указанное расстояние за длину участка работ."
   },
   {
     "id": "m1-210",
@@ -6925,13 +5858,6 @@ window.M1_QUESTIONS = [
     "v": 4,
     "signId": "tmp-construction-1km",
     "status": "VERIFIED",
-    "option_assessments": [
-      "НЕВЕРНО: следуйте по маркерам объезда — другой знак (стр. 137).",
-      "НЕВЕРНО: геодезическая бригада — другой знак (стр. 135).",
-      "ВЕРНО: дорожные работы через 1 км (стр. 135).",
-      "НЕВЕРНО: впереди дорожные работы — другой знак (стр. 135)."
-    ],
-    "verification": "проверено по тексту руководства (стр. 135); изображение знака tmp-construction-1km",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "temporary-works",
@@ -6943,7 +5869,8 @@ window.M1_QUESTIONS = [
     "studyEligible": true,
     "needsReview": false,
     "verificationStatus": "VERIFIED",
-    "hideSignImage": true
+    "hideSignImage": true,
+    "misconception": "Принимать указанное расстояние за длину участка работ."
   },
   {
     "id": "m1-211",
@@ -6962,14 +5889,6 @@ window.M1_QUESTIONS = [
     "v": 4,
     "signId": "tmp-road-work-ahead",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "НЕВЕРНО: значение другого знака — «Начало зоны дорожных работ» (стр. 136).",
-      "НЕВЕРНО: значение другого знака — «Следуйте по маркерам объезда» (стр. 137).",
-      "ВЕРНО: значение/название знака «Впереди дорожные работы» (стр. 135, сверено по тексту руководства).",
-      "НЕВЕРНО: значение другого знака — «Впереди работает геодезическая бригада» (стр. 135)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 135); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "temporary-works",
@@ -6980,7 +5899,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Сохранять прежнюю скорость, пока не увидите рабочих."
   },
   {
     "id": "m1-212",
@@ -6999,13 +5919,6 @@ window.M1_QUESTIONS = [
     "v": 4,
     "signId": "tmp-road-work-ahead",
     "status": "CORRECTED_AND_VERIFIED",
-    "option_assessments": [
-      "НЕВЕРНО: значение знака «Начало зоны дорожных работ» (стр. 136).",
-      "НЕВЕРНО: значение знака объезда (стр. 137).",
-      "ВЕРНО: «Road work ahead» (стр. 135).",
-      "НЕВЕРНО: значение знака геодезической бригады (стр. 135)."
-    ],
-    "verification": "переписано по тексту руководства (значение знака дословно); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "temporary-works",
@@ -7016,7 +5929,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "CORRECTED_AND_VERIFIED"
+    "verificationStatus": "CORRECTED_AND_VERIFIED",
+    "misconception": "Сохранять прежнюю скорость, пока не увидите рабочих."
   },
   {
     "id": "m1-213",
@@ -7035,14 +5949,6 @@ window.M1_QUESTIONS = [
     "v": 3,
     "signId": "tmp-road-work-ahead",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "НЕВЕРНО: значение другого знака — «Впереди работает геодезическая бригада» (стр. 135).",
-      "НЕВЕРНО: значение другого знака — «Следуйте по маркерам объезда» (стр. 137).",
-      "ВЕРНО: значение/название знака «Впереди дорожные работы» (стр. 135, сверено по тексту руководства).",
-      "НЕВЕРНО: значение другого знака — «Начало зоны дорожных работ» (стр. 136)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 135); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "temporary-works",
@@ -7054,7 +5960,8 @@ window.M1_QUESTIONS = [
     "studyEligible": true,
     "needsReview": false,
     "verificationStatus": "VERIFIED",
-    "hideSignImage": true
+    "hideSignImage": true,
+    "misconception": "Сохранять прежнюю скорость, пока не увидите рабочих."
   },
   {
     "id": "m1-214",
@@ -7073,14 +5980,6 @@ window.M1_QUESTIONS = [
     "v": 4,
     "signId": "tmp-survey-crew",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "НЕВЕРНО: значение другого знака — «Впереди регулировщик» (стр. 136).",
-      "ВЕРНО: значение/название знака «Впереди работает геодезическая бригада» (стр. 135, сверено по тексту руководства).",
-      "НЕВЕРНО: значение другого знака — «Начало зоны дорожных работ» (стр. 136).",
-      "НЕВЕРНО: значение другого знака — «Следуйте по маркерам объезда» (стр. 137)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 135); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "temporary-works",
@@ -7091,7 +5990,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Путать геодезические работы с обозначением туристической достопримечательности."
   },
   {
     "id": "m1-215",
@@ -7110,13 +6010,6 @@ window.M1_QUESTIONS = [
     "v": 4,
     "signId": "tmp-survey-crew",
     "status": "CORRECTED_AND_VERIFIED",
-    "option_assessments": [
-      "НЕВЕРНО: значение знака «Начало зоны дорожных работ» (стр. 136).",
-      "НЕВЕРНО: значение знака «Регулировщик впереди» (стр. 136).",
-      "ВЕРНО: «Survey crew working on the road ahead» (стр. 135).",
-      "НЕВЕРНО: значение знака объезда (стр. 137)."
-    ],
-    "verification": "переписано по тексту руководства (значение знака дословно); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "temporary-works",
@@ -7127,7 +6020,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "CORRECTED_AND_VERIFIED"
+    "verificationStatus": "CORRECTED_AND_VERIFIED",
+    "misconception": "Путать геодезические работы с обозначением туристической достопримечательности."
   },
   {
     "id": "m1-216",
@@ -7146,14 +6040,6 @@ window.M1_QUESTIONS = [
     "v": 3,
     "signId": "tmp-survey-crew",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "НЕВЕРНО: значение другого знака — «Начало зоны дорожных работ» (стр. 136).",
-      "НЕВЕРНО: значение другого знака — «Впереди регулировщик» (стр. 136).",
-      "НЕВЕРНО: значение другого знака — «Следуйте по маркерам объезда» (стр. 137).",
-      "ВЕРНО: значение/название знака «Впереди работает геодезическая бригада» (стр. 135, сверено по тексту руководства)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 135); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "temporary-works",
@@ -7165,7 +6051,8 @@ window.M1_QUESTIONS = [
     "studyEligible": true,
     "needsReview": false,
     "verificationStatus": "VERIFIED",
-    "hideSignImage": true
+    "hideSignImage": true,
+    "misconception": "Путать геодезические работы с обозначением туристической достопримечательности."
   },
   {
     "id": "m1-217",
@@ -7184,14 +6071,6 @@ window.M1_QUESTIONS = [
     "v": 4,
     "signId": "tmp-traffic-control-person",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "ВЕРНО: значение/название знака «Впереди регулировщик» (стр. 136, сверено по тексту руководства).",
-      "НЕВЕРНО: значение другого знака — «Впереди работает геодезическая бригада» (стр. 135).",
-      "НЕВЕРНО: значение другого знака — «Покрытие фрезеровано или прорезано» (стр. 136).",
-      "НЕВЕРНО: значение другого знака — «Штрафы удвоены в зонах ремонта при присутствии рабочих» (стр. 137)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 136); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "temporary-works",
@@ -7202,7 +6081,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Игнорировать сигналы регулировщика при отсутствии светофора."
   },
   {
     "id": "m1-218",
@@ -7221,14 +6101,6 @@ window.M1_QUESTIONS = [
     "v": 5,
     "signId": "tmp-traffic-control-person",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "ВЕРНО: значение/название знака «Впереди регулировщик» (стр. 136, сверено по тексту руководства).",
-      "НЕВЕРНО: значение другого знака — «Впереди работает геодезическая бригада» (стр. 135).",
-      "НЕВЕРНО: значение другого знака — «Покрытие фрезеровано или прорезано» (стр. 136).",
-      "НЕВЕРНО: значение другого знака — «Штрафы удвоены в зонах ремонта при присутствии рабочих» (стр. 137)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 136); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "temporary-works",
@@ -7239,7 +6111,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Игнорировать сигналы регулировщика при отсутствии светофора."
   },
   {
     "id": "m1-219",
@@ -7258,14 +6131,6 @@ window.M1_QUESTIONS = [
     "v": 3,
     "signId": "tmp-traffic-control-person",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "ВЕРНО: значение/название знака «Впереди регулировщик» (стр. 136, сверено по тексту руководства).",
-      "НЕВЕРНО: значение другого знака — «Покрытие фрезеровано или прорезано» (стр. 136).",
-      "НЕВЕРНО: значение другого знака — «Впереди работает геодезическая бригада» (стр. 135).",
-      "НЕВЕРНО: значение другого знака — «Штрафы удвоены в зонах ремонта при присутствии рабочих» (стр. 137)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 136); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "temporary-works",
@@ -7277,7 +6142,8 @@ window.M1_QUESTIONS = [
     "studyEligible": true,
     "needsReview": false,
     "verificationStatus": "VERIFIED",
-    "hideSignImage": true
+    "hideSignImage": true,
+    "misconception": "Игнорировать сигналы регулировщика при отсутствии светофора."
   },
   {
     "id": "m1-220",
@@ -7296,14 +6162,6 @@ window.M1_QUESTIONS = [
     "v": 4,
     "signId": "tmp-construction-zone-begins",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "НЕВЕРНО: значение другого знака — «Штрафы удвоены в зонах ремонта при присутствии рабочих» (стр. 137).",
-      "НЕВЕРНО: значение другого знака — «Покрытие фрезеровано или прорезано» (стр. 136).",
-      "НЕВЕРНО: значение другого знака — «Дорожные работы через 1 км» (стр. 135).",
-      "ВЕРНО: значение/название знака «Начало зоны дорожных работ» (стр. 136, сверено по тексту руководства)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 136); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "temporary-works",
@@ -7314,7 +6172,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Считать, что работы начинаются через километр."
   },
   {
     "id": "m1-221",
@@ -7333,14 +6192,6 @@ window.M1_QUESTIONS = [
     "v": 5,
     "signId": "tmp-construction-zone-begins",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "НЕВЕРНО: значение другого знака — «Дорожные работы через 1 км» (стр. 135).",
-      "НЕВЕРНО: значение другого знака — «Покрытие фрезеровано или прорезано» (стр. 136).",
-      "НЕВЕРНО: значение другого знака — «Штрафы удвоены в зонах ремонта при присутствии рабочих» (стр. 137).",
-      "ВЕРНО: значение/название знака «Начало зоны дорожных работ» (стр. 136, сверено по тексту руководства)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 136); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "temporary-works",
@@ -7351,7 +6202,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Считать, что работы начинаются через километр."
   },
   {
     "id": "m1-222",
@@ -7370,14 +6222,6 @@ window.M1_QUESTIONS = [
     "v": 3,
     "signId": "tmp-construction-zone-begins",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "ВЕРНО: значение/название знака «Начало зоны дорожных работ» (стр. 136, сверено по тексту руководства).",
-      "НЕВЕРНО: значение другого знака — «Покрытие фрезеровано или прорезано» (стр. 136).",
-      "НЕВЕРНО: значение другого знака — «Штрафы удвоены в зонах ремонта при присутствии рабочих» (стр. 137).",
-      "НЕВЕРНО: значение другого знака — «Дорожные работы через 1 км» (стр. 135)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 136); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "temporary-works",
@@ -7389,7 +6233,8 @@ window.M1_QUESTIONS = [
     "studyEligible": true,
     "needsReview": false,
     "verificationStatus": "VERIFIED",
-    "hideSignImage": true
+    "hideSignImage": true,
+    "misconception": "Считать, что работы начинаются через километр."
   },
   {
     "id": "m1-223",
@@ -7408,14 +6253,6 @@ window.M1_QUESTIONS = [
     "v": 4,
     "signId": "tmp-milled-pavement",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "ВЕРНО: значение/название знака «Покрытие фрезеровано или прорезано» (стр. 136, сверено по тексту руководства).",
-      "НЕВЕРНО: значение другого знака — «Следуйте по маркерам объезда» (стр. 137).",
-      "НЕВЕРНО: значение другого знака — «Впереди дорожные работы» (стр. 135).",
-      "НЕВЕРНО: значение другого знака — «Впереди работает геодезическая бригада» (стр. 135)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 136); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "temporary-works",
@@ -7426,7 +6263,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Не учитывать изменение сцепления на снятом верхнем слое покрытия."
   },
   {
     "id": "m1-224",
@@ -7445,14 +6283,6 @@ window.M1_QUESTIONS = [
     "v": 5,
     "signId": "tmp-milled-pavement",
     "status": "VERIFIED",
-    "quarantine_reason": "реакция водителя сформулирована составителем и не подтверждена дословно в руководстве",
-    "option_assessments": [
-      "НЕВЕРНО: общая инструкция следовать указаниям — не значение знака покрытия (стр. 136).",
-      "ВЕРНО: «Pavement has been milled or grooved… Motorcyclists may experience reduced traction» (стр. 136).",
-      "НЕВЕРНО: люди на дороге — значение знака геодезической бригады (стр. 135).",
-      "НЕВЕРНО: маркеры объезда — значение знака (стр. 137)."
-    ],
-    "verification": "проверено по тексту руководства (дословно); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "temporary-works",
@@ -7463,7 +6293,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Не учитывать изменение сцепления на снятом верхнем слое покрытия."
   },
   {
     "id": "m1-225",
@@ -7482,7 +6313,6 @@ window.M1_QUESTIONS = [
     "v": 4,
     "signId": "tmp-milled-pavement",
     "status": "CORRECTED_AND_VERIFIED",
-    "verification": "исправлено и проверено по официальному источнику; варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "temporary-works",
@@ -7494,7 +6324,8 @@ window.M1_QUESTIONS = [
     "studyEligible": true,
     "needsReview": false,
     "verificationStatus": "CORRECTED_AND_VERIFIED",
-    "hideSignImage": true
+    "hideSignImage": true,
+    "misconception": "Не учитывать изменение сцепления на снятом верхнем слое покрытия."
   },
   {
     "id": "m1-226",
@@ -7513,14 +6344,6 @@ window.M1_QUESTIONS = [
     "v": 4,
     "signId": "tmp-follow-detour",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "НЕВЕРНО: значение другого знака — «Дорожные работы через 1 км» (стр. 135).",
-      "НЕВЕРНО: значение другого знака — «Впереди дорожные работы» (стр. 135).",
-      "ВЕРНО: значение/название знака «Следуйте по маркерам объезда» (стр. 137, сверено по тексту руководства).",
-      "НЕВЕРНО: значение другого знака — «Штрафы удвоены в зонах ремонта при присутствии рабочих» (стр. 137)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 137); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "temporary-works",
@@ -7531,7 +6354,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Принимать номер объезда за расстояние до поворота."
   },
   {
     "id": "m1-227",
@@ -7550,14 +6374,6 @@ window.M1_QUESTIONS = [
     "v": 5,
     "signId": "tmp-follow-detour",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "НЕВЕРНО: значение другого знака — «Впереди дорожные работы» (стр. 135).",
-      "НЕВЕРНО: значение другого знака — «Штрафы удвоены в зонах ремонта при присутствии рабочих» (стр. 137).",
-      "ВЕРНО: значение/название знака «Следуйте по маркерам объезда» (стр. 137, сверено по тексту руководства).",
-      "НЕВЕРНО: значение другого знака — «Дорожные работы через 1 км» (стр. 135)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 137); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "temporary-works",
@@ -7568,7 +6384,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Принимать номер объезда за расстояние до поворота."
   },
   {
     "id": "m1-228",
@@ -7587,14 +6404,6 @@ window.M1_QUESTIONS = [
     "v": 3,
     "signId": "tmp-follow-detour",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "НЕВЕРНО: значение другого знака — «Штрафы удвоены в зонах ремонта при присутствии рабочих» (стр. 137).",
-      "ВЕРНО: значение/название знака «Следуйте по маркерам объезда» (стр. 137, сверено по тексту руководства).",
-      "НЕВЕРНО: значение другого знака — «Впереди дорожные работы» (стр. 135).",
-      "НЕВЕРНО: значение другого знака — «Дорожные работы через 1 км» (стр. 135)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 137); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "temporary-works",
@@ -7606,7 +6415,8 @@ window.M1_QUESTIONS = [
     "studyEligible": true,
     "needsReview": false,
     "verificationStatus": "VERIFIED",
-    "hideSignImage": true
+    "hideSignImage": true,
+    "misconception": "Принимать номер объезда за расстояние до поворота."
   },
   {
     "id": "m1-229",
@@ -7625,14 +6435,6 @@ window.M1_QUESTIONS = [
     "v": 4,
     "signId": "tmp-fines-doubled-workers-present",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "НЕВЕРНО: значение другого знака — «Покрытие фрезеровано или прорезано» (стр. 136).",
-      "НЕВЕРНО: значение другого знака — «Дорожные работы через 1 км» (стр. 135).",
-      "НЕВЕРНО: значение другого знака — «Впереди регулировщик» (стр. 136).",
-      "ВЕРНО: значение/название знака «Штрафы удвоены в зонах ремонта при присутствии рабочих» (стр. 137, сверено по тексту руководства)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 137); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "temporary-works",
@@ -7643,7 +6445,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Упускать условие о присутствии рабочих на этом знаке."
   },
   {
     "id": "m1-230",
@@ -7662,14 +6465,6 @@ window.M1_QUESTIONS = [
     "v": 5,
     "signId": "tmp-fines-doubled-workers-present",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "НЕВЕРНО: значение другого знака — «Покрытие фрезеровано или прорезано» (стр. 136).",
-      "НЕВЕРНО: значение другого знака — «Дорожные работы через 1 км» (стр. 135).",
-      "ВЕРНО: значение/название знака «Штрафы удвоены в зонах ремонта при присутствии рабочих» (стр. 137, сверено по тексту руководства).",
-      "НЕВЕРНО: значение другого знака — «Впереди регулировщик» (стр. 136)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 137); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "temporary-works",
@@ -7680,7 +6475,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Упускать условие о присутствии рабочих на этом знаке."
   },
   {
     "id": "m1-231",
@@ -7699,7 +6495,6 @@ window.M1_QUESTIONS = [
     "v": 4,
     "signId": "tmp-fines-doubled-workers-present",
     "status": "CORRECTED_AND_VERIFIED",
-    "verification": "исправлено и проверено по официальному источнику; варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "temporary-works",
@@ -7711,7 +6506,8 @@ window.M1_QUESTIONS = [
     "studyEligible": true,
     "needsReview": false,
     "verificationStatus": "CORRECTED_AND_VERIFIED",
-    "hideSignImage": true
+    "hideSignImage": true,
+    "misconception": "Упускать условие о присутствии рабочих на этом знаке."
   },
   {
     "id": "m1-232",
@@ -7730,14 +6526,6 @@ window.M1_QUESTIONS = [
     "v": 4,
     "signId": "info-destinations-barrie-orillia-midland",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "НЕВЕРНО: значение другого знака — «Маршрут к аэропорту» (стр. 140).",
-      "ВЕРНО: значение/название знака «Указатели направлений к городам» (стр. 138, сверено по тексту руководства).",
-      "НЕВЕРНО: значение другого знака — «Указатели расстояний до городов» (стр. 138).",
-      "НЕВЕРНО: значение другого знака — «Тихоходное транспортное средство» (стр. 141)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 138); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "destinations",
@@ -7748,7 +6536,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Путать направление стрелки с местом назначения соседней строки."
   },
   {
     "id": "m1-233",
@@ -7767,14 +6556,6 @@ window.M1_QUESTIONS = [
     "v": 4,
     "signId": "info-destinations-barrie-orillia-midland",
     "status": "CORRECTED_AND_VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "НЕВЕРНО: значение другого знака — «Тихоходное транспортное средство» (стр. 141).",
-      "НЕВЕРНО: значение другого знака — «Указатели расстояний до городов» (стр. 138).",
-      "НЕВЕРНО: не совпадает со значением знака «Указатели направлений к городам» по руководству (стр. 138).",
-      "ВЕРНО: значение/название знака «Указатели направлений к городам» (стр. 138, сверено по тексту руководства)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 138); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "destinations",
@@ -7785,7 +6566,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "CORRECTED_AND_VERIFIED"
+    "verificationStatus": "CORRECTED_AND_VERIFIED",
+    "misconception": "Путать направление стрелки с местом назначения соседней строки."
   },
   {
     "id": "m1-234",
@@ -7804,14 +6586,6 @@ window.M1_QUESTIONS = [
     "v": 3,
     "signId": "info-destinations-barrie-orillia-midland",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "НЕВЕРНО: значение другого знака — «Тихоходное транспортное средство» (стр. 141).",
-      "НЕВЕРНО: значение другого знака — «Указатели расстояний до городов» (стр. 138).",
-      "НЕВЕРНО: значение другого знака — «Маршрут к аэропорту» (стр. 140).",
-      "ВЕРНО: значение/название знака «Указатели направлений к городам» (стр. 138, сверено по тексту руководства)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 138); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "destinations",
@@ -7823,7 +6597,8 @@ window.M1_QUESTIONS = [
     "studyEligible": true,
     "needsReview": false,
     "verificationStatus": "VERIFIED",
-    "hideSignImage": true
+    "hideSignImage": true,
+    "misconception": "Путать направление стрелки с местом назначения соседней строки."
   },
   {
     "id": "m1-235",
@@ -7842,14 +6617,6 @@ window.M1_QUESTIONS = [
     "v": 4,
     "signId": "info-distances-kitchener-london",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "НЕВЕРНО: значение другого знака — «Тихоходное транспортное средство» (стр. 141).",
-      "НЕВЕРНО: значение другого знака — «Маршрут к аэропорту» (стр. 140).",
-      "ВЕРНО: значение/название знака «Указатели расстояний до городов» (стр. 138, сверено по тексту руководства).",
-      "НЕВЕРНО: значение другого знака — «Указатели направлений к городам» (стр. 138)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 138); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "destinations",
@@ -7860,7 +6627,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Принимать расстояние до города за номер маршрута."
   },
   {
     "id": "m1-236",
@@ -7879,14 +6647,6 @@ window.M1_QUESTIONS = [
     "v": 4,
     "signId": "info-distances-kitchener-london",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "ВЕРНО: значение/название знака «Указатели расстояний до городов» (стр. 138, сверено по тексту руководства).",
-      "НЕВЕРНО: значение другого знака — «Указатели направлений к городам» (стр. 138).",
-      "НЕВЕРНО: не совпадает со значением знака «Указатели расстояний до городов» по руководству (стр. 138).",
-      "НЕВЕРНО: значение другого знака — «Тихоходное транспортное средство» (стр. 141)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 138); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "destinations",
@@ -7897,7 +6657,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Принимать расстояние до города за номер маршрута."
   },
   {
     "id": "m1-237",
@@ -7916,14 +6677,6 @@ window.M1_QUESTIONS = [
     "v": 3,
     "signId": "info-distances-kitchener-london",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "НЕВЕРНО: значение другого знака — «Тихоходное транспортное средство» (стр. 141).",
-      "ВЕРНО: значение/название знака «Указатели расстояний до городов» (стр. 138, сверено по тексту руководства).",
-      "НЕВЕРНО: значение другого знака — «Указатели направлений к городам» (стр. 138).",
-      "НЕВЕРНО: значение другого знака — «Маршрут к аэропорту» (стр. 140)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 138); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "destinations",
@@ -7935,7 +6688,8 @@ window.M1_QUESTIONS = [
     "studyEligible": true,
     "needsReview": false,
     "verificationStatus": "VERIFIED",
-    "hideSignImage": true
+    "hideSignImage": true,
+    "misconception": "Принимать расстояние до города за номер маршрута."
   },
   {
     "id": "m1-238",
@@ -7954,14 +6708,6 @@ window.M1_QUESTIONS = [
     "v": 4,
     "signId": "info-passenger-rail-station",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "НЕВЕРНО: значение другого знака — «Тихоходное транспортное средство» (стр. 141).",
-      "НЕВЕРНО: значение другого знака — «Указатели направлений к городам» (стр. 138).",
-      "ВЕРНО: значение/название знака «Маршрут к пассажирскому вокзалу» (стр. 140, сверено по тексту руководства).",
-      "НЕВЕРНО: значение другого знака — «Доступно для инвалидных колясок» (стр. 140)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 140); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "facilities-routes",
@@ -7972,7 +6718,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Путать станцию для пассажиров с железнодорожным переездом."
   },
   {
     "id": "m1-239",
@@ -7991,14 +6738,6 @@ window.M1_QUESTIONS = [
     "v": 4,
     "signId": "info-passenger-rail-station",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "НЕВЕРНО: значение другого знака — «Доступно для инвалидных колясок» (стр. 140).",
-      "НЕВЕРНО: значение другого знака — «Указатели направлений к городам» (стр. 138).",
-      "НЕВЕРНО: значение другого знака — «Тихоходное транспортное средство» (стр. 141).",
-      "ВЕРНО: значение/название знака «Маршрут к пассажирскому вокзалу» (стр. 140, сверено по тексту руководства)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 140); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "facilities-routes",
@@ -8009,7 +6748,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Путать станцию для пассажиров с железнодорожным переездом."
   },
   {
     "id": "m1-240",
@@ -8028,14 +6768,6 @@ window.M1_QUESTIONS = [
     "v": 3,
     "signId": "info-passenger-rail-station",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "НЕВЕРНО: значение другого знака — «Доступно для инвалидных колясок» (стр. 140).",
-      "НЕВЕРНО: значение другого знака — «Указатели направлений к городам» (стр. 138).",
-      "ВЕРНО: значение/название знака «Маршрут к пассажирскому вокзалу» (стр. 140, сверено по тексту руководства).",
-      "НЕВЕРНО: значение другого знака — «Тихоходное транспортное средство» (стр. 141)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 140); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "facilities-routes",
@@ -8047,7 +6779,8 @@ window.M1_QUESTIONS = [
     "studyEligible": true,
     "needsReview": false,
     "verificationStatus": "VERIFIED",
-    "hideSignImage": true
+    "hideSignImage": true,
+    "misconception": "Путать станцию для пассажиров с железнодорожным переездом."
   },
   {
     "id": "m1-241",
@@ -8066,14 +6799,6 @@ window.M1_QUESTIONS = [
     "v": 4,
     "signId": "info-airport",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "НЕВЕРНО: значение другого знака — «Маршрут к пассажирскому вокзалу» (стр. 140).",
-      "НЕВЕРНО: значение другого знака — «Доступно для инвалидных колясок» (стр. 140).",
-      "ВЕРНО: значение/название знака «Маршрут к аэропорту» (стр. 140, сверено по тексту руководства).",
-      "НЕВЕРНО: значение другого знака — «Указатели расстояний до городов» (стр. 138)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 140); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "facilities-routes",
@@ -8084,7 +6809,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Принимать указатель аэропорта за предупреждение о низколетящих самолётах."
   },
   {
     "id": "m1-242",
@@ -8103,14 +6829,6 @@ window.M1_QUESTIONS = [
     "v": 4,
     "signId": "info-airport",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "НЕВЕРНО: значение другого знака — «Доступно для инвалидных колясок» (стр. 140).",
-      "ВЕРНО: значение/название знака «Маршрут к аэропорту» (стр. 140, сверено по тексту руководства).",
-      "НЕВЕРНО: значение другого знака — «Указатели расстояний до городов» (стр. 138).",
-      "НЕВЕРНО: значение другого знака — «Стоп» (стр. 118)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 140); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "facilities-routes",
@@ -8121,7 +6839,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Принимать указатель аэропорта за предупреждение о низколетящих самолётах."
   },
   {
     "id": "m1-243",
@@ -8140,14 +6859,6 @@ window.M1_QUESTIONS = [
     "v": 3,
     "signId": "info-airport",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "ВЕРНО: значение/название знака «Маршрут к аэропорту» (стр. 140, сверено по тексту руководства).",
-      "НЕВЕРНО: значение другого знака — «Указатели расстояний до городов» (стр. 138).",
-      "НЕВЕРНО: значение другого знака — «Маршрут к пассажирскому вокзалу» (стр. 140).",
-      "НЕВЕРНО: значение другого знака — «Доступно для инвалидных колясок» (стр. 140)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 140); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "facilities-routes",
@@ -8159,7 +6870,8 @@ window.M1_QUESTIONS = [
     "studyEligible": true,
     "needsReview": false,
     "verificationStatus": "VERIFIED",
-    "hideSignImage": true
+    "hideSignImage": true,
+    "misconception": "Принимать указатель аэропорта за предупреждение о низколетящих самолётах."
   },
   {
     "id": "m1-244",
@@ -8178,14 +6890,6 @@ window.M1_QUESTIONS = [
     "v": 4,
     "signId": "info-wheelchair-accessible",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "НЕВЕРНО: значение другого знака — «Маршрут к аэропорту» (стр. 140).",
-      "НЕВЕРНО: значение другого знака — «Маршрут к пассажирскому вокзалу» (стр. 140).",
-      "НЕВЕРНО: значение другого знака — «Указатели направлений к городам» (стр. 138).",
-      "ВЕРНО: значение/название знака «Доступно для инвалидных колясок» (стр. 140, сверено по тексту руководства)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 140); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "facilities-routes",
@@ -8196,7 +6900,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Считать символ доступности разрешением парковаться без требуемого разрешения."
   },
   {
     "id": "m1-245",
@@ -8215,14 +6920,6 @@ window.M1_QUESTIONS = [
     "v": 4,
     "signId": "info-wheelchair-accessible",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "НЕВЕРНО: значение другого знака — «Указатели направлений к городам» (стр. 138).",
-      "ВЕРНО: значение/название знака «Доступно для инвалидных колясок» (стр. 140, сверено по тексту руководства).",
-      "НЕВЕРНО: не совпадает со значением знака «Доступно для инвалидных колясок» по руководству (стр. 140).",
-      "НЕВЕРНО: значение другого знака — «Стоп» (стр. 118)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 140); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "facilities-routes",
@@ -8233,7 +6930,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Считать символ доступности разрешением парковаться без требуемого разрешения."
   },
   {
     "id": "m1-246",
@@ -8252,14 +6950,6 @@ window.M1_QUESTIONS = [
     "v": 3,
     "signId": "info-wheelchair-accessible",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "НЕВЕРНО: значение другого знака — «Маршрут к аэропорту» (стр. 140).",
-      "НЕВЕРНО: значение другого знака — «Указатели направлений к городам» (стр. 138).",
-      "ВЕРНО: значение/название знака «Доступно для инвалидных колясок» (стр. 140, сверено по тексту руководства).",
-      "НЕВЕРНО: значение другого знака — «Маршрут к пассажирскому вокзалу» (стр. 140)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 140); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "facilities-routes",
@@ -8271,7 +6961,8 @@ window.M1_QUESTIONS = [
     "studyEligible": true,
     "needsReview": false,
     "verificationStatus": "VERIFIED",
-    "hideSignImage": true
+    "hideSignImage": true,
+    "misconception": "Считать символ доступности разрешением парковаться без требуемого разрешения."
   },
   {
     "id": "m1-247",
@@ -8290,14 +6981,6 @@ window.M1_QUESTIONS = [
     "v": 4,
     "signId": "info-slow-moving-vehicle",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "НЕВЕРНО: значение другого знака — «Маршрут к пассажирскому вокзалу» (стр. 140).",
-      "ВЕРНО: значение/название знака «Тихоходное транспортное средство» (стр. 141, сверено по тексту руководства).",
-      "НЕВЕРНО: значение другого знака — «Указатели направлений к городам» (стр. 138).",
-      "НЕВЕРНО: значение другого знака — «Доступно для инвалидных колясок» (стр. 140)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 141); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "slow-vehicle",
@@ -8308,7 +6991,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Принимать отражатель на тихоходном транспорте за дорожный знак уступки."
   },
   {
     "id": "m1-248",
@@ -8327,13 +7011,6 @@ window.M1_QUESTIONS = [
     "v": 4,
     "signId": "info-slow-moving-vehicle",
     "status": "CORRECTED_AND_VERIFIED",
-    "option_assessments": [
-      "ВЕРНО: «alerts other drivers that the vehicle ahead will be travelling at 40 km/h or less» (стр. 141).",
-      "НЕВЕРНО: значение информационного знака доступности (стр. 140).",
-      "НЕВЕРНО: значение знака маршрута (стр. 140).",
-      "НЕВЕРНО: значение указателя направлений (стр. 138)."
-    ],
-    "verification": "переписано по тексту руководства (значение знака дословно); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "slow-vehicle",
@@ -8344,7 +7021,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "CORRECTED_AND_VERIFIED"
+    "verificationStatus": "CORRECTED_AND_VERIFIED",
+    "misconception": "Принимать отражатель на тихоходном транспорте за дорожный знак уступки."
   },
   {
     "id": "m1-249",
@@ -8363,14 +7041,6 @@ window.M1_QUESTIONS = [
     "v": 3,
     "signId": "info-slow-moving-vehicle",
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "option_assessments": [
-      "НЕВЕРНО: значение другого знака — «Указатели направлений к городам» (стр. 138).",
-      "НЕВЕРНО: значение другого знака — «Маршрут к пассажирскому вокзалу» (стр. 140).",
-      "НЕВЕРНО: значение другого знака — «Доступно для инвалидных колясок» (стр. 140).",
-      "ВЕРНО: значение/название знака «Тихоходное транспортное средство» (стр. 141, сверено по тексту руководства)."
-    ],
-    "verification": "проверено: значение знака сверено с текстом руководства (стр. 141); варианты оценены",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "slow-vehicle",
@@ -8382,7 +7052,8 @@ window.M1_QUESTIONS = [
     "studyEligible": true,
     "needsReview": false,
     "verificationStatus": "VERIFIED",
-    "hideSignImage": true
+    "hideSignImage": true,
+    "misconception": "Принимать отражатель на тихоходном транспорте за дорожный знак уступки."
   },
   {
     "id": "m1-255",
@@ -8400,7 +7071,6 @@ window.M1_QUESTIONS = [
     "source": "MTO Motorcycle Handbook, стр. 16 · Ontario Reg. 610, s. 6 — https://www.ontario.ca/laws/regulation/900610",
     "v": 7,
     "status": "VERIFIED",
-    "verification": "проверено по тексту PDF/официальной странице (см. source); все варианты оценены",
     "examSection": "motorcycle",
     "topicL1": "gear",
     "topicL2": "approved-helmet-required",
@@ -8412,7 +7082,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Считать любой спортивный шлем подходящим для езды на мотоцикле."
   },
   {
     "id": "m1-257",
@@ -8430,14 +7101,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook, стр. 17 («Wear protective clothing»)",
     "v": 3,
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "verification": "проверено по тексту руководства: Motorcycle Handbook, стр. 17 («Wear protective clothing»)",
-    "option_assessments": [
-      "НЕВЕРНО: сандалии не защищают ноги (стр. 17).",
-      "НЕВЕРНО: босые ноги не защищены (стр. 17).",
-      "НЕВЕРНО: шлёпанцы не защищают (стр. 17).",
-      "ВЕРНО: прочные ботинки, закрывающие щиколотки (стр. 17)."
-    ],
     "examSection": "motorcycle",
     "topicL1": "gear",
     "topicL2": "footwear",
@@ -8449,7 +7112,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Выбирать экипировку только по удобству в хорошую погоду."
   },
   {
     "id": "m1-258",
@@ -8467,14 +7131,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook, стр. 17 («Layer your clothes»)",
     "v": 3,
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "verification": "проверено по тексту руководства: Motorcycle Handbook, стр. 17 («Layer your clothes»)",
-    "option_assessments": [
-      "НЕВЕРНО: свисающий шарф опасен у колеса (стр. 17).",
-      "НЕВЕРНО: ограничивающая одежда не рекомендуется (стр. 17).",
-      "ВЕРНО: слои одежды для тепла и защиты (стр. 17).",
-      "НЕВЕРНО: тонкая футболка не защищает (стр. 17)."
-    ],
     "examSection": "motorcycle",
     "topicL1": "gear",
     "topicL2": "layered-clothing",
@@ -8486,7 +7142,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Выбирать экипировку только по удобству в хорошую погоду."
   },
   {
     "id": "m1-261",
@@ -8504,14 +7161,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook, стр. 28 («Tires»)",
     "v": 3,
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "verification": "проверено по тексту руководства: Motorcycle Handbook, стр. 28 («Tires»)",
-    "option_assessments": [
-      "ВЕРНО: давление влияет на сцепление и безопасность (стр. 28).",
-      "НЕВЕРНО: цвет выхлопа не связан с давлением в шинах (стр. 28).",
-      "НЕВЕРНО: давление не заменяет проверку тормозов (стр. 28–29).",
-      "НЕВЕРНО: давление влияет не только на сигнал (стр. 28)."
-    ],
     "examSection": "motorcycle",
     "topicL1": "inspection",
     "topicL2": "tyre-pressure-purpose",
@@ -8523,7 +7172,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Определять давление в шинах на глаз или только по глубине протектора."
   },
   {
     "id": "m1-263",
@@ -8541,14 +7191,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook, стр. 20 (тормозные огни как сигнал другим)",
     "v": 3,
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "verification": "проверено по тексту руководства: Motorcycle Handbook, стр. 20 (тормозные огни как сигнал другим)",
-    "option_assessments": [
-      "НЕВЕРНО: указатели поворота — другие огни (стр. 20).",
-      "ВЕРНО: тормозные огни сигнализируют другим о торможении (стр. 20).",
-      "НЕВЕРНО: сцепление шин не связано со стоп-сигналом (стр. 20).",
-      "НЕВЕРНО: дальний свет — другой элемент (стр. 30)."
-    ],
     "examSection": "motorcycle",
     "topicL1": "braking",
     "topicL2": "brake-light-signal",
@@ -8560,7 +7202,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Ожидать, что при одном только закрытии газа водители сзади обязательно увидят стоп-сигнал."
   },
   {
     "id": "m1-265",
@@ -8578,14 +7221,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook, стр. 21 («Clutch lever»)",
     "v": 3,
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "verification": "проверено по тексту руководства: Motorcycle Handbook, стр. 21 («Clutch lever»)",
-    "option_assessments": [
-      "НЕВЕРНО: рычаг сцепления не на заднем крыле (стр. 21).",
-      "НЕВЕРНО: спидометр не связан с сцеплением (стр. 21).",
-      "НЕВЕРНО: правая педаль — ножной тормоз (стр. 20).",
-      "ВЕРНО: рычаг сцепления — на левой рукоятке (стр. 21)."
-    ],
     "examSection": "motorcycle",
     "topicL1": "controls",
     "topicL2": "clutch-left-lever",
@@ -8597,7 +7232,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Искать органы управления взглядом на ходу."
   },
   {
     "id": "m1-266",
@@ -8615,14 +7251,6 @@ window.M1_QUESTIONS = [
     "source": "MTO Motorcycle Handbook, стр. 21 («Shift lever»), стр. 33",
     "v": 3,
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "verification": "проверено по тексту руководства: Motorcycle Handbook, стр. 33 («Shift lever with your toe»)",
-    "option_assessments": [
-      "НЕВЕРНО: звуковой сигнал не переключает передачи (стр. 19).",
-      "ВЕРНО: рычаг переключения — носком левой ноги (стр. 33).",
-      "НЕВЕРНО: правое зеркало не переключает передачи (стр. 19).",
-      "НЕВЕРНО: передний тормоз не переключает передачи (стр. 20)."
-    ],
     "examSection": "motorcycle",
     "topicL1": "controls",
     "topicL2": "shift-left-foot",
@@ -8634,7 +7262,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Искать органы управления взглядом на ходу."
   },
   {
     "id": "m1-267",
@@ -8652,14 +7281,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook, стр. 20 («Rear brake lever»)",
     "v": 3,
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "verification": "проверено по тексту руководства: Motorcycle Handbook, стр. 20 («Rear brake lever»)",
-    "option_assessments": [
-      "НЕВЕРНО: стартер не тормозит (стр. 19–20).",
-      "ВЕРНО: задний тормоз — педаль у правой ноги (стр. 20).",
-      "НЕВЕРНО: сцепление — левая рукоятка (стр. 21).",
-      "НЕВЕРНО: левый поворотник не тормозит (стр. 19)."
-    ],
     "examSection": "motorcycle",
     "topicL1": "controls",
     "topicL2": "rear-brake-right-foot",
@@ -8671,7 +7292,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Путать рычаг переднего тормоза с педалью заднего."
   },
   {
     "id": "m1-268",
@@ -8689,14 +7311,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook, стр. 91 и 97 («Cancel signal»)",
     "v": 3,
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "verification": "проверено по тексту руководства: Motorcycle Handbook, стр. 91 и 97 («Cancel signal»)",
-    "option_assessments": [
-      "НЕВЕРНО: нажимать сцепление не предписано (стр. 91).",
-      "НЕВЕРНО: фара не связана с поворотником (стр. 91).",
-      "ВЕРНО: убедиться, что указатель выключился (стр. 91, 97, 99).",
-      "НЕВЕРНО: оставлять мигать до конца поездки опасно (стр. 91, 97)."
-    ],
     "examSection": "rules",
     "topicL1": "rules",
     "topicL2": "turn-signal",
@@ -8708,7 +7322,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Думать, что включённый указатель поворота сам по себе даёт преимущество."
   },
   {
     "id": "m1-270",
@@ -8726,26 +7341,19 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook, стр. 64 («It takes a lot longer to stop on slippery surfaces»)",
     "v": 3,
     "status": "CORRECTED_AND_VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "verification": "исправлено и проверено по тексту руководства: Motorcycle Handbook, стр. 64 («It takes a lot longer to stop on slippery surfaces»)",
-    "option_assessments": [
-      "ВЕРНО: значительно увеличивается (стр. 64).",
-      "НЕВЕРНО: тормозной путь не сокращается вдвое (стр. 64).",
-      "НЕВЕРНО: ABS не делает тормозной путь нулевым (стр. 72).",
-      "НЕВЕРНО: не меняется — неверно (стр. 64)."
-    ],
     "examSection": "motorcycle",
     "topicL1": "braking",
     "topicL2": "wet-distance-longer",
     "topicL3": "",
-    "conceptId": "braking.wet-distance-longer",
+    "conceptId": "braking.rain-less-effective",
     "signId": "",
     "signFamily": "",
     "licensingTag": false,
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "CORRECTED_AND_VERIFIED"
+    "verificationStatus": "CORRECTED_AND_VERIFIED",
+    "misconception": "Оставлять на мокром покрытии такую же дистанцию, как на сухом."
   },
   {
     "id": "m1-271",
@@ -8763,14 +7371,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook, стр. 72",
     "v": 4,
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "verification": "проверено по тексту руководства: Motorcycle Handbook, стр. 35 и 72 («Emergency braking»)",
-    "option_assessments": [
-      "НЕВЕРНО: отпускать руль опасно (стр. 72).",
-      "ВЕРНО: оба тормоза, плавно и контролируемо, без чрезмерного нажатия (стр. 35, 72).",
-      "НЕВЕРНО: резкий поворот руля при торможении опасен (стр. 34, 72).",
-      "НЕВЕРНО: закрывать глаза недопустимо (стр. 38)."
-    ],
     "examSection": "motorcycle",
     "topicL1": "braking",
     "topicL2": "use-both-brakes",
@@ -8782,7 +7382,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Отказываться от переднего тормоза при экстренной остановке на прямой."
   },
   {
     "id": "m1-272",
@@ -8800,26 +7401,19 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook, стр. 72 (ABS)",
     "v": 3,
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "verification": "проверено по тексту руководства: Motorcycle Handbook, стр. 72 (ABS)",
-    "option_assessments": [
-      "НЕВЕРНО: ABS не система рулевого управления (стр. 72).",
-      "НЕВЕРНО: ABS не шлем (стр. 72).",
-      "ВЕРНО: ABS помогает предотвратить блокировку колёс (стр. 72).",
-      "НЕВЕРНО: ABS не увеличивает мощность (стр. 72)."
-    ],
     "examSection": "motorcycle",
     "topicL1": "abs",
     "topicL2": "reduce-pressure-locked",
     "topicL3": "",
-    "conceptId": "abs.reduce-pressure-locked",
+    "conceptId": "abs.no-shorter-distance",
     "signId": "",
     "signFamily": "",
     "licensingTag": false,
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Ожидать, что ABS при любых условиях обеспечит более короткий тормозной путь."
   },
   {
     "id": "m1-276",
@@ -8837,14 +7431,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook, стр. 34–35, 73",
     "v": 4,
     "status": "CORRECTED_AND_VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "verification": "исправлено и проверено по тексту руководства: Motorcycle Handbook, стр. 34 («look well ahead») и стр. 103 («curve is tighter than you expected»)",
-    "option_assessments": [
-      "ВЕРНО: снизить скорость и смотреть вперёд по траектории поворота (стр. 34, 103).",
-      "НЕВЕРНО: резкое торможение переднем тормозом в повороте избегают (стр. 34).",
-      "НЕВЕРНО: терять обзор опасно (стр. 34).",
-      "НЕВЕРНО: резкий выход на встречную полосу опасен (стр. 103)."
-    ],
     "examSection": "motorcycle",
     "topicL1": "cornering",
     "topicL2": "tighter-than-expected",
@@ -8856,7 +7442,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "CORRECTED_AND_VERIFIED"
+    "verificationStatus": "CORRECTED_AND_VERIFIED",
+    "misconception": "Откладывать выбор скорости и передачи до середины поворота."
   },
   {
     "id": "m1-279",
@@ -8874,26 +7461,19 @@ window.M1_QUESTIONS = [
     "source": "MTO Motorcycle Handbook, стр. 40, 42, 47, 49",
     "v": 3,
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "verification": "проверено по тексту руководства: Motorcycle Handbook, стр. 49 («you may not see … in these blind spots»)",
-    "option_assessments": [
-      "ВЕРНО: водитель может не заметить мотоцикл (стр. 49).",
-      "НЕВЕРНО: в слепой зоне нет лучшего сцепления (стр. 49).",
-      "НЕВЕРНО: знаков там нет не обосновано (стр. 49).",
-      "НЕВЕРНО: обгон без сигнала запрещён (стр. 40, 73)."
-    ],
     "examSection": "motorcycle",
     "topicL1": "position",
     "topicL2": "avoid-blind-spot",
     "topicL3": "",
-    "conceptId": "position.avoid-blind-spot",
+    "conceptId": "large.blind-spot-no-view",
     "signId": "",
     "signFamily": "",
     "licensingTag": false,
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Считать, что водитель соседней машины всегда видит мотоцикл в зеркалах."
   },
   {
     "id": "m1-280",
@@ -8911,14 +7491,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook, стр. 59 («block your view more than other vehicles»)",
     "v": 3,
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "verification": "проверено по тексту руководства: Motorcycle Handbook, стр. 59 («block your view more than other vehicles»)",
-    "option_assessments": [
-      "ВЕРНО: большая машина закрывает обзор (стр. 59).",
-      "НЕВЕРНО: воздушные потоки есть (стр. 59).",
-      "НЕВЕРНО: тормозной путь не нулевой (стр. 46).",
-      "НЕВЕРНО: грузовик не гарантирует сухую дорогу (стр. 59)."
-    ],
     "examSection": "motorcycle",
     "topicL1": "distance",
     "topicL2": "tailgating-large-vehicle",
@@ -8930,7 +7502,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Подъезжать вплотную к грузовику, теряя обзор и запас времени."
   },
   {
     "id": "m1-282",
@@ -8948,19 +7521,11 @@ window.M1_QUESTIONS = [
     "source": "MTO Motorcycle Handbook, стр. 61 («Gravel roads»), стр. 64",
     "v": 3,
     "status": "CORRECTED_AND_VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "verification": "проверено по тексту руководства: Motorcycle Handbook, стр. 61 (slow down; smooth on gravel)",
-    "option_assessments": [
-      "НЕВЕРНО: резкое торможение передним опасно (стр. 61).",
-      "НЕВЕРНО: резкий разгон опасен (стр. 61).",
-      "ВЕРНО: снизить скорость и действовать плавно (стр. 61).",
-      "НЕВЕРНО: сильный наклон опасен (стр. 61)."
-    ],
     "examSection": "motorcycle",
     "topicL1": "surface",
     "topicL2": "gravel-slow-smooth",
     "topicL3": "",
-    "conceptId": "surface.gravel-slow-smooth",
+    "conceptId": "surface.gravel-tire-tracks",
     "signId": "",
     "signFamily": "",
     "licensingTag": false,
@@ -8968,7 +7533,7 @@ window.M1_QUESTIONS = [
     "studyEligible": true,
     "needsReview": false,
     "verificationStatus": "CORRECTED_AND_VERIFIED",
-    "misconception": "Ехать по рыхлому гравию у края дороги или резко тормозить передним колесом — это легко приводит к сносу."
+    "misconception": "Выбирать рыхлый гравий у края дороги вместо уже накатанных следов."
   },
   {
     "id": "m1-283",
@@ -8986,14 +7551,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook, стр. 64 («wet metal or leaves», масло в центре полосы)",
     "v": 3,
     "status": "CORRECTED_AND_VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "verification": "исправлено и проверено по тексту руководства: Motorcycle Handbook, стр. 64 («wet metal or leaves», масло в центре полосы)",
-    "option_assessments": [
-      "НЕВЕРНО: уличные фонари не являются опасностью покрытия (стр. 64).",
-      "НЕВЕРНО: сухой асфальт не опасен (стр. 64).",
-      "ВЕРНО: масло, мокрый металл и мокрые листья (стр. 64).",
-      "НЕВЕРНО: дорожные указатели не являются опасностью покрытия (стр. 64)."
-    ],
     "examSection": "motorcycle",
     "topicL1": "surface",
     "topicL2": "wet-hazards-list",
@@ -9005,7 +7562,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "CORRECTED_AND_VERIFIED"
+    "verificationStatus": "CORRECTED_AND_VERIFIED",
+    "misconception": "Считать, что все мокрые участки обеспечивают одинаковое сцепление."
   },
   {
     "id": "m1-286",
@@ -9023,14 +7581,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook, стр. 39 и 64 (wet leaves)",
     "v": 3,
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "verification": "проверено по тексту руководства: Motorcycle Handbook, стр. 39 и 64 (wet leaves)",
-    "option_assessments": [
-      "НЕВЕРНО: листья не улучшают видимость (стр. 39).",
-      "НЕВЕРНО: листья не гарантируют сухой асфальт (стр. 64).",
-      "НЕВЕРНО: листья снижают сцепление (стр. 64).",
-      "ВЕРНО: влажные листья могут быть очень скользкими (стр. 39, 64)."
-    ],
     "examSection": "motorcycle",
     "topicL1": "surface",
     "topicL2": "wet-hazards-list",
@@ -9042,7 +7592,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Считать, что все мокрые участки обеспечивают одинаковое сцепление."
   },
   {
     "id": "m1-287",
@@ -9060,14 +7611,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook, стр. 46 («time to react… room»)",
     "v": 3,
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "verification": "проверено по тексту руководства: Motorcycle Handbook, стр. 46 («time to react… room»)",
-    "option_assessments": [
-      "НЕВЕРНО: скорость выше потока не предписана (стр. 46).",
-      "НЕВЕРНО: запас не для обгонов (стр. 46).",
-      "НЕВЕРНО: зеркала нужны (стр. 46).",
-      "ВЕРНО: время и место для реакции (стр. 46)."
-    ],
     "examSection": "motorcycle",
     "topicL1": "distance",
     "topicL2": "space-cushion-purpose",
@@ -9079,7 +7622,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Следить только за дистанцией впереди и забывать о боковом интервале."
   },
   {
     "id": "m1-288",
@@ -9097,14 +7641,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook, стр. 40 («mirrors do not give the whole traffic picture»)",
     "v": 3,
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "verification": "проверено по тексту руководства: Motorcycle Handbook, стр. 40 («mirrors do not give the whole traffic picture»)",
-    "option_assessments": [
-      "НЕВЕРНО: поворот головы не заменяет сигнал (стр. 40).",
-      "НЕВЕРНО: скорость не увеличивается (стр. 40).",
-      "НЕВЕРНО: зеркала не запрещены (стр. 29, 40).",
-      "ВЕРНО: зеркала не показывают всё пространство рядом (стр. 40)."
-    ],
     "examSection": "motorcycle",
     "topicL1": "rules",
     "topicL2": "lane-change",
@@ -9116,7 +7652,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Ограничиваться зеркалами и пропускать проверку через плечо."
   },
   {
     "id": "m1-289",
@@ -9134,14 +7671,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook, стр. 34 («signal well in advance»)",
     "v": 3,
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "verification": "проверено по тексту руководства: Motorcycle Handbook, стр. 34 («signal well in advance»)",
-    "option_assessments": [
-      "НЕВЕРНО: сигнал не только для мотоцикла сзади (стр. 34).",
-      "ВЕРНО: заранее перед поворотом или перестроением (стр. 34).",
-      "НЕВЕРНО: после манёвра поздно (стр. 34).",
-      "НЕВЕРНО: на парковке не предписано (стр. 34)."
-    ],
     "examSection": "rules",
     "topicL1": "rules",
     "topicL2": "turn-signal",
@@ -9153,7 +7682,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Думать, что включённый указатель поворота сам по себе даёт преимущество."
   },
   {
     "id": "m1-290",
@@ -9171,14 +7701,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook, стр. 38 и 59 (закрытый обзор; увеличить запас)",
     "v": 3,
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "verification": "проверено по тексту руководства: Motorcycle Handbook, стр. 38 и 59 (закрытый обзор; увеличить запас)",
-    "option_assessments": [
-      "НЕВЕРНО: подъезжать близко опасно (стр. 59).",
-      "ВЕРНО: увеличить запас и быть готовым к неожиданностям (стр. 38, 59).",
-      "НЕВЕРНО: встречная полоса без проверки опасна (стр. 38).",
-      "НЕВЕРНО: нельзя не смотреть по сторонам (стр. 38)."
-    ],
     "examSection": "motorcycle",
     "topicL1": "hazard",
     "topicL2": "obscured-view-intersection",
@@ -9190,7 +7712,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Предполагать, что за закрывающей обзор машиной никого нет."
   },
   {
     "id": "m1-294",
@@ -9208,14 +7731,6 @@ window.M1_QUESTIONS = [
     "source": "Driver’s Handbook, стр. 143",
     "v": 4,
     "status": "CORRECTED_AND_VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "verification": "проверено по тексту руководства: Driver’s Handbook, стр. 143 («A red light means you must stop… at the stop line»)",
-    "option_assessments": [
-      "НЕВЕРНО: поворот налево на красный сам по себе не разрешён (стр. 143).",
-      "НЕВЕРНО: пропуск только грузовиков не предписан (стр. 143).",
-      "ВЕРНО: полностью остановиться у стоп-линии (стр. 143).",
-      "НЕВЕРНО: ускорение на красный опасно (стр. 143)."
-    ],
     "examSection": "rules",
     "topicL1": "rules",
     "topicL2": "traffic-lights",
@@ -9227,7 +7742,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "CORRECTED_AND_VERIFIED"
+    "verificationStatus": "CORRECTED_AND_VERIFIED",
+    "misconception": "Заменять полную остановку медленным движением накатом."
   },
   {
     "id": "m1-295",
@@ -9245,14 +7761,6 @@ window.M1_QUESTIONS = [
     "source": "Driver’s Handbook, стр. 147 («must come to a complete stop at a flashing red light»)",
     "v": 3,
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "verification": "проверено по тексту руководства: Driver’s Handbook, стр. 147 («must come to a complete stop at a flashing red light»)",
-    "option_assessments": [
-      "НЕВЕРНО: движение без снижения скорости не разрешено (стр. 147).",
-      "ВЕРНО: полная остановка, затем движение, когда безопасно (стр. 147).",
-      "НЕВЕРНО: приоритета без проверки нет (стр. 147).",
-      "НЕВЕРНО: запрет навсегда не указан (стр. 147)."
-    ],
     "examSection": "rules",
     "topicL1": "rules",
     "topicL2": "traffic-lights",
@@ -9264,7 +7772,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Считать действия на мигающий жёлтый и мигающий красный одинаковыми."
   },
   {
     "id": "m1-296",
@@ -9282,14 +7791,6 @@ window.M1_QUESTIONS = [
     "source": "Driver’s Handbook, стр. 147 («flashing yellow… drive with caution»)",
     "v": 3,
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "verification": "проверено по тексту руководства: Driver’s Handbook, стр. 147 («flashing yellow… drive with caution»)",
-    "option_assessments": [
-      "НЕВЕРНО: задний ход на сигнале не предписан (стр. 147).",
-      "НЕВЕРНО: ускорение не предписано (стр. 147).",
-      "ВЕРНО: двигаться осторожно (стр. 147).",
-      "НЕВЕРНО: остановка на 10 минут не предписана (стр. 147)."
-    ],
     "examSection": "rules",
     "topicL1": "rules",
     "topicL2": "traffic-lights",
@@ -9301,7 +7802,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Считать действия на мигающий жёлтый и мигающий красный одинаковыми."
   },
   {
     "id": "m1-297",
@@ -9319,14 +7821,6 @@ window.M1_QUESTIONS = [
     "source": "Driver’s Handbook, стр. 73 (шаги перестроения: зеркала, слепая зона, сигнал)",
     "v": 3,
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "verification": "проверено по тексту руководства: Driver’s Handbook, стр. 73 (шаги перестроения: зеркала, слепая зона, сигнал)",
-    "option_assessments": [
-      "НЕВЕРНО: одного сигнала недостаточно (стр. 73).",
-      "НЕВЕРНО: спидометра недостаточно (стр. 73).",
-      "ВЕРНО: зеркала и слепая зона, сигнал, безопасность (стр. 73).",
-      "НЕВЕРНО: ускорение без проверки опасно (стр. 73)."
-    ],
     "examSection": "rules",
     "topicL1": "rules",
     "topicL2": "lane-change",
@@ -9338,7 +7832,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Ограничиваться зеркалами и пропускать проверку через плечо."
   },
   {
     "id": "m1-298",
@@ -9356,14 +7851,6 @@ window.M1_QUESTIONS = [
     "source": "Driver’s Handbook, стр. 118 (знак STOP — полная остановка)",
     "v": 3,
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "verification": "проверено по тексту руководства: Driver’s Handbook, стр. 118 (знак STOP — полная остановка)",
-    "option_assessments": [
-      "ВЕРНО: полностью остановиться в установленном месте (стр. 118).",
-      "НЕВЕРНО: ускорение у знака STOP недопустимо (стр. 118).",
-      "НЕВЕРНО: лёгкое замедление недостаточно (стр. 118).",
-      "НЕВЕРНО: остановка только при пешеходах не предписана (стр. 118)."
-    ],
     "examSection": "rules",
     "topicL1": "rules",
     "topicL2": "stop-sign",
@@ -9375,7 +7862,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Заменять полную остановку медленным движением накатом."
   },
   {
     "id": "m1-299",
@@ -9389,18 +7877,10 @@ window.M1_QUESTIONS = [
       "Продолжить без изменений"
     ],
     "correct": 1,
-    "explanation": "Подайте сигнал, безопасно сместитесь как можно ближе к правому краю и плавно остановитесь (на односторонней дороге с несколькими полосами допустим ближайший край). Если уже в перекрёстке и собирались повернуть, безопасно освободите его, проехав прямо, и остановитесь справа. Дождитесь проезда всех экстренных машин, проверьте путь и подайте сигнал перед возвращением.",
+    "explanation": "Подайте сигнал, безопасно сместитесь как можно ближе к правому краю и плавно остановитесь (на односторонней дороге с несколькими полосами допустим ближайший край). Если уже на перекрёстке и собирались повернуть, безопасно освободите его, проехав прямо, и остановитесь справа. Дождитесь проезда всех экстренных машин, проверьте путь и подайте сигнал перед возвращением.",
     "source": "Driver’s Handbook, стр. 97–99; https://www.ontario.ca/page/driving-near-emergency-vehicles-tow-trucks-and-work-vehicles",
     "v": 4,
     "status": "VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "verification": "проверено по тексту руководства: Driver’s Handbook, стр. 68–69 («Pull over for emergency vehicles»)",
-    "option_assessments": [
-      "НЕВЕРНО: ехать вплотную опасно (стр. 68–69).",
-      "ВЕРНО: безопасно уступить дорогу и остановиться (стр. 68–69).",
-      "НЕВЕРНО: ускорение перед машиной скорой опасно (стр. 68–69).",
-      "НЕВЕРНО: продолжать без изменений нельзя (стр. 68–69)."
-    ],
     "examSection": "rules",
     "topicL1": "rules",
     "topicL2": "emergency",
@@ -9412,7 +7892,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Путать приближающуюся машину экстренной службы со стоящей на обочине."
   },
   {
     "id": "m1-300",
@@ -9430,14 +7911,6 @@ window.M1_QUESTIONS = [
     "source": "MTO Driver’s Handbook, стр. 41–42, 55; HTA s. 140(1)",
     "v": 4,
     "status": "CORRECTED_AND_VERIFIED",
-    "quarantine_reason": "не проверены все четыре варианта по официальному источнику в этом проходе",
-    "verification": "проверено по тексту руководства: Driver’s Handbook, стр. 41 («must stop and yield… at pedestrian crossovers»)",
-    "option_assessments": [
-      "НЕВЕРНО: объезд по встречной полосе недопустим (стр. 41).",
-      "ВЕРНО: уступить пешеходу и быть готовым остановиться (стр. 41).",
-      "НЕВЕРНО: ускорение недопустимо (стр. 41).",
-      "НЕВЕРНО: не снижать скорость недопустимо (стр. 41)."
-    ],
     "examSection": "rules",
     "topicL1": "rules",
     "topicL2": "pedestrian",
@@ -9468,7 +7941,6 @@ window.M1_QUESTIONS = [
     "source": "Driver’s Handbook, стр. 54 (Diagram 2-19)",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Добавлено в v6.3 по итогам независимого аудита; VERIFIED",
     "examSection": "rules",
     "topicL1": "rules",
     "topicL2": "right-of-way",
@@ -9481,7 +7953,7 @@ window.M1_QUESTIONS = [
     "studyEligible": true,
     "needsReview": false,
     "verificationStatus": "VERIFIED",
-    "draftId": "draft-v63-001"
+    "misconception": "Применять правило одновременного прибытия, не проверив знаки и порядок остановки."
   },
   {
     "id": "m1-v63-002",
@@ -9499,7 +7971,6 @@ window.M1_QUESTIONS = [
     "source": "Driver’s Handbook, стр. 54 (Diagram 2-19)",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Добавлено в v6.3 по итогам независимого аудита; VERIFIED",
     "examSection": "rules",
     "topicL1": "rules",
     "topicL2": "right-of-way",
@@ -9512,7 +7983,7 @@ window.M1_QUESTIONS = [
     "studyEligible": true,
     "needsReview": false,
     "verificationStatus": "VERIFIED",
-    "draftId": "draft-v63-001b"
+    "misconception": "Применять правило одновременного прибытия, не проверив знаки и порядок остановки."
   },
   {
     "id": "m1-v63-003",
@@ -9530,7 +8001,6 @@ window.M1_QUESTIONS = [
     "source": "Driver’s Handbook, стр. 54 (Diagram 2-18)",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Добавлено в v6.3 по итогам независимого аудита; VERIFIED",
     "examSection": "rules",
     "topicL1": "rules",
     "topicL2": "right-of-way",
@@ -9543,7 +8013,7 @@ window.M1_QUESTIONS = [
     "studyEligible": true,
     "needsReview": false,
     "verificationStatus": "VERIFIED",
-    "draftId": "draft-v63-002"
+    "misconception": "Применять правило одновременного прибытия, не проверив знаки и порядок остановки."
   },
   {
     "id": "m1-v63-004",
@@ -9561,7 +8031,6 @@ window.M1_QUESTIONS = [
     "source": "Driver’s Handbook, стр. 150",
     "v": 3,
     "status": "VERIFIED",
-    "verification": "Добавлено в v6.3 по итогам независимого аудита; VERIFIED_WITH_LIMITATIONS",
     "examSection": "rules",
     "topicL1": "rules",
     "topicL2": "lane-markings",
@@ -9574,7 +8043,7 @@ window.M1_QUESTIONS = [
     "studyEligible": true,
     "needsReview": false,
     "verificationStatus": "VERIFIED_WITH_LIMITATIONS",
-    "draftId": "draft-v63-003"
+    "misconception": "Определять направление потоков только по сплошной или прерывистой линии, игнорируя её цвет."
   },
   {
     "id": "m1-v63-005",
@@ -9592,7 +8061,6 @@ window.M1_QUESTIONS = [
     "source": "Driver’s Handbook, стр. 150",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Добавлено в v6.3 по итогам независимого аудита; VERIFIED",
     "examSection": "rules",
     "topicL1": "rules",
     "topicL2": "lane-markings",
@@ -9605,7 +8073,7 @@ window.M1_QUESTIONS = [
     "studyEligible": true,
     "needsReview": false,
     "verificationStatus": "VERIFIED",
-    "draftId": "draft-v63-004"
+    "misconception": "Определять направление потоков только по сплошной или прерывистой линии, игнорируя её цвет."
   },
   {
     "id": "m1-v63-006",
@@ -9623,7 +8091,6 @@ window.M1_QUESTIONS = [
     "source": "Driver’s Handbook, стр. 95",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Добавлено в v6.3 по итогам независимого аудита; VERIFIED",
     "examSection": "rules",
     "topicL1": "rules",
     "topicL2": "distraction",
@@ -9636,7 +8103,7 @@ window.M1_QUESTIONS = [
     "studyEligible": true,
     "needsReview": false,
     "verificationStatus": "VERIFIED",
-    "draftId": "draft-v63-N01"
+    "misconception": "Считать, что ожидание зелёного света разрешает держать телефон в руке."
   },
   {
     "id": "m1-v63-007",
@@ -9654,7 +8121,6 @@ window.M1_QUESTIONS = [
     "source": "Driver's Handbook, «Regulatory signs», стр. 123; Driver’s Handbook, стр. 50–51; https://www.ontario.ca/page/school-bus-safety",
     "v": 2,
     "status": "VERIFIED",
-    "verification": "Добавлено в v6.3 по итогам независимого аудита; VERIFIED",
     "examSection": "rules",
     "topicL1": "rules",
     "topicL2": "school-bus",
@@ -9667,7 +8133,7 @@ window.M1_QUESTIONS = [
     "studyEligible": true,
     "needsReview": false,
     "verificationStatus": "VERIFIED",
-    "draftId": "draft-v63-N02"
+    "misconception": "Принимать нарисованную разделительную линию за физический разделитель."
   },
   {
     "id": "m1-v63-s01",
@@ -9685,7 +8151,6 @@ window.M1_QUESTIONS = [
     "source": "MTO Driver’s Handbook, стр. 41 · MTO Truck Handbook — Stopping at school crossings",
     "v": 2,
     "status": "VERIFIED",
-    "verification": "Добавлено в v6.3 по итогам независимого аудита; VERIFIED_WITH_LIMITATIONS",
     "examSection": "rules",
     "topicL1": "rules",
     "topicL2": "pedestrians",
@@ -9698,7 +8163,7 @@ window.M1_QUESTIONS = [
     "studyEligible": true,
     "needsReview": false,
     "verificationStatus": "VERIFIED_WITH_LIMITATIONS",
-    "draftId": "draft-v63-005"
+    "misconception": "Продолжать движение, когда регулировщик школьного перехода ещё на проезжей части."
   },
   {
     "id": "m1-v63-s02",
@@ -9716,7 +8181,6 @@ window.M1_QUESTIONS = [
     "source": "Driver’s Handbook, стр. 162; https://www.ontario.ca/page/distracted-driving",
     "v": 2,
     "status": "VERIFIED",
-    "verification": "Добавлено в v6.3 по итогам независимого аудита; VERIFIED",
     "examSection": "rules",
     "topicL1": "rules",
     "topicL2": "demerit-points",
@@ -9729,13 +8193,13 @@ window.M1_QUESTIONS = [
     "studyEligible": true,
     "needsReview": false,
     "verificationStatus": "VERIFIED",
-    "draftId": "draft-v63-N03"
+    "misconception": "Считать, что ожидание зелёного света разрешает держать телефон в руке."
   },
   {
     "id": "m1-v63-s03",
     "topic": "Штрафные баллы",
     "difficulty": "medium",
-    "q": "Сколько штрафных баллов начисляется водителю при осуждении за неостановку перед школьным автобусом, когда остановка обязательна?",
+    "q": "Сколько штрафных баллов предусмотрено для водителя с полным классом G, если он признан виновным в том, что не остановился перед школьным автобусом, когда остановка была обязательна?",
     "options": [
       "3",
       "4",
@@ -9743,11 +8207,10 @@ window.M1_QUESTIONS = [
       "6"
     ],
     "correct": 3,
-    "explanation": "За невыполнение обязанности остановиться перед школьным автобусом водителю начисляется 6 штрафных баллов. Это не утверждение о штрафе владельцу по камере.",
-    "source": "Driver’s Handbook, стр. 161–162; https://www.ontario.ca/page/school-bus-safety",
-    "v": 2,
+    "explanation": "За такое нарушение предусмотрено шесть баллов. Вопрос касается установленного водителя с полными правами.",
+    "source": "Ontario.ca, Understanding demerit points · HTA s. 175",
+    "v": 3,
     "status": "VERIFIED",
-    "verification": "Добавлено в v6.3 по итогам независимого аудита; VERIFIED_WITH_LIMITATIONS",
     "examSection": "rules",
     "topicL1": "rules",
     "topicL2": "demerit-points",
@@ -9760,7 +8223,8 @@ window.M1_QUESTIONS = [
     "studyEligible": true,
     "needsReview": false,
     "verificationStatus": "VERIFIED_WITH_LIMITATIONS",
-    "draftId": "draft-v63-N04"
+    "misconception": "Путать баллы, назначенные установленному водителю, с ответственностью владельца по номеру автомобиля.",
+    "changed671": true
   },
   {
     "id": "m1-v64-001",
@@ -9778,7 +8242,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook, стр. 17",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Сверено с указанной страницей официального PDF MTO (14.10.2026).",
     "examSection": "motorcycle",
     "topicL1": "gear",
     "topicL2": "gear",
@@ -9790,7 +8253,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Думать, что в хорошую погоду защитная одежда не нужна, а в дождь важна только её водостойкость."
   },
   {
     "id": "m1-v64-002",
@@ -9808,7 +8272,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook, стр. 18",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Сверено с указанной страницей официального PDF MTO (14.10.2026).",
     "examSection": "motorcycle",
     "topicL1": "gear",
     "topicL2": "gear",
@@ -9820,7 +8283,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Выбирать экипировку только по удобству в хорошую погоду."
   },
   {
     "id": "m1-v64-003",
@@ -9838,7 +8302,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook, стр. 18",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Сверено с указанной страницей официального PDF MTO (14.10.2026).",
     "examSection": "motorcycle",
     "topicL1": "controls",
     "topicL2": "controls",
@@ -9850,7 +8313,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Искать органы управления взглядом на ходу."
   },
   {
     "id": "m1-v64-004",
@@ -9868,7 +8332,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook, стр. 28",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Сверено с указанной страницей официального PDF MTO (14.10.2026).",
     "examSection": "motorcycle",
     "topicL1": "inspection",
     "topicL2": "inspection",
@@ -9880,7 +8343,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Определять давление в шинах на глаз или только по глубине протектора."
   },
   {
     "id": "m1-v64-005",
@@ -9898,7 +8362,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook, стр. 29",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Сверено с указанной страницей официального PDF MTO (14.10.2026).",
     "examSection": "motorcycle",
     "topicL1": "inspection",
     "topicL2": "inspection",
@@ -9910,7 +8373,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Проверять привод только в одном положении руля."
   },
   {
     "id": "m1-v64-006",
@@ -9928,7 +8392,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook, стр. 29",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Сверено с указанной страницей официального PDF MTO (14.10.2026).",
     "examSection": "motorcycle",
     "topicL1": "inspection",
     "topicL2": "inspection",
@@ -9940,7 +8403,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Проверять только переднюю фару и забывать о заднем огне."
   },
   {
     "id": "m1-v64-007",
@@ -9958,7 +8422,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook, стр. 29",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Сверено с указанной страницей официального PDF MTO (14.10.2026).",
     "examSection": "motorcycle",
     "topicL1": "visibility",
     "topicL2": "visibility",
@@ -9970,7 +8433,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Считать, что даже правильно настроенные зеркала полностью устраняют слепые зоны."
   },
   {
     "id": "m1-v64-008",
@@ -9988,7 +8452,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook, стр. 33",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Сверено с указанной страницей официального PDF MTO (14.10.2026).",
     "examSection": "motorcycle",
     "topicL1": "gears",
     "topicL2": "gears",
@@ -10000,7 +8463,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Слишком резко понижать передачу при высокой скорости."
   },
   {
     "id": "m1-v64-009",
@@ -10018,7 +8482,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook, стр. 33",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Сверено с указанной страницей официального PDF MTO (14.10.2026).",
     "examSection": "motorcycle",
     "topicL1": "gears",
     "topicL2": "gears",
@@ -10030,7 +8493,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Откладывать выбор скорости и передачи до середины поворота."
   },
   {
     "id": "m1-v64-010",
@@ -10048,7 +8512,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook, стр. 69",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Сверено с указанной страницей официального PDF MTO (14.10.2026).",
     "examSection": "motorcycle",
     "topicL1": "passenger",
     "topicL2": "passenger",
@@ -10060,7 +8523,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Оставлять привычный темп и дистанцию, не учитывая вес пассажира."
   },
   {
     "id": "m1-v64-011",
@@ -10078,7 +8542,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook, стр. 70",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Сверено с указанной страницей официального PDF MTO (14.10.2026).",
     "examSection": "motorcycle",
     "topicL1": "passenger",
     "topicL2": "passenger",
@@ -10090,7 +8553,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Оставлять привычный темп и дистанцию, не учитывая вес пассажира."
   },
   {
     "id": "m1-v64-012",
@@ -10108,7 +8572,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook, стр. 70",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Сверено с указанной страницей официального PDF MTO (14.10.2026).",
     "examSection": "motorcycle",
     "topicL1": "passenger",
     "topicL2": "passenger",
@@ -10120,7 +8583,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Советовать пассажиру двигаться независимо от водителя для удержания равновесия."
   },
   {
     "id": "m1-v64-013",
@@ -10138,7 +8602,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook, стр. 70",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Сверено с указанной страницей официального PDF MTO (14.10.2026).",
     "examSection": "motorcycle",
     "topicL1": "passenger",
     "topicL2": "passenger",
@@ -10150,7 +8613,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Советовать пассажиру двигаться независимо от водителя для удержания равновесия."
   },
   {
     "id": "m1-v64-014",
@@ -10168,7 +8632,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook, стр. 70",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Сверено с указанной страницей официального PDF MTO (14.10.2026).",
     "examSection": "motorcycle",
     "topicL1": "cargo",
     "topicL2": "cargo",
@@ -10180,7 +8643,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Считать лёгкий груз безопасным независимо от места и способа крепления."
   },
   {
     "id": "m1-v64-015",
@@ -10198,7 +8662,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook, стр. 71",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Сверено с указанной страницей официального PDF MTO (14.10.2026).",
     "examSection": "motorcycle",
     "topicL1": "cargo",
     "topicL2": "cargo",
@@ -10210,7 +8673,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Считать лёгкий груз безопасным независимо от места и способа крепления."
   },
   {
     "id": "m1-v64-016",
@@ -10228,7 +8692,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook, стр. 71",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Сверено с указанной страницей официального PDF MTO (14.10.2026).",
     "examSection": "motorcycle",
     "topicL1": "cargo",
     "topicL2": "cargo",
@@ -10240,7 +8703,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Считать лёгкий груз безопасным независимо от места и способа крепления."
   },
   {
     "id": "m1-v64-017",
@@ -10258,7 +8722,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook, стр. 71",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Сверено с указанной страницей официального PDF MTO (14.10.2026).",
     "examSection": "motorcycle",
     "topicL1": "cargo",
     "topicL2": "cargo",
@@ -10270,13 +8733,14 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Считать лёгкий груз безопасным независимо от места и способа крепления."
   },
   {
     "id": "m1-v64-018",
     "topic": "Аварийные ситуации",
     "difficulty": "medium",
-    "q": "Какой принцип лежит в основе быстрого объезда препятствия на мотоцикле, когда остановиться уже нельзя?",
+    "q": "На прямой впереди препятствие. Остановиться уже нельзя, но рядом есть проверенный свободный путь. Какой принцип лежит в основе быстрого объезда?",
     "options": [
       "Закрыть глаза и держать курс",
       "Выпрямить мотоцикл и резко затормозить перед самым препятствием",
@@ -10284,11 +8748,10 @@ window.M1_QUESTIONS = [
       "Отпустить руль"
     ],
     "correct": 2,
-    "explanation": "Быстрый объезд требует практики контролируемого наклона; отрабатывайте его с инструктором.",
+    "explanation": "При контролируемом объезде мотоцикл наклоняют в сторону свободного пути и затем возвращают на нужную траекторию. На скорости наклон начинают коротким нажатием вперёд на рукоятку с нужной стороны. Отрабатывайте манёвр с инструктором.",
     "source": "Motorcycle Handbook, стр. 72",
-    "v": 1,
+    "v": 2,
     "status": "VERIFIED",
-    "verification": "Сверено с указанной страницей официального PDF MTO (14.10.2026).",
     "examSection": "motorcycle",
     "topicL1": "emergency",
     "topicL2": "emergency",
@@ -10300,7 +8763,9 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Резко менять траекторию, не оценив свободный путь для объезда.",
+    "changed671": true
   },
   {
     "id": "m1-v64-019",
@@ -10318,7 +8783,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook, стр. 73",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Сверено с указанной страницей официального PDF MTO (14.10.2026).",
     "examSection": "motorcycle",
     "topicL1": "emergency",
     "topicL2": "emergency",
@@ -10330,7 +8794,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Резко менять траекторию, не оценив свободный путь для объезда."
   },
   {
     "id": "m1-v64-020",
@@ -10348,7 +8813,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook, стр. 74",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Сверено с указанной страницей официального PDF MTO (14.10.2026).",
     "examSection": "motorcycle",
     "topicL1": "emergency",
     "topicL2": "emergency",
@@ -10360,7 +8824,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Резко менять траекторию, не оценив свободный путь для объезда."
   },
   {
     "id": "m1-v64-021",
@@ -10378,7 +8843,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook, стр. 74",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Сверено с указанной страницей официального PDF MTO (14.10.2026).",
     "examSection": "motorcycle",
     "topicL1": "emergency",
     "topicL2": "emergency",
@@ -10390,7 +8854,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Резко менять траекторию, не оценив свободный путь для объезда."
   },
   {
     "id": "m1-v64-022",
@@ -10408,7 +8873,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook, стр. 74",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Сверено с указанной страницей официального PDF MTO (14.10.2026).",
     "examSection": "motorcycle",
     "topicL1": "emergency",
     "topicL2": "emergency",
@@ -10420,7 +8884,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Пытаться отогнать собаку ногой, рискуя потерять равновесие."
   },
   {
     "id": "m1-v64-023",
@@ -10438,7 +8903,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook, стр. 74",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Сверено с указанной страницей официального PDF MTO (14.10.2026).",
     "examSection": "motorcycle",
     "topicL1": "emergency",
     "topicL2": "emergency",
@@ -10450,7 +8914,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Ожидать одинакового поведения мотоцикла при потере давления в передней и задней шине."
   },
   {
     "id": "m1-v64-024",
@@ -10468,7 +8933,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook, стр. 74",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Сверено с указанной страницей официального PDF MTO (14.10.2026).",
     "examSection": "motorcycle",
     "topicL1": "emergency",
     "topicL2": "emergency",
@@ -10480,7 +8944,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Ожидать одинакового поведения мотоцикла при потере давления в передней и задней шине."
   },
   {
     "id": "m1-v64-025",
@@ -10498,7 +8963,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook, стр. 74",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Сверено с указанной страницей официального PDF MTO (14.10.2026).",
     "examSection": "motorcycle",
     "topicL1": "emergency",
     "topicL2": "emergency",
@@ -10510,7 +8974,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Применять при повреждении шины обычную технику экстренного торможения."
   },
   {
     "id": "m1-v64-026",
@@ -10528,7 +8993,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook, стр. 74",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Сверено с указанной страницей официального PDF MTO (14.10.2026).",
     "examSection": "motorcycle",
     "topicL1": "emergency",
     "topicL2": "emergency",
@@ -10540,7 +9004,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Применять при повреждении шины обычную технику экстренного торможения."
   },
   {
     "id": "m1-v64-027",
@@ -10558,7 +9023,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook, стр. 75",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Сверено с указанной страницей официального PDF MTO (14.10.2026).",
     "examSection": "motorcycle",
     "topicL1": "emergency",
     "topicL2": "emergency",
@@ -10570,7 +9034,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Пытаться продолжать поездку до выяснения причины неисправности."
   },
   {
     "id": "m1-v64-028",
@@ -10588,7 +9053,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook, стр. 75",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Сверено с указанной страницей официального PDF MTO (14.10.2026).",
     "examSection": "motorcycle",
     "topicL1": "emergency",
     "topicL2": "emergency",
@@ -10600,7 +9064,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Пытаться погасить колебания руля резким торможением."
   },
   {
     "id": "m1-v64-029",
@@ -10618,7 +9083,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook, стр. 75",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Сверено с указанной страницей официального PDF MTO (14.10.2026).",
     "examSection": "motorcycle",
     "topicL1": "emergency",
     "topicL2": "emergency",
@@ -10630,7 +9094,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Пытаться погасить колебания руля резким торможением."
   },
   {
     "id": "m1-v64-030",
@@ -10648,7 +9113,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook, стр. 76",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Сверено с указанной страницей официального PDF MTO (14.10.2026).",
     "examSection": "motorcycle",
     "topicL1": "emergency",
     "topicL2": "emergency",
@@ -10660,7 +9124,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Пытаться продолжать поездку до выяснения причины неисправности."
   },
   {
     "id": "m1-v64-031",
@@ -10678,7 +9143,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook, стр. 76",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Сверено с указанной страницей официального PDF MTO (14.10.2026).",
     "examSection": "motorcycle",
     "topicL1": "emergency",
     "topicL2": "emergency",
@@ -10690,7 +9154,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Пытаться продолжать поездку до выяснения причины неисправности."
   },
   {
     "id": "m1-v64-032",
@@ -10708,7 +9173,6 @@ window.M1_QUESTIONS = [
     "source": "Motorcycle Handbook, стр. 77",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Сверено с указанной страницей официального PDF MTO (14.10.2026).",
     "examSection": "motorcycle",
     "topicL1": "emergency",
     "topicL2": "emergency",
@@ -10720,7 +9184,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Съезжать на обочину на скорости движения по основной полосе."
   },
   {
     "id": "m1-v64-033",
@@ -10738,7 +9203,6 @@ window.M1_QUESTIONS = [
     "source": "Driver’s Handbook, стр. 143",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Сверено с указанной страницей официального PDF MTO (14.10.2026).",
     "examSection": "rules",
     "topicL1": "traffic-light",
     "topicL2": "traffic-light",
@@ -10750,7 +9214,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Ускоряться, чтобы успеть до красного сигнала."
   },
   {
     "id": "m1-v64-034",
@@ -10768,7 +9233,6 @@ window.M1_QUESTIONS = [
     "source": "Driver’s Handbook, стр. 143",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Сверено с указанной страницей официального PDF MTO (14.10.2026).",
     "examSection": "rules",
     "topicL1": "traffic-light",
     "topicL2": "traffic-light",
@@ -10780,7 +9244,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Поворачивать на красный без полной остановки и проверки запрещающих знаков."
   },
   {
     "id": "m1-v64-035",
@@ -10798,7 +9263,6 @@ window.M1_QUESTIONS = [
     "source": "Driver’s Handbook, стр. 143",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Сверено с указанной страницей официального PDF MTO (14.10.2026).",
     "examSection": "rules",
     "topicL1": "traffic-light",
     "topicL2": "traffic-light",
@@ -10810,7 +9274,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Поворачивать на красный без полной остановки и проверки запрещающих знаков."
   },
   {
     "id": "m1-v64-036",
@@ -10828,7 +9293,6 @@ window.M1_QUESTIONS = [
     "source": "Driver’s Handbook, стр. 144",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Сверено с указанной страницей официального PDF MTO (14.10.2026).",
     "examSection": "rules",
     "topicL1": "traffic-light",
     "topicL2": "traffic-light",
@@ -10840,7 +9304,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Воспринимать стрелку как разрешение ехать в любом направлении."
   },
   {
     "id": "m1-v64-037",
@@ -10854,11 +9319,10 @@ window.M1_QUESTIONS = [
       "Как на перекрёстке с all-way STOP: остановиться и уступить в правильном порядке"
     ],
     "correct": 3,
-    "explanation": "При отключении питания используйте порядок all-way STOP и уступайте уже находящимся в перекрёстке и прибывающим справа при одновременном прибытии.",
+    "explanation": "При отключении питания используйте порядок all-way STOP и уступайте уже находящимся на перекрёстке и прибывающим справа при одновременном прибытии.",
     "source": "Driver’s Handbook, стр. 147",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Сверено с указанной страницей официального PDF MTO (14.10.2026).",
     "examSection": "rules",
     "topicL1": "traffic-light",
     "topicL2": "traffic-light",
@@ -10870,7 +9334,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Считать, что главная на вид дорога автоматически даёт преимущество."
   },
   {
     "id": "m1-v64-038",
@@ -10888,7 +9353,6 @@ window.M1_QUESTIONS = [
     "source": "Driver’s Handbook, стр. 143",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Сверено с указанной страницей официального PDF MTO (14.10.2026).",
     "examSection": "rules",
     "topicL1": "intersection",
     "topicL2": "intersection",
@@ -10900,7 +9364,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Считать зелёный сигнал безусловным разрешением повернуть перед пешеходом."
   },
   {
     "id": "m1-v64-039",
@@ -10918,7 +9383,6 @@ window.M1_QUESTIONS = [
     "source": "Driver’s Handbook, стр. 67",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Сверено с указанной страницей официального PDF MTO (14.10.2026).",
     "examSection": "rules",
     "topicL1": "roundabout",
     "topicL2": "roundabout",
@@ -10930,7 +9394,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Пытаться сразу попасть к нужному выезду, пересекая путь другим участникам."
   },
   {
     "id": "m1-v64-040",
@@ -10948,7 +9413,6 @@ window.M1_QUESTIONS = [
     "source": "Driver’s Handbook, стр. 67",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Сверено с указанной страницей официального PDF MTO (14.10.2026).",
     "examSection": "rules",
     "topicL1": "roundabout",
     "topicL2": "roundabout",
@@ -10960,7 +9424,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Пытаться сразу попасть к нужному выезду, пересекая путь другим участникам."
   },
   {
     "id": "m1-v64-041",
@@ -10978,7 +9443,6 @@ window.M1_QUESTIONS = [
     "source": "Driver’s Handbook, стр. 44",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Сверено с указанной страницей официального PDF MTO (14.10.2026).",
     "examSection": "rules",
     "topicL1": "sharing-road",
     "topicL2": "sharing-road",
@@ -10990,7 +9454,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Оценивать боковой интервал только по тому, помещается ли мотоцикл рядом с велосипедом."
   },
   {
     "id": "m1-v64-042",
@@ -11008,7 +9473,6 @@ window.M1_QUESTIONS = [
     "source": "MTO Driver’s Handbook, стр. 100; HTA s. 159(2)–(3); Ontario.ca (Driving near emergency vehicles)",
     "v": 3,
     "status": "CORRECTED_AND_VERIFIED",
-    "verification": "Сверено с указанной страницей официального PDF MTO (14.10.2026).",
     "examSection": "rules",
     "topicL1": "emergency-vehicles",
     "topicL2": "emergency-vehicles",
@@ -11039,7 +9503,6 @@ window.M1_QUESTIONS = [
     "source": "Driver’s Handbook, стр. 98; https://www.ontario.ca/page/driving-near-emergency-vehicles-tow-trucks-and-work-vehicles",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Сверено с указанной страницей официального PDF MTO (14.10.2026).",
     "examSection": "rules",
     "topicL1": "emergency-vehicles",
     "topicL2": "emergency-vehicles",
@@ -11051,7 +9514,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Держаться сразу за пожарной машиной, чтобы быстрее проехать затор."
   },
   {
     "id": "m1-v64-044",
@@ -11069,7 +9533,6 @@ window.M1_QUESTIONS = [
     "source": "Driver’s Handbook, стр. 50; https://www.ontario.ca/page/school-bus-safety",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Сверено с указанной страницей официального PDF MTO (14.10.2026).",
     "examSection": "rules",
     "topicL1": "school-bus",
     "topicL2": "school-bus",
@@ -11081,7 +9544,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Считать янтарные огни сигналом ускориться и обогнать автобус."
   },
   {
     "id": "m1-v64-045",
@@ -11099,7 +9563,6 @@ window.M1_QUESTIONS = [
     "source": "Driver’s Handbook, стр. 51",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Сверено с указанной страницей официального PDF MTO (14.10.2026).",
     "examSection": "rules",
     "topicL1": "school-bus",
     "topicL2": "school-bus",
@@ -11111,7 +9574,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Принимать нарисованную разделительную линию за физический разделитель."
   },
   {
     "id": "m1-v64-046",
@@ -11129,7 +9593,6 @@ window.M1_QUESTIONS = [
     "source": "MTO Driver’s Handbook, стр. 151 (Diagram 3-2)",
     "v": 3,
     "status": "CORRECTED_AND_VERIFIED",
-    "verification": "Сверено с указанной страницей официального PDF MTO (14.10.2026).",
     "examSection": "rules",
     "topicL1": "road-markings",
     "topicL2": "road-markings",
@@ -11160,7 +9623,6 @@ window.M1_QUESTIONS = [
     "source": "Driver’s Handbook, стр. 150",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Сверено с указанной страницей официального PDF MTO (14.10.2026).",
     "examSection": "rules",
     "topicL1": "road-markings",
     "topicL2": "road-markings",
@@ -11172,7 +9634,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Определять направление потоков только по сплошной или прерывистой линии, игнорируя её цвет."
   },
   {
     "id": "m1-v64-048",
@@ -11190,7 +9653,6 @@ window.M1_QUESTIONS = [
     "source": "Driver’s Handbook, стр. 41",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Сверено с указанной страницей официального PDF MTO (14.10.2026).",
     "examSection": "rules",
     "topicL1": "pedestrians",
     "topicL2": "pedestrians",
@@ -11202,7 +9664,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Предполагать, что за закрывающей обзор машиной никого нет."
   },
   {
     "id": "m1-v64-049",
@@ -11220,7 +9683,6 @@ window.M1_QUESTIONS = [
     "source": "Driver’s Handbook, стр. 120",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Сверено с указанной страницей официального PDF MTO (14.10.2026).",
     "examSection": "signs",
     "topicL1": "parking",
     "topicL2": "parking",
@@ -11232,7 +9694,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Останавливаться для высадки в зоне запрета остановки."
   },
   {
     "id": "m1-v64-050",
@@ -11250,7 +9713,6 @@ window.M1_QUESTIONS = [
     "source": "Driver’s Handbook, стр. 120",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Сверено с указанной страницей официального PDF MTO (14.10.2026).",
     "examSection": "signs",
     "topicL1": "parking",
     "topicL2": "parking",
@@ -11262,7 +9724,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Считать ожидание пассажира допустимой высадкой."
   },
   {
     "id": "m1-v64-051",
@@ -11280,7 +9743,6 @@ window.M1_QUESTIONS = [
     "source": "Driver’s Handbook, стр. 120",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Сверено с указанной страницей официального PDF MTO (14.10.2026).",
     "examSection": "signs",
     "topicL1": "parking",
     "topicL2": "parking",
@@ -11292,7 +9754,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Полагать, что включённая аварийная сигнализация разрешает стоянку."
   },
   {
     "id": "m1-v64-052",
@@ -11310,7 +9773,6 @@ window.M1_QUESTIONS = [
     "source": "Driver’s Handbook, стр. 122",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Сверено с указанной страницей официального PDF MTO (14.10.2026).",
     "examSection": "signs",
     "topicL1": "lanes-direction",
     "topicL2": "lanes-direction",
@@ -11322,7 +9784,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Путать сторону объезда островка с поворотом на перекрёстке."
   },
   {
     "id": "m1-v64-053",
@@ -11340,7 +9803,6 @@ window.M1_QUESTIONS = [
     "source": "Driver’s Handbook, стр. 124; стр. 41",
     "v": 1,
     "status": "CORRECTED_AND_VERIFIED",
-    "verification": "Сверено с указанной страницей официального PDF MTO (14.10.2026).",
     "examSection": "signs",
     "topicL1": "vulnerable-users",
     "topicL2": "vulnerable-users",
@@ -11352,7 +9814,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "CORRECTED_AND_VERIFIED"
+    "verificationStatus": "CORRECTED_AND_VERIFIED",
+    "misconception": "Начинать движение, пока пешеход ещё находится на проезжей части перехода."
   },
   {
     "id": "m1-v64-054",
@@ -11370,7 +9833,6 @@ window.M1_QUESTIONS = [
     "source": "Driver’s Handbook, стр. 124",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Сверено с указанной страницей официального PDF MTO (14.10.2026).",
     "examSection": "signs",
     "topicL1": "lanes-direction",
     "topicL2": "lanes-direction",
@@ -11382,7 +9844,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Использовать центральную полосу для обгона."
   },
   {
     "id": "m1-v64-055",
@@ -11400,7 +9863,6 @@ window.M1_QUESTIONS = [
     "source": "Driver’s Handbook, стр. 127–128",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Сверено с указанной страницей официального PDF MTO (14.10.2026).",
     "examSection": "signs",
     "topicL1": "road-geometry",
     "topicL2": "road-geometry",
@@ -11412,7 +9874,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Считать, что сужение само устанавливает приоритет."
   },
   {
     "id": "m1-v64-056",
@@ -11430,7 +9893,6 @@ window.M1_QUESTIONS = [
     "source": "Driver’s Handbook, стр. 130",
     "v": 1,
     "status": "CORRECTED_AND_VERIFIED",
-    "verification": "Сверено с указанной страницей официального PDF MTO (14.10.2026).",
     "examSection": "signs",
     "topicL1": "road-geometry",
     "topicL2": "road-geometry",
@@ -11442,7 +9904,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "CORRECTED_AND_VERIFIED"
+    "verificationStatus": "CORRECTED_AND_VERIFIED",
+    "misconception": "Игнорировать сторону, в которую опускаются полосы."
   },
   {
     "id": "m1-v64-057",
@@ -11460,7 +9923,6 @@ window.M1_QUESTIONS = [
     "source": "Driver’s Handbook, стр. 130",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Сверено с указанной страницей официального PDF MTO (14.10.2026).",
     "examSection": "signs",
     "topicL1": "road-geometry",
     "topicL2": "road-geometry",
@@ -11472,7 +9934,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Путать начало разделённой дороги с её окончанием."
   },
   {
     "id": "m1-v64-058",
@@ -11490,7 +9953,6 @@ window.M1_QUESTIONS = [
     "source": "Driver’s Handbook, стр. 130–131",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Сверено с указанной страницей официального PDF MTO (14.10.2026).",
     "examSection": "signs",
     "topicL1": "lanes-direction",
     "topicL2": "lanes-direction",
@@ -11502,7 +9964,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Путать конец правой полосы с появлением дополнительной полосы."
   },
   {
     "id": "m1-v64-059",
@@ -11520,7 +9983,6 @@ window.M1_QUESTIONS = [
     "source": "Driver’s Handbook, стр. 131",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Сверено с указанной страницей официального PDF MTO (14.10.2026).",
     "examSection": "signs",
     "topicL1": "lanes-direction",
     "topicL2": "lanes-direction",
@@ -11532,7 +9994,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Рассчитывать, что водитель другого автомобиля один отвечает за безопасное слияние."
   },
   {
     "id": "m1-v64-060",
@@ -11550,7 +10013,6 @@ window.M1_QUESTIONS = [
     "source": "Driver’s Handbook, стр. 131",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Сверено с указанной страницей официального PDF MTO (14.10.2026).",
     "examSection": "signs",
     "topicL1": "wildlife-rockfall",
     "topicL2": "wildlife-rockfall",
@@ -11562,7 +10024,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Путать пересечение со снегоходным маршрутом с разрешением езды вдоль дороги."
   },
   {
     "id": "m1-v64-061",
@@ -11580,7 +10043,6 @@ window.M1_QUESTIONS = [
     "source": "Driver’s Handbook, стр. 131–132",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Сверено с указанной страницей официального PDF MTO (14.10.2026).",
     "examSection": "signs",
     "topicL1": "road-geometry",
     "topicL2": "road-geometry",
@@ -11592,7 +10054,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Не ожидать встречного транспорта после конца разделителя."
   },
   {
     "id": "m1-v65-001",
@@ -11610,7 +10073,6 @@ window.M1_QUESTIONS = [
     "source": "MTO Motorcycle Handbook, стр. 51–52",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "По указанному источнику MTO / Ontario.ca. Учебная формулировка.",
     "examSection": "motorcycle",
     "topicL1": "motorcycle",
     "topicL2": "position",
@@ -11622,7 +10084,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Считать один и тот же след колёс безопасным во всех полосах и при любом манёвре."
   },
   {
     "id": "m1-v65-002",
@@ -11640,7 +10103,6 @@ window.M1_QUESTIONS = [
     "source": "MTO Motorcycle Handbook, стр. 52 («Wrong position»)",
     "v": 1,
     "status": "CORRECTED_AND_VERIFIED",
-    "verification": "По указанному источнику MTO / Ontario.ca. Учебная формулировка.",
     "examSection": "motorcycle",
     "topicL1": "motorcycle",
     "topicL2": "position",
@@ -11652,7 +10114,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "CORRECTED_AND_VERIFIED"
+    "verificationStatus": "CORRECTED_AND_VERIFIED",
+    "misconception": "Считать середину полосы всегда самой чистой частью дороги."
   },
   {
     "id": "m1-v65-003",
@@ -11670,7 +10133,6 @@ window.M1_QUESTIONS = [
     "source": "MTO Motorcycle Handbook, стр. 53",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "По указанному источнику MTO / Ontario.ca. Учебная формулировка.",
     "examSection": "motorcycle",
     "topicL1": "motorcycle",
     "topicL2": "position",
@@ -11682,7 +10144,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Считать один и тот же след колёс безопасным во всех полосах и при любом манёвре."
   },
   {
     "id": "m1-v65-004",
@@ -11700,7 +10163,6 @@ window.M1_QUESTIONS = [
     "source": "MTO Motorcycle Handbook, стр. 53–54",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "По указанному источнику MTO / Ontario.ca. Учебная формулировка.",
     "examSection": "motorcycle",
     "topicL1": "motorcycle",
     "topicL2": "position",
@@ -11712,7 +10174,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Считать один и тот же след колёс безопасным во всех полосах и при любом манёвре."
   },
   {
     "id": "m1-v65-005",
@@ -11730,7 +10193,6 @@ window.M1_QUESTIONS = [
     "source": "MTO Motorcycle Handbook, стр. 55",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "По указанному источнику MTO / Ontario.ca. Учебная формулировка.",
     "examSection": "motorcycle",
     "topicL1": "motorcycle",
     "topicL2": "position",
@@ -11742,7 +10204,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Принимать свободное место между рядами за дополнительную полосу."
   },
   {
     "id": "m1-v65-006",
@@ -11760,7 +10223,6 @@ window.M1_QUESTIONS = [
     "source": "MTO Motorcycle Handbook, стр. 55–56",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "По указанному источнику MTO / Ontario.ca. Учебная формулировка.",
     "examSection": "motorcycle",
     "topicL1": "motorcycle",
     "topicL2": "passing",
@@ -11772,7 +10234,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Использовать правую обочину как обычную полосу объезда пробки."
   },
   {
     "id": "m1-v65-007",
@@ -11790,7 +10253,6 @@ window.M1_QUESTIONS = [
     "source": "MTO Motorcycle Handbook, стр. 89, 92",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "По указанному источнику MTO / Ontario.ca. Учебная формулировка.",
     "examSection": "motorcycle",
     "topicL1": "motorcycle",
     "topicL2": "visibility",
@@ -11802,7 +10264,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Думать, что водитель сзади уже заметил остановившийся мотоцикл."
   },
   {
     "id": "m1-v65-008",
@@ -11820,7 +10283,6 @@ window.M1_QUESTIONS = [
     "source": "MTO Motorcycle Handbook, стр. 81",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "По указанному источнику MTO / Ontario.ca. Учебная формулировка.",
     "examSection": "motorcycle",
     "topicL1": "motorcycle",
     "topicL2": "inspection",
@@ -11832,7 +10294,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Игнорировать состояние цепи до появления явного шума."
   },
   {
     "id": "m1-v65-009",
@@ -11850,7 +10313,6 @@ window.M1_QUESTIONS = [
     "source": "MTO Driver’s Handbook, стр. 35, 102",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "По указанному источнику MTO / Ontario.ca. Учебная формулировка.",
     "examSection": "rules",
     "topicL1": "rules",
     "topicL2": "lights",
@@ -11862,7 +10324,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Применять одинаковую дистанцию переключения света к встречному и попутному транспорту."
   },
   {
     "id": "m1-v65-010",
@@ -11880,7 +10343,6 @@ window.M1_QUESTIONS = [
     "source": "MTO Driver’s Handbook, стр. 38",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "По указанному источнику MTO / Ontario.ca. Учебная формулировка.",
     "examSection": "rules",
     "topicL1": "rules",
     "topicL2": "speed",
@@ -11892,7 +10354,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Игнорировать знаки, устанавливающие предел скорости для целой зоны."
   },
   {
     "id": "m1-v65-011",
@@ -11910,7 +10373,6 @@ window.M1_QUESTIONS = [
     "source": "MTO Driver’s Handbook, стр. 54",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "По указанному источнику MTO / Ontario.ca. Учебная формулировка.",
     "examSection": "rules",
     "topicL1": "rules",
     "topicL2": "junction",
@@ -11922,7 +10384,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Начинать манёвр без проверки обзорности и приоритета других участников."
   },
   {
     "id": "m1-v65-012",
@@ -11940,7 +10403,6 @@ window.M1_QUESTIONS = [
     "source": "MTO Driver’s Handbook, стр. 55",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "По указанному источнику MTO / Ontario.ca. Учебная формулировка.",
     "examSection": "rules",
     "topicL1": "rules",
     "topicL2": "junction",
@@ -11952,7 +10414,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Начинать манёвр без проверки обзорности и приоритета других участников."
   },
   {
     "id": "m1-v65-013",
@@ -11970,7 +10433,6 @@ window.M1_QUESTIONS = [
     "source": "MTO Motorcycle Handbook, стр. 48 («Passing vehicles»); MTO Driver’s Handbook, стр. 75–76",
     "v": 2,
     "status": "CORRECTED_AND_VERIFIED",
-    "verification": "По указанному источнику MTO / Ontario.ca. Учебная формулировка.",
     "examSection": "rules",
     "topicL1": "rules",
     "topicL2": "passing",
@@ -12001,7 +10463,6 @@ window.M1_QUESTIONS = [
     "source": "MTO Driver’s Handbook, стр. 71",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "По указанному источнику MTO / Ontario.ca. Учебная формулировка.",
     "examSection": "rules",
     "topicL1": "rules",
     "topicL2": "junction",
@@ -12013,7 +10474,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Начинать манёвр без проверки обзорности и приоритета других участников."
   },
   {
     "id": "m1-v65-015",
@@ -12031,7 +10493,6 @@ window.M1_QUESTIONS = [
     "source": "MTO Driver’s Handbook, стр. 159, 186",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "По указанному источнику MTO / Ontario.ca. Учебная формулировка.",
     "examSection": "rules",
     "topicL1": "rules",
     "topicL2": "licence",
@@ -12043,7 +10504,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Считать, что водительское удостоверение можно одолжить даже для короткой поездки."
   },
   {
     "id": "m1-v65-016",
@@ -12061,7 +10523,6 @@ window.M1_QUESTIONS = [
     "source": "MTO Motorcycle Handbook, стр. 57–58",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "По указанному источнику MTO / Ontario.ca. Учебная формулировка.",
     "examSection": "motorcycle",
     "topicL1": "motorcycle",
     "topicL2": "visibility",
@@ -12073,7 +10534,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Полагать, что исправный свет важен только в темноте."
   },
   {
     "id": "m1-v65-017",
@@ -12091,7 +10553,6 @@ window.M1_QUESTIONS = [
     "source": "Ontario.ca — https://www.ontario.ca/page/cannabis-and-driving",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "По указанному источнику MTO / Ontario.ca. Учебная формулировка.",
     "examSection": "rules",
     "topicL1": "rules",
     "topicL2": "licence",
@@ -12103,25 +10564,25 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Применять к M1 пределы, предусмотренные для опытных водителей с полными правами."
   },
   {
     "id": "m1-v65-018",
     "topic": "Пешеходы",
     "difficulty": "medium",
-    "q": "Вы в 20 м перед обозначенным pedestrian crossover. Можно ли начать обгон до перехода при хорошем обзоре?",
+    "q": "Впереди в соседней полосе автомобиль подъехал на 20 м к обозначенному переходу (pedestrian crossover). Вы едете за ним в том же направлении. Можно ли сейчас опередить его перед переходом?",
     "options": [
-      "Нет, обгон в пределах 30 м перед переходом запрещён",
+      "Нет, автомобиль уже в пределах 30 м перед переходом",
       "Да, если никого не видно",
       "Да, если впереди мотоцикл",
       "Да, если скорость ниже 40 км/ч"
     ],
     "correct": 0,
-    "explanation": "Не обгоняйте на подходе в пределах 30 м перед таким переходом. Другое транспортное средство может скрывать пешехода.",
-    "source": "MTO Driver’s Handbook, стр. 61, 75",
-    "v": 1,
+    "explanation": "Когда другое транспортное средство приближается к такому переходу и находится в пределах 30 м от него, водитель сзади в том же направлении не вправе его опережать. За машиной может быть пешеход.",
+    "source": "HTA s. 140(3) · MTO Driver’s Handbook, Pedestrian crossovers",
+    "v": 2,
     "status": "VERIFIED",
-    "verification": "По указанному источнику MTO / Ontario.ca. Учебная формулировка.",
     "examSection": "rules",
     "topicL1": "rules",
     "topicL2": "crossing",
@@ -12133,7 +10594,9 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Считать соседнюю полосу исключением из запрета.",
+    "changed671": true
   },
   {
     "id": "m1-v65-019",
@@ -12151,7 +10614,6 @@ window.M1_QUESTIONS = [
     "source": "MTO Driver’s Handbook, стр. 144",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "По указанному источнику MTO / Ontario.ca. Учебная формулировка.",
     "examSection": "rules",
     "topicL1": "rules",
     "topicL2": "traffic-light",
@@ -12163,7 +10625,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Воспринимать стрелку как разрешение ехать в любом направлении."
   },
   {
     "id": "m1-v65-020",
@@ -12181,7 +10644,6 @@ window.M1_QUESTIONS = [
     "source": "MTO Driver’s Handbook, стр. 122",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "По указанному источнику MTO / Ontario.ca. Учебная формулировка.",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "passing",
@@ -12193,7 +10655,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Полагать, что запрет обгона действует только для грузовиков."
   },
   {
     "id": "m1-v65-021",
@@ -12211,7 +10674,6 @@ window.M1_QUESTIONS = [
     "source": "MTO Driver’s Handbook, стр. 122",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "По указанному источнику MTO / Ontario.ca. Учебная формулировка.",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "speed",
@@ -12223,7 +10685,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Принимать предупреждение об изменении скорости за точное место начала нового ограничения."
   },
   {
     "id": "m1-v65-022",
@@ -12241,7 +10704,6 @@ window.M1_QUESTIONS = [
     "source": "MTO Driver’s Handbook, стр. 126",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "По указанному источнику MTO / Ontario.ca. Учебная формулировка.",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "hov",
@@ -12253,7 +10715,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Считать, что буфер можно пересекать в любом месте при свободной дороге."
   },
   {
     "id": "m1-v65-023",
@@ -12271,7 +10734,6 @@ window.M1_QUESTIONS = [
     "source": "MTO Driver’s Handbook, стр. 127",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "По указанному источнику MTO / Ontario.ca. Учебная формулировка.",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "road-geometry",
@@ -12283,7 +10745,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Путать узкий мост с разводным."
   },
   {
     "id": "m1-v65-024",
@@ -12301,7 +10764,6 @@ window.M1_QUESTIONS = [
     "source": "MTO Driver’s Handbook, стр. 127",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "По указанному источнику MTO / Ontario.ca. Учебная формулировка.",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "junction",
@@ -12313,7 +10775,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Считать, что основная дорога обязательно поворачивает."
   },
   {
     "id": "m1-v65-025",
@@ -12331,7 +10794,6 @@ window.M1_QUESTIONS = [
     "source": "MTO Driver’s Handbook, стр. 128",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "По указанному источнику MTO / Ontario.ca. Учебная формулировка.",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "curve",
@@ -12343,7 +10805,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Начинать замедление только в середине изгиба."
   },
   {
     "id": "m1-v65-026",
@@ -12361,7 +10824,6 @@ window.M1_QUESTIONS = [
     "source": "MTO Driver’s Handbook, стр. 128",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "По указанному источнику MTO / Ontario.ca. Учебная формулировка.",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "curve",
@@ -12373,7 +10835,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Путать предупреждение о резком повороте с предписанием повернуть на перекрёстке."
   },
   {
     "id": "m1-v65-027",
@@ -12391,7 +10854,6 @@ window.M1_QUESTIONS = [
     "source": "MTO Driver’s Handbook, стр. 128",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "По указанному источнику MTO / Ontario.ca. Учебная формулировка.",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "curve",
@@ -12403,7 +10865,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Ожидать только одного поворота."
   },
   {
     "id": "m1-v65-028",
@@ -12421,7 +10884,6 @@ window.M1_QUESTIONS = [
     "source": "MTO Driver’s Handbook, стр. 129",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "По указанному источнику MTO / Ontario.ca. Учебная формулировка.",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "road-geometry",
@@ -12433,7 +10895,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Считать обе полосы попутными."
   },
   {
     "id": "m1-v65-029",
@@ -12451,7 +10914,6 @@ window.M1_QUESTIONS = [
     "source": "MTO Driver’s Handbook, стр. 130",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "По указанному источнику MTO / Ontario.ca. Учебная формулировка.",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "cyclists",
@@ -12463,7 +10925,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Думать, что велосипедисты обязаны покинуть дорогу при приближении машины."
   },
   {
     "id": "m1-v65-030",
@@ -12481,7 +10944,6 @@ window.M1_QUESTIONS = [
     "source": "MTO Driver’s Handbook, стр. 132",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "По указанному источнику MTO / Ontario.ca. Учебная формулировка.",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "rail",
@@ -12493,7 +10955,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Путать предварительное предупреждение с местом пересечения путей."
   },
   {
     "id": "m1-v65-031",
@@ -12511,7 +10974,6 @@ window.M1_QUESTIONS = [
     "source": "MTO Driver’s Handbook, стр. 134",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "По указанному источнику MTO / Ontario.ca. Учебная формулировка.",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "school",
@@ -12523,7 +10985,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Не ждать автобуса, если остановка скрыта за подъёмом."
   },
   {
     "id": "m1-v65-032",
@@ -12541,7 +11004,6 @@ window.M1_QUESTIONS = [
     "source": "MTO Driver’s Handbook, стр. 137",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "По указанному источнику MTO / Ontario.ca. Учебная формулировка.",
     "examSection": "signs",
     "topicL1": "signs",
     "topicL2": "construction",
@@ -12553,7 +11015,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "misconception": "Считать закрытую полосу обычной полосой для обгона."
   },
   {
     "id": "m1-v66-001",
@@ -12572,7 +11035,6 @@ window.M1_QUESTIONS = [
     "source": "R.R.O. 1990, Reg. 596, s. 11 (в ред. O. Reg. 160/24); MTO Driver’s Handbook, стр. 112–113",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Проверено по официальному Driver’s Handbook (2026) и O. Reg. 160/24.",
     "examSection": "rules",
     "topicL1": "rules",
     "topicL2": "collision-reporting",
@@ -12603,7 +11065,6 @@ window.M1_QUESTIONS = [
     "source": "MTO Driver’s Handbook, «In a collision», стр. 112",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Проверено по официальному Driver’s Handbook (2026), стр. 112.",
     "examSection": "rules",
     "topicL1": "rules",
     "topicL2": "collision-reporting",
@@ -12634,7 +11095,6 @@ window.M1_QUESTIONS = [
     "source": "HTA s. 33, s. 7(5); Compulsory Automobile Insurance Act s. 3; MTO Driver’s Handbook, стр. 112, 186",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Проверено по HTA, CAIA и Driver’s Handbook (2026).",
     "examSection": "rules",
     "topicL1": "rules",
     "topicL2": "documents",
@@ -12665,7 +11125,6 @@ window.M1_QUESTIONS = [
     "source": "MTO Driver’s Handbook, «Emergency vehicles», стр. 98",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Проверено дословно по Driver’s Handbook (2026), стр. 98.",
     "examSection": "rules",
     "topicL1": "emergency-vehicles",
     "topicL2": "emergency-vehicles",
@@ -12696,7 +11155,6 @@ window.M1_QUESTIONS = [
     "source": "MTO Driver’s Handbook, стр. 98",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Проверено дословно по Driver’s Handbook (2026), стр. 98.",
     "examSection": "rules",
     "topicL1": "emergency-vehicles",
     "topicL2": "emergency-vehicles",
@@ -12714,7 +11172,7 @@ window.M1_QUESTIONS = [
     "id": "m1-v66-006",
     "topic": "Правила движения",
     "difficulty": "hard",
-    "q": "Какие скоростные пороги в Онтарио квалифицируются как опасное/агрессивное вождение (stunt driving)?",
+    "q": "В каких случаях сама скорость уже считается основанием для квалификации нарушения как stunt driving в Онтарио?",
     "options": [
       "Превышение на 40 км/ч и более при лимите ниже 80 км/ч, на 50 км/ч и более при лимите от 80 км/ч, либо сама скорость 150 км/ч и выше",
       "Превышение на 30 км/ч и более на любой дороге независимо от лимита",
@@ -12722,12 +11180,11 @@ window.M1_QUESTIONS = [
       "Только превышение на 50 км/ч и более на автомагистралях серии 400"
     ],
     "correct": 0,
-    "explanation": "По регламенту Онтарио (O. Reg. 455/07, s. 3, пп. 7 и 7.1; HTA s. 172; Ontario.ca, «Speeding and aggressive driving») действуют три скоростных порога stunt driving: 1) превышение на 40 км/ч и более при лимите ниже 80 км/ч; 2) превышение на 50 км/ч и более при лимите 80 км/ч и выше; 3) фактическая скорость 150 км/ч и выше в любом месте Онтарио (например, на трассе 110 км/ч уже 150 км/ч образуют stunt driving). Нарушение влечёт немедленное изъятие прав на 30 дней, эвакуацию транспорта на 14 дней и 6 штрафных баллов при осуждении.",
-    "misconception": "Забывать о самостоятельном пороге 150 км/ч на трассах с ограничением 110 км/ч.",
-    "source": "O. Reg. 455/07, s. 3 (пп. 7, 7.1); HTA s. 172; Ontario.ca (Speeding and aggressive driving)",
-    "v": 2,
+    "explanation": "При лимите ниже 80 км/ч порог превышения составляет 40 км/ч, при лимите от 80 км/ч — 50 км/ч. В обоих случаях порог включительный. Отдельное основание — скорость от 150 км/ч. Например, при лимите 110 км/ч достаточно разогнаться до 150 км/ч.",
+    "misconception": "Считать, что при лимите 110 км/ч порог всегда равен 160 км/ч.",
+    "source": "O. Reg. 455/07, s. 3, пп. 7, 7.0.1, 7.1 · HTA s. 172 · Ontario.ca, Speeding and aggressive driving",
+    "v": 3,
     "status": "VERIFIED",
-    "verification": "Проверено по актуальной странице ontario.ca/page/speeding-and-aggressive-driving и HTA s. 172.",
     "examSection": "rules",
     "topicL1": "rules",
     "topicL2": "speed",
@@ -12739,7 +11196,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "changed671": true
   },
   {
     "id": "m1-v66-007",
@@ -12758,7 +11216,6 @@ window.M1_QUESTIONS = [
     "source": "HTA s. 78.1, s. 78.1(5); Ontario.ca (Distracted driving)",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Проверено по HTA s. 78.1 и Ontario.ca.",
     "examSection": "rules",
     "topicL1": "rules",
     "topicL2": "distraction",
@@ -12776,20 +11233,19 @@ window.M1_QUESTIONS = [
     "id": "m1-v66-008",
     "topic": "Штрафные баллы",
     "difficulty": "medium",
-    "q": "При каком накопленном числе штрафных баллов (demerit points) начинающий водитель (M1 или M2) впервые получает приостановление прав и на какой срок?",
+    "q": "При каком суммарном числе штрафных баллов (demerit points) у начинающего водителя M1 или M2 приостанавливают действие прав на 60 дней?",
     "options": [
-      "При 9 и более баллах — приостановление на 60 дней",
+      "При 9 баллах и более",
       "При 4 баллах — приостановление на 90 дней",
       "При 6 баллах — приостановление на 30 дней",
       "При 15 и более баллах — приостановление на 30 дней"
     ],
     "correct": 0,
-    "explanation": "Для начинающих водителей (Level One и Level Two — M1/M2/G1/G2) действуют более строгие пороги: при 2+ баллах — первое предупредительное письмо, при 6 баллах — второе письмо, а при 9 и более баллах — приостановление прав на 60 дней (Driver’s Handbook, стр. 160). Порог 15 баллов (30 дней) относится к полностью лицензированным водителям.",
+    "explanation": "Для начинающих водителей при 2–5 баллах предусмотрено первое предупредительное письмо, при 6–8 — второе. При 9 и более баллах действие прав приостанавливают на 60 дней. За отдельные нарушения предусмотрены самостоятельные санкции.",
     "misconception": "Путать накопительный порог для новичков (9 баллов = 60 дней) с порогом для полного класса (15 баллов = 30 дней).",
-    "source": "MTO Driver’s Handbook, стр. 160; Ontario.ca (Understanding demerit points)",
-    "v": 1,
+    "source": "MTO Driver’s Handbook, стр. 160, 165 · Ontario.ca, Understanding demerit points",
+    "v": 2,
     "status": "VERIFIED",
-    "verification": "Проверено дословно по Driver’s Handbook (2026), стр. 160.",
     "examSection": "rules",
     "topicL1": "rules",
     "topicL2": "demerit-points",
@@ -12801,7 +11257,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "changed671": true
   },
   {
     "id": "m1-v66-009",
@@ -12820,7 +11277,6 @@ window.M1_QUESTIONS = [
     "source": "MTO Driver’s Handbook, стр. 160; Ontario.ca (Understanding demerit points)",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Проверено дословно по Driver’s Handbook (2026), стр. 160.",
     "examSection": "rules",
     "topicL1": "rules",
     "topicL2": "demerit-points",
@@ -12838,7 +11294,7 @@ window.M1_QUESTIONS = [
     "id": "m1-v66-010",
     "topic": "Штрафные баллы",
     "difficulty": "hard",
-    "q": "Водитель-новичок (M1 или M2) впервые осуждён по HTA за одно нарушение, за которое начисляется 4 или более штрафных баллов. Какая дополнительная мера предусмотрена системой возрастающих санкций (escalating sanctions)?",
+    "q": "Начинающий водитель M1 впервые признан виновным в одном нарушении, за которое предусмотрено не менее четырёх штрафных баллов. Какое приостановление прав предусмотрено системой возрастающих санкций для новичков?",
     "options": [
       "Штраф без влияния на срок действия водительских прав",
       "Немедленное аннулирование лицензии и пересдача с самого начала",
@@ -12846,12 +11302,11 @@ window.M1_QUESTIONS = [
       "Только предупредительное письмо без приостановления прав"
     ],
     "correct": 2,
-    "explanation": "Для начинающих водителей (M1/M2/G1/G2) действует система возрастающих санкций (escalating sanctions, O. Reg. 340/94 s. 9; Driver’s Handbook, стр. 165): при осуждении за любое одиночное нарушение на 4+ штрафных балла (или за нарушение ограничений новичка) в первый раз права приостанавливаются на 30 дней, во второй раз — на 90 дней, в третий раз в течение 5 лет — аннулируются.",
+    "explanation": "При первом таком нарушении срок составляет 30 дней. Это самостоятельное основание для санкции. Ждать накопления девяти баллов не требуется.",
     "misconception": "Думать, что до накопления 9 баллов новичку не грозит лишение прав за одиночное грубое нарушение на 4+ балла.",
-    "source": "MTO Driver’s Handbook, стр. 165; O. Reg. 340/94, s. 9",
-    "v": 1,
+    "source": "MTO Driver’s Handbook, стр. 165 · O. Reg. 340/94, Novice Drivers",
+    "v": 2,
     "status": "VERIFIED",
-    "verification": "Проверено по Driver’s Handbook (2026), стр. 165 и O. Reg. 340/94.",
     "examSection": "rules",
     "topicL1": "rules",
     "topicL2": "demerit-points",
@@ -12863,7 +11318,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "changed671": true
   },
   {
     "id": "m1-v66-011",
@@ -12877,12 +11333,11 @@ window.M1_QUESTIONS = [
       "До 0,08% для обоих, если нет признаков опьянения"
     ],
     "correct": 1,
-    "explanation": "В Онтарио правило нулевой терпимости к алкоголю (0,00% BAC) действует одновременно для двух категорий: 1) всех водителей в возрасте 21 года и младше (независимо от класса прав, даже с полным M или G); 2) всех начинающих водителей (M1, M2, G1, G2) любого возраста (HTA s. 44.1, s. 44.2; Ontario.ca, «Impaired driving»). Поэтому для обоих указанных водителей допустим строго ноль.",
+    "explanation": "Оба водителя обязаны соблюдать нулевой уровень алкоголя. В первом случае водителю ещё не исполнилось 22 года. Во втором действует правило для начинающих водителей M1 и M2 любого возраста.",
     "misconception": "Считать, что получение полного класса M до 22 лет или возраст старше 21 года на M2 снимает требование нулевого алкоголя.",
-    "source": "HTA s. 44.1, s. 44.2; Ontario.ca (Impaired driving)",
+    "source": "Ontario.ca, Impaired driving · MTO Motorcycle Handbook, Level One and Level Two",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Проверено по HTA s. 44.1–44.2 и ontario.ca/page/impaired-driving.",
     "examSection": "rules",
     "topicL1": "licensing",
     "topicL2": "m1-restrictions",
@@ -12908,12 +11363,11 @@ window.M1_QUESTIONS = [
       "7 дней"
     ],
     "correct": 3,
-    "explanation": "С 1 января 2026 года в Онтарио за первое нарушение в диапазоне предупреждения (warn range, 0,05–0,079 BAC) предусмотрено немедленное административное приостановление прав на 7 дней (плюс штраф 250 CAD и обязательная учебная программа; за второе нарушение в течение 10 лет — 14 дней, за третье — 30 дней). Важно: 0,08 BAC и выше — отдельная уголовная категория с 90-дневным приостановлением, а для водителей M1/M2 и лиц 21 года и младше действует строгий запрет 0,00% BAC.",
+    "explanation": "С 1 января 2026 года при первом нарушении в этом диапазоне права приостанавливают на 7 дней. Также предусмотрены административный штраф 250 долларов и обязательный восьмичасовой курс. При повторном нарушении срок составляет 14 дней, при третьем и последующих — 30 дней. Для определения повторности учитывают предыдущие санкции за 10 лет по правилам HTA. Показатель 0,08 уже выходит за пределы этого диапазона. С M1 или M2 допустимый уровень алкоголя равен нулю.",
     "misconception": "Ориентироваться на прежний 3-дневный срок, действовавший до 1 января 2026 года, либо путать warn range с нулевым лимитом для M1/M2.",
-    "source": "Ontario.ca (Impaired driving, нормы с 1 января 2026 г.); HTA s. 48",
+    "source": "Ontario.ca, Impaired driving · HTA s. 48(14)–(15) · MTO Motorcycle Handbook, Level One and Level Two",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Проверено по актуальной странице ontario.ca/page/impaired-driving (2026).",
     "examSection": "rules",
     "topicL1": "rules",
     "topicL2": "impaired",
@@ -12939,12 +11393,11 @@ window.M1_QUESTIONS = [
       "Приостановление прав на 7 дней без эвакуации транспорта"
     ],
     "correct": 2,
-    "explanation": "Отказ от прохождения законного теста на алкоголь или наркотики влечёт те же немедленные административные последствия на месте, что и превышение 0,08 BAC: приостановление водительских прав на 90 дней и помещение транспортного средства на штрафстоянку на 7 дней (а также уголовное обвинение) — Ontario.ca, «Impaired driving».",
+    "explanation": "При отказе выполнить законное требование о проверке предусмотрены немедленное приостановление прав на 90 дней и задержание транспортного средства на 7 дней. Те же две меры применяют при BAC 0,08 и выше. Возможны и другие последствия, в том числе уголовное преследование.",
     "misconception": "Считать, что отказ от алкотестера помогает избежать изъятия прав.",
     "source": "Ontario.ca (Impaired driving); HTA s. 48.3",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Проверено по ontario.ca/page/impaired-driving.",
     "examSection": "rules",
     "topicL1": "rules",
     "topicL2": "impaired",
@@ -12975,7 +11428,6 @@ window.M1_QUESTIONS = [
     "source": "MTO Motorcycle Handbook, стр. 10",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Проверено по официальному Motorcycle Handbook (2026), стр. 10.",
     "examSection": "rules",
     "topicL1": "licensing",
     "topicL2": "m2-process",
@@ -13006,7 +11458,6 @@ window.M1_QUESTIONS = [
     "source": "MTO Motorcycle Handbook, стр. 8 («Graduated licensing»); Ontario.ca (Get a motorcycle licence)",
     "v": 2,
     "status": "VERIFIED",
-    "verification": "Проверено по официальному Motorcycle Handbook (2026), стр. 8.",
     "examSection": "rules",
     "topicL1": "licensing",
     "topicL2": "m2-process",
@@ -13037,7 +11488,6 @@ window.M1_QUESTIONS = [
     "source": "MTO Driver’s Handbook, «Parking along roadways», стр. 79",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Проверено дословно по Driver’s Handbook (2026), стр. 79.",
     "examSection": "rules",
     "topicL1": "parking",
     "topicL2": "parking",
@@ -13068,7 +11518,6 @@ window.M1_QUESTIONS = [
     "source": "MTO Driver’s Handbook, «Parking along roadways», стр. 79",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Проверено дословно по Driver’s Handbook (2026), стр. 79.",
     "examSection": "rules",
     "topicL1": "parking",
     "topicL2": "parking",
@@ -13086,20 +11535,19 @@ window.M1_QUESTIONS = [
     "id": "m1-v66-018",
     "topic": "Правила движения",
     "difficulty": "medium",
-    "q": "Вы приближаетесь сзади к остановившемуся трамваю (streetcar) на улице без выделенного островка безопасности для пассажиров, и открыты двери для посадки/высадки. Что вы обязаны сделать?",
+    "q": "Перед вами в центре улицы остановился трамвай (streetcar) для посадки и высадки. Вы подъезжаете сзади. Выделенной зоны безопасности для пассажиров нет. Как поступить?",
     "options": [
       "Осторожно объехать трамвай слева, если встречная полоса свободна",
       "Медленно проехать справа от трамвая, подав звуковой сигнал пешеходам",
-      "Остановиться минимум за 2 метра до задних дверей и ждать, пока пассажиры безопасно завершат посадку или высадку",
+      "Остановиться минимум за 2 м до ближайшей пассажирской двери и дождаться безопасного окончания посадки и высадки",
       "Остановиться ровно напротив передних дверей трамвая и дождаться закрытия дверей"
     ],
     "correct": 2,
-    "explanation": "На двусторонней дороге трамваи обгоняют справа, а при остановке трамвая без выделенной посадочной площадки водитель обязан остановиться минимум за 2 метра позади задних дверей и ждать, пока пассажиры безопасно войдут или выйдут и окажутся на тротуаре (HTA s. 166; Driver’s Handbook, стр. 78).",
-    "misconception": "Пытаться объехать остановившийся трамвай слева на двусторонней улице или проехать мимо открытых дверей.",
-    "source": "MTO Driver’s Handbook, «Passing streetcars», стр. 78; HTA s. 166",
-    "v": 1,
+    "explanation": "Отсчёт ведут назад от ближайшей к вам двери, которой могут воспользоваться пассажиры. Ждите, пока входящие сядут, а вышедшие безопасно доберутся до края улицы. Затем убедитесь, что путь свободен.",
+    "misconception": "Отмерять два метра от передней двери или сразу начинать движение, как только двери закрылись.",
+    "source": "HTA s. 166(1) · MTO Driver’s Handbook, стр. 78",
+    "v": 2,
     "status": "VERIFIED",
-    "verification": "Проверено дословно по Driver’s Handbook (2026), стр. 78 и HTA s. 166.",
     "examSection": "rules",
     "topicL1": "sharing-road",
     "topicL2": "transit",
@@ -13111,7 +11559,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "changed671": true
   },
   {
     "id": "m1-v66-019",
@@ -13130,7 +11579,6 @@ window.M1_QUESTIONS = [
     "source": "HTA s. 149(1)(a); MTO Driver’s Handbook, стр. 75",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Проверено по тексту HTA s. 149(1)(a) с точным условием ограниченного обзора.",
     "examSection": "rules",
     "topicL1": "rules",
     "topicL2": "passing",
@@ -13161,7 +11609,6 @@ window.M1_QUESTIONS = [
     "source": "MTO Motorcycle Handbook, стр. 56; HTA s. 150",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Проверено дословно по Motorcycle Handbook (2026), стр. 56.",
     "examSection": "rules",
     "topicL1": "rules",
     "topicL2": "passing",
@@ -13192,7 +11639,6 @@ window.M1_QUESTIONS = [
     "source": "HTA s. 148.1; MTO Driver’s Handbook, стр. 75, 108",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Проверено по HTA s. 148.1 и Driver’s Handbook (2026), стр. 75.",
     "examSection": "rules",
     "topicL1": "sharing-road",
     "topicL2": "passing",
@@ -13210,7 +11656,7 @@ window.M1_QUESTIONS = [
     "id": "m1-v66-022",
     "topic": "Железная дорога",
     "difficulty": "easy",
-    "q": "На каком минимальном расстоянии от ближайшего рельса или шлагбаума необходимо остановиться на железнодорожном переезде при приближении поезда?",
+    "q": "К переезду приближается поезд. Какое минимальное расстояние до ближайшего рельса или шлагбаума рекомендует оставить MTO при остановке?",
     "options": [
       "Не ближе 5 метров",
       "Не ближе 20 метров",
@@ -13218,12 +11664,11 @@ window.M1_QUESTIONS = [
       "Не ближе 15 метров"
     ],
     "correct": 0,
-    "explanation": "При приближении поезда или включённых сигналах переезда водитель обязан остановиться минимум за 5 метров от ближайшего рельса или шлагбаума (Driver’s Handbook, стр. 57; HTA s. 163). Не путайте с 15 м (запрет парковки у переезда) и 20 м (остановка позади школьного автобуса).",
+    "explanation": "По руководству MTO остановитесь минимум за 5 м до ближайшего рельса или шлагбаума. В ст. 163(1) при предупреждающем сигнале или указании сигнальщика расстояние в 5 м отсчитывается от ближайшего рельса. Дождитесь окончания мигания и полного подъёма шлагбаума. Перед выездом убедитесь, что путь свободен.",
     "misconception": "Путать 5 м (остановка перед поездом), 15 м (парковка у ж/д переезда) и 20 м (остановка за школьным автобусом).",
-    "source": "MTO Driver’s Handbook, «Stopping at railway crossings», стр. 57; HTA s. 163",
-    "v": 1,
+    "source": "MTO Driver’s Handbook, стр. 57–58, Stopping at railway crossings · HTA s. 163(1)",
+    "v": 2,
     "status": "VERIFIED",
-    "verification": "Проверено дословно по Driver’s Handbook (2026), стр. 57.",
     "examSection": "rules",
     "topicL1": "rules",
     "topicL2": "railway",
@@ -13235,7 +11680,8 @@ window.M1_QUESTIONS = [
     "examEligible": true,
     "studyEligible": true,
     "needsReview": false,
-    "verificationStatus": "VERIFIED"
+    "verificationStatus": "VERIFIED",
+    "changed671": true
   },
   {
     "id": "m1-v66-023",
@@ -13249,12 +11695,11 @@ window.M1_QUESTIONS = [
       "Школьный автобус остановится только в учебные часы с 8:00 до 16:00"
     ],
     "correct": 2,
-    "explanation": "По правилам Онтарио школьные автобусы обязаны останавливаться на всех железнодорожных переездах — независимо от того, оборудованы ли они шлагбаумами и сигналами (Driver’s Handbook, стр. 58). Двигаясь за школьным или рейсовым автобусом, держите запас дистанции и будьте готовы остановиться.",
+    "explanation": "По руководству MTO школьные автобусы останавливаются на всех железнодорожных переездах. Даже если шлагбаум поднят, оставьте дистанцию и будьте готовы к остановке автобуса.",
     "misconception": "Ожидать, что при поднятом шлагбауме школьный автобус не станет останавливаться перед путями.",
-    "source": "MTO Driver’s Handbook, стр. 58",
+    "source": "MTO Driver’s Handbook, стр. 58, 60, Stopping at railway crossings, School buses",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Проверено дословно по Driver’s Handbook (2026), стр. 58.",
     "examSection": "rules",
     "topicL1": "rules",
     "topicL2": "railway",
@@ -13285,7 +11730,6 @@ window.M1_QUESTIONS = [
     "source": "MTO Driver’s Handbook, стр. 46 (Diagram 2-13, «Bike boxes»)",
     "v": 2,
     "status": "VERIFIED",
-    "verification": "Проверено дословно по Driver’s Handbook (2026), стр. 46.",
     "examSection": "rules",
     "topicL1": "vulnerable-users",
     "topicL2": "sharing-road",
@@ -13316,7 +11760,6 @@ window.M1_QUESTIONS = [
     "source": "MTO Driver’s Handbook, стр. 69 («Pull over for emergency vehicles»)",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Проверено дословно по Driver’s Handbook (2026), стр. 69.",
     "examSection": "rules",
     "topicL1": "roundabout",
     "topicL2": "roundabout",
@@ -13347,7 +11790,6 @@ window.M1_QUESTIONS = [
     "source": "MTO Driver’s Handbook, стр. 73, 124",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Проверено по Driver’s Handbook (2026), стр. 73, 124.",
     "examSection": "rules",
     "topicL1": "road-markings",
     "topicL2": "lane-markings",
@@ -13378,7 +11820,6 @@ window.M1_QUESTIONS = [
     "source": "MTO Driver’s Handbook, «Transit priority signals», стр. 145",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Проверено дословно по Driver’s Handbook (2026), стр. 145.",
     "examSection": "rules",
     "topicL1": "traffic-light",
     "topicL2": "traffic-lights",
@@ -13409,7 +11850,6 @@ window.M1_QUESTIONS = [
     "source": "MTO Driver’s Handbook, «Fully protected left turn», стр. 146",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Проверено дословно по Driver’s Handbook (2026), стр. 146.",
     "examSection": "rules",
     "topicL1": "traffic-light",
     "topicL2": "traffic-lights",
@@ -13440,12 +11880,11 @@ window.M1_QUESTIONS = [
     "source": "MTO Driver’s Handbook, «Pedestrian signals», стр. 148",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Проверено по Driver’s Handbook (2026), стр. 148.",
     "examSection": "rules",
     "topicL1": "pedestrians",
     "topicL2": "pedestrians",
     "topicL3": "flashing-hand-yield",
-    "conceptId": "rules.pedestrians.flashing-orange-hand",
+    "conceptId": "intersection.green-pedestrians",
     "signId": "",
     "signFamily": "",
     "licensingTag": false,
@@ -13471,7 +11910,6 @@ window.M1_QUESTIONS = [
     "source": "MTO Driver’s Handbook, стр. 151 (Diagram 3-3, «Continuity lines»)",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Проверено дословно по Driver’s Handbook (2026), стр. 151.",
     "examSection": "rules",
     "topicL1": "road-markings",
     "topicL2": "road-markings",
@@ -13502,7 +11940,6 @@ window.M1_QUESTIONS = [
     "source": "MTO Motorcycle Handbook, «Starting on a hill», стр. 56",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Проверено дословно по Motorcycle Handbook (2026), стр. 56.",
     "examSection": "motorcycle",
     "topicL1": "gears",
     "topicL2": "gears",
@@ -13533,7 +11970,6 @@ window.M1_QUESTIONS = [
     "source": "MTO Motorcycle Handbook, «Vehicles turning left in front of you», стр. 57",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Проверено дословно по Motorcycle Handbook (2026), стр. 57.",
     "examSection": "motorcycle",
     "topicL1": "intersection",
     "topicL2": "position",
@@ -13564,7 +12000,6 @@ window.M1_QUESTIONS = [
     "source": "MTO Motorcycle Handbook, стр. 60; Driver’s Handbook, стр. 86",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Проверено по Motorcycle Handbook (2026), стр. 60 и Driver’s Handbook, стр. 86.",
     "examSection": "motorcycle",
     "topicL1": "motorcycle",
     "topicL2": "adverse-conditions",
@@ -13595,7 +12030,6 @@ window.M1_QUESTIONS = [
     "source": "MTO Motorcycle Handbook, «Driving in fog», стр. 65–66",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Проверено дословно по Motorcycle Handbook (2026), стр. 65–66.",
     "examSection": "motorcycle",
     "topicL1": "visibility",
     "topicL2": "adverse-conditions",
@@ -13626,7 +12060,6 @@ window.M1_QUESTIONS = [
     "source": "MTO Driver’s Handbook, стр. 109 («Ice»); Motorcycle Handbook, стр. 66–67",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Проверено дословно по Driver’s Handbook (2026), стр. 109 и Motorcycle Handbook, стр. 66–67.",
     "examSection": "motorcycle",
     "topicL1": "surface",
     "topicL2": "adverse-conditions",
@@ -13657,7 +12090,6 @@ window.M1_QUESTIONS = [
     "source": "MTO Motorcycle Handbook, стр. 81",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Проверено дословно по Motorcycle Handbook (2026), стр. 81.",
     "examSection": "motorcycle",
     "topicL1": "inspection",
     "topicL2": "tyre-tread-pressure",
@@ -13688,7 +12120,6 @@ window.M1_QUESTIONS = [
     "source": "MTO Motorcycle Handbook, «Check your mirrors», стр. 40",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Проверено дословно по Motorcycle Handbook (2026), стр. 40.",
     "examSection": "motorcycle",
     "topicL1": "visibility",
     "topicL2": "mirrors-adjust",
@@ -13719,7 +12150,6 @@ window.M1_QUESTIONS = [
     "source": "MTO Motorcycle Handbook, «Distance behind», стр. 48",
     "v": 2,
     "status": "VERIFIED",
-    "verification": "Проверено дословно по Motorcycle Handbook (2026), стр. 48.",
     "examSection": "motorcycle",
     "topicL1": "distance",
     "topicL2": "space-cushion-purpose",
@@ -13750,7 +12180,6 @@ window.M1_QUESTIONS = [
     "source": "MTO Motorcycle Handbook, «Driving along», стр. 33",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Проверено дословно по Motorcycle Handbook (2026), стр. 33.",
     "examSection": "motorcycle",
     "topicL1": "prep",
     "topicL2": "controls",
@@ -13781,7 +12210,6 @@ window.M1_QUESTIONS = [
     "source": "MTO Motorcycle Handbook, «Driving over objects», стр. 73",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Проверено дословно по Motorcycle Handbook (2026), стр. 73.",
     "examSection": "motorcycle",
     "topicL1": "emergency",
     "topicL2": "emergency",
@@ -13812,7 +12240,6 @@ window.M1_QUESTIONS = [
     "source": "MTO Motorcycle Handbook, стр. 15; Ontario.ca (Impaired driving)",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Проверено дословно по Motorcycle Handbook (2026), стр. 15.",
     "examSection": "motorcycle",
     "topicL1": "prep",
     "topicL2": "visibility",
@@ -13843,7 +12270,6 @@ window.M1_QUESTIONS = [
     "source": "MTO Motorcycle Handbook, «Animals on the road», стр. 74",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Проверено дословно по Motorcycle Handbook (2026), стр. 74.",
     "examSection": "motorcycle",
     "topicL1": "emergency",
     "topicL2": "emergency",
@@ -13874,7 +12300,6 @@ window.M1_QUESTIONS = [
     "source": "MTO Motorcycle Handbook, «Emergency stops / threshold braking», стр. 72",
     "v": 1,
     "status": "VERIFIED",
-    "verification": "Проверено дословно по Motorcycle Handbook (2026), стр. 72.",
     "examSection": "motorcycle",
     "topicL1": "braking",
     "topicL2": "locked-wheel-release",
@@ -13885,6 +12310,1483 @@ window.M1_QUESTIONS = [
     "licensingTag": false,
     "examEligible": true,
     "studyEligible": true,
+    "needsReview": false,
+    "verificationStatus": "VERIFIED"
+  },
+  {
+    "id": "m1-v67-001",
+    "topic": "Дорожные знаки",
+    "difficulty": "easy",
+    "q": "Какое ограничение указано на этой учебной табличке?",
+    "options": [
+      "Запрещена работа двигателя на холостом ходу более 3 минут",
+      "Парковка разрешена не более чем на 3 минуты",
+      "Въезд транспортных средств с бензиновым двигателем запрещён",
+      "Минимальная дистанция между автомобилями — 3 метра"
+    ],
+    "correct": 0,
+    "explanation": "Надпись NO IDLING OVER 3 MINUTES на этой табличке ограничивает работу двигателя на холостом ходу тремя минутами. Это упражнение на чтение надписи. Местные правила могут отличаться.",
+    "misconception": "Считать три минуты общим лимитом во всём Онтарио.",
+    "source": "Учебный пример чтения таблички · MTO Driver’s Handbook, стр. 119, Regulatory signs",
+    "v": 2,
+    "status": "VERIFIED",
+    "examSection": "signs",
+    "topicL1": "signs",
+    "topicL2": "parking",
+    "topicL3": "reg-no-idling",
+    "conceptId": "sign.reg-no-idling",
+    "signId": "reg-no-idling",
+    "signFamily": "parking",
+    "licensingTag": false,
+    "examEligible": false,
+    "studyEligible": true,
+    "hideSignImage": false,
+    "needsReview": false,
+    "verificationStatus": "VERIFIED",
+    "changed671": true
+  },
+  {
+    "id": "m1-v67-002",
+    "topic": "Дорожные знаки",
+    "difficulty": "easy",
+    "q": "Какое требование устанавливает этот знак перед перекрёстком?",
+    "options": [
+      "Обязательная остановка перед перекрёстком при любом сигнале светофора",
+      "Не въезжать на перекрёсток, если за ним нет места для свободного проезда",
+      "Поворот налево и разворот на перекрёстке запрещены",
+      "Уступить дорогу всем транспортным средствам, выезжающим справа"
+    ],
+    "correct": 1,
+    "explanation": "Знак «DO NOT BLOCK INTERSECTION» напоминает, что даже на зелёный сигнал нельзя выезжать на перекрёсток, если за ним затор и вы перекроете поперечное движение.",
+    "misconception": "Въезжать на зелёный, хотя из-за затора придётся остановиться поперёк перекрёстка.",
+    "source": "MTO Driver’s Handbook, «Regulatory signs»",
+    "v": 1,
+    "status": "VERIFIED",
+    "examSection": "signs",
+    "topicL1": "signs",
+    "topicL2": "prohibited-manoeuvre",
+    "topicL3": "reg-do-not-block-intersection",
+    "conceptId": "sign.reg-do-not-block-intersection",
+    "signId": "reg-do-not-block-intersection",
+    "signFamily": "prohibited-manoeuvre",
+    "licensingTag": false,
+    "examEligible": true,
+    "studyEligible": true,
+    "hideSignImage": false,
+    "needsReview": false,
+    "verificationStatus": "VERIFIED"
+  },
+  {
+    "id": "m1-v67-003",
+    "topic": "Дорожные знаки",
+    "difficulty": "easy",
+    "q": "Что означает этот регулирующий знак с ромбом и символом велосипеда?",
+    "options": [
+      "Впереди велосипедный переезд — снизьте скорость",
+      "Движение велосипедов на этом участке запрещено",
+      "Данная полоса выделена только для движения велосипедистов",
+      "Мотоциклам разрешено делить полосу с велосипедистами"
+    ],
+    "correct": 2,
+    "explanation": "Белый знак с чёрным ромбом, пиктограммой велосипеда и надписью ONLY обозначает выделенную полосу только для велосипедов (reserved bicycle lane).",
+    "misconception": "Считать, что мотоциклист может ехать по велополосе из-за небольших размеров мотоцикла.",
+    "source": "MTO Driver’s Handbook, «Regulatory signs»",
+    "v": 1,
+    "status": "VERIFIED",
+    "examSection": "signs",
+    "topicL1": "signs",
+    "topicL2": "cyclists",
+    "topicL3": "reg-bicycle-lane",
+    "conceptId": "sign.reg-bicycle-lane",
+    "signId": "reg-bicycle-lane",
+    "signFamily": "cyclists",
+    "licensingTag": false,
+    "examEligible": true,
+    "studyEligible": true,
+    "hideSignImage": false,
+    "needsReview": false,
+    "verificationStatus": "VERIFIED"
+  },
+  {
+    "id": "m1-v67-004",
+    "topic": "Дорожные знаки",
+    "difficulty": "easy",
+    "q": "О чём информирует этот зелёный дорожный знак?",
+    "options": [
+      "Въезд для всех моторных транспортных средств закрыт",
+      "Впереди стоянка для велосипедов",
+      "Проезд велосипедистов разрешён только по тротуару",
+      "Эта дорога является официальным велосипедным маршрутом"
+    ],
+    "correct": 3,
+    "explanation": "Bicycle Route обозначает велосипедный маршрут по общей дороге. Ожидайте велосипедистов. При обгоне оставляйте не менее метра там, где это практически возможно.",
+    "misconception": "Путать указатель велосипедного маршрута со знаком выделенной велополосы.",
+    "source": "MTO Driver’s Handbook, Sharing the road · HTA s. 148(6.1)",
+    "v": 1,
+    "status": "VERIFIED",
+    "examSection": "signs",
+    "topicL1": "signs",
+    "topicL2": "cyclists",
+    "topicL3": "reg-bicycle-route",
+    "conceptId": "sign.reg-bicycle-route",
+    "signId": "reg-bicycle-route",
+    "signFamily": "cyclists",
+    "licensingTag": false,
+    "examEligible": true,
+    "studyEligible": true,
+    "hideSignImage": false,
+    "needsReview": false,
+    "verificationStatus": "VERIFIED"
+  },
+  {
+    "id": "m1-v67-005",
+    "topic": "Дорожные знаки",
+    "difficulty": "easy",
+    "q": "Что означает этот дорожный знак?",
+    "options": [
+      "Впереди начинается дополнительная полоса для обгона",
+      "Впереди правая полоса заканчивается и сужается",
+      "Впереди начинается дорога с двусторонним движением",
+      "Обгон на следующем участке дороги запрещён"
+    ],
+    "correct": 0,
+    "explanation": "Знак «PASSING LANE AHEAD» предупреждает о начале дополнительной полосы для обгона. Если вы не обгоняете, держитесь правой полосы.",
+    "misconception": "Принимать дополнительную полосу впереди за сужение дороги.",
+    "source": "Учебная схема PASSING LANE AHEAD · MTO Driver’s Handbook, стр. 125, Passing lanes",
+    "v": 1,
+    "status": "VERIFIED",
+    "examSection": "signs",
+    "topicL1": "signs",
+    "topicL2": "passing",
+    "topicL3": "reg-passing-lane-ahead",
+    "conceptId": "sign.reg-passing-lane-ahead",
+    "signId": "reg-passing-lane-ahead",
+    "signFamily": "passing",
+    "licensingTag": false,
+    "examEligible": true,
+    "studyEligible": true,
+    "hideSignImage": false,
+    "needsReview": false,
+    "verificationStatus": "VERIFIED"
+  },
+  {
+    "id": "m1-v67-006",
+    "topic": "Дорожные знаки",
+    "difficulty": "easy",
+    "q": "Что означает этот знак над полосами движения?",
+    "options": [
+      "Из правой полосы можно ехать прямо или съехать направо",
+      "Если вы остаётесь в правой полосе, вы обязаны съехать с дороги",
+      "Съезд с автомагистрали впереди закрыт",
+      "Левая полоса предназначена только для разворота"
+    ],
+    "correct": 1,
+    "explanation": "Жёлтая панель EXIT расположена под правой стрелкой. Полоса под ней уходит на съезд. Если вам нужно прямо, заранее и безопасно перестройтесь левее.",
+    "misconception": "Думать, что из правой полосы можно продолжить движение прямо мимо съезда.",
+    "source": "MTO Driver’s Handbook, стр. 138–139, Information and direction signs",
+    "v": 1,
+    "status": "VERIFIED",
+    "examSection": "signs",
+    "topicL1": "signs",
+    "topicL2": "lanes-direction",
+    "topicL3": "reg-exit-only",
+    "conceptId": "sign.reg-exit-only",
+    "signId": "reg-exit-only",
+    "signFamily": "lanes-direction",
+    "licensingTag": false,
+    "examEligible": true,
+    "studyEligible": true,
+    "hideSignImage": false,
+    "needsReview": false,
+    "verificationStatus": "VERIFIED"
+  },
+  {
+    "id": "m1-v67-007",
+    "topic": "Дорожные знаки",
+    "difficulty": "easy",
+    "q": "Что разрешает этот дорожный знак?",
+    "options": [
+      "Парковку мотоциклов на срок до 30 минут",
+      "Разгрузку товаров, но не посадку пассажиров",
+      "Кратковременную остановку только для посадки или высадки пассажиров, но не для грузов",
+      "Стоянку только маршрутных автобусов"
+    ],
+    "correct": 2,
+    "explanation": "Знак зоны посадки пассажиров разрешает кратковременную остановку исключительно для посадки или высадки пассажиров, но не для погрузки/разгрузки товаров.",
+    "misconception": "Считать, что здесь можно поставить машину и уйти за пассажиром.",
+    "source": "Учебный пример чтения таблички · MTO Driver’s Handbook, стр. 120, No standing",
+    "v": 1,
+    "status": "VERIFIED",
+    "examSection": "signs",
+    "topicL1": "signs",
+    "topicL2": "parking",
+    "topicL3": "reg-passenger-loading-only",
+    "conceptId": "sign.reg-passenger-loading-only",
+    "signId": "reg-passenger-loading-only",
+    "signFamily": "parking",
+    "licensingTag": false,
+    "examEligible": false,
+    "studyEligible": true,
+    "hideSignImage": false,
+    "needsReview": false,
+    "verificationStatus": "VERIFIED"
+  },
+  {
+    "id": "m1-v67-008",
+    "topic": "Дорожные знаки",
+    "difficulty": "easy",
+    "q": "О чём предупреждает этот знак перед перекрёстком?",
+    "options": [
+      "Впереди светофор с неработающими сигналами",
+      "На перекрёстке запрещён правый поворот на красный свет",
+      "Впереди зона контроля средней скорости на трассе",
+      "На перекрёстке камера фиксирует проезд на красный свет"
+    ],
+    "correct": 3,
+    "explanation": "Знак «RED LIGHT CAMERA» предупреждает, что на перекрёстке работает автоматическая камера фиксации проезда на красный сигнал светофора.",
+    "misconception": "Принимать предупреждение о камере за запрет поворота направо на красный.",
+    "source": "MTO Driver’s Handbook, Traffic lights · HTA, Red light camera system",
+    "v": 2,
+    "status": "VERIFIED",
+    "examSection": "signs",
+    "topicL1": "signs",
+    "topicL2": "junction",
+    "topicL3": "reg-red-light-camera",
+    "conceptId": "sign.reg-red-light-camera",
+    "signId": "reg-red-light-camera",
+    "signFamily": "junction",
+    "licensingTag": false,
+    "examEligible": true,
+    "studyEligible": true,
+    "hideSignImage": false,
+    "needsReview": false,
+    "verificationStatus": "VERIFIED",
+    "changed671": true
+  },
+  {
+    "id": "m1-v67-009",
+    "topic": "Дорожные знаки",
+    "difficulty": "easy",
+    "q": "Над вашей полосой установлен этот знак направления движения. Какой манёвр он предписывает?",
+    "options": [
+      "Из этой полосы следует повернуть направо",
+      "Поворот направо запрещён",
+      "Впереди опасный поворот направо",
+      "Разрешено движение прямо или направо по выбору"
+    ],
+    "correct": 0,
+    "explanation": "Стрелка указывает направление движения из этой полосы. Выполняйте правый поворот, когда это разрешено сигналом и безопасно.",
+    "misconception": "Считать, что из этой полосы можно проехать прямо.",
+    "source": "MTO Driver’s Handbook, стр. 119, 123 · Reg. 615, Signs",
+    "v": 2,
+    "status": "VERIFIED",
+    "examSection": "signs",
+    "topicL1": "signs",
+    "topicL2": "lanes-direction",
+    "topicL3": "reg-turn-right-only",
+    "conceptId": "sign.reg-turn-right-only",
+    "signId": "reg-turn-right-only",
+    "signFamily": "lanes-direction",
+    "licensingTag": false,
+    "examEligible": true,
+    "studyEligible": true,
+    "hideSignImage": false,
+    "needsReview": false,
+    "verificationStatus": "VERIFIED",
+    "changed671": true
+  },
+  {
+    "id": "m1-v67-010",
+    "topic": "Дорожные знаки",
+    "difficulty": "easy",
+    "q": "Как читать знак с зелёным кругом вокруг символа в Онтарио?",
+    "options": [
+      "Запрещающий знак (prohibitive sign)",
+      "Действие внутри круга разрешено или обязательно в зависимости от знака",
+      "Предупреждающий знак о дорожных работах",
+      "Знак приоритета на нерегулируемом перекрёстке"
+    ],
+    "correct": 1,
+    "explanation": "Смысл зависит от символа и места установки. Например, знак может разрешать движение определённого вида транспорта или предписывать направление из полосы.",
+    "misconception": "Решать по одному цвету, что любой показанный манёвр остаётся на усмотрение водителя.",
+    "source": "MTO Driver’s Handbook, стр. 119, Regulatory signs",
+    "v": 2,
+    "status": "VERIFIED",
+    "examSection": "signs",
+    "topicL1": "signs",
+    "topicL2": "community-permission",
+    "topicL3": "reg-permissive-green-circle",
+    "conceptId": "sign.reg-permissive-green-circle",
+    "signId": "reg-permissive-green-circle",
+    "signFamily": "community-permission",
+    "licensingTag": false,
+    "examEligible": true,
+    "studyEligible": true,
+    "hideSignImage": false,
+    "needsReview": false,
+    "verificationStatus": "VERIFIED",
+    "changed671": true
+  },
+  {
+    "id": "m1-v67-011",
+    "topic": "Дорожные знаки",
+    "difficulty": "easy",
+    "q": "Что обозначает красный круг с диагональной перечёркивающей линией на дорожном знаке в Онтарио?",
+    "options": [
+      "Осторожность в зоне дорожных работ",
+      "Разрешение выполнить показанный манёвр",
+      "Запрет действия или манёвра, изображённого внутри круга",
+      "Информацию о ближайших объектах сервиса"
+    ],
+    "correct": 2,
+    "explanation": "Красный круг с диагональной полосой — стандартный символ запрета (prohibition) в Онтарио: действие внутри круга запрещено.",
+    "misconception": "Считать запрет недействительным, если под символом нет поясняющего текста.",
+    "source": "MTO Driver’s Handbook, «Regulatory signs»",
+    "v": 1,
+    "status": "VERIFIED",
+    "examSection": "signs",
+    "topicL1": "signs",
+    "topicL2": "prohibited-manoeuvre",
+    "topicL3": "reg-prohibitive-red-circle",
+    "conceptId": "sign.reg-prohibitive-red-circle",
+    "signId": "reg-prohibitive-red-circle",
+    "signFamily": "prohibited-manoeuvre",
+    "licensingTag": false,
+    "examEligible": true,
+    "studyEligible": true,
+    "hideSignImage": false,
+    "needsReview": false,
+    "verificationStatus": "VERIFIED"
+  },
+  {
+    "id": "m1-v67-012",
+    "topic": "Дорожные знаки",
+    "difficulty": "easy",
+    "q": "Кому разрешено парковаться в зоне действия этого знака?",
+    "options": [
+      "Любому водителю на срок не более 5 минут",
+      "Мотоциклам и мопедам, так как они занимают мало места",
+      "Любому водителю, если он остаётся внутри транспортного средства",
+      "Водителю или пассажиру с действующим разрешением, если оно размещено на виду"
+    ],
+    "correct": 3,
+    "explanation": "Разрешение на доступную парковку (Accessible Parking Permit) выдано человеку. Он должен участвовать в поездке как водитель или пассажир. Разместите разрешение так, чтобы снаружи были видны номер и срок действия.",
+    "misconception": "Воспользоваться разрешением родственника, который не участвует в поездке.",
+    "source": "Ontario.ca, Get an accessible parking permit · MTO Driver’s Handbook, стр. 124",
+    "v": 2,
+    "status": "VERIFIED",
+    "examSection": "signs",
+    "topicL1": "signs",
+    "topicL2": "parking",
+    "topicL3": "reg-accessible-parking-permit",
+    "conceptId": "sign.reg-accessible-parking-permit",
+    "signId": "reg-accessible-parking-permit",
+    "signFamily": "parking",
+    "licensingTag": false,
+    "examEligible": true,
+    "studyEligible": true,
+    "hideSignImage": false,
+    "needsReview": false,
+    "verificationStatus": "VERIFIED",
+    "changed671": true
+  },
+  {
+    "id": "m1-v67-013",
+    "topic": "Дорожные знаки",
+    "difficulty": "easy",
+    "q": "Что означает этот знак с чёрным ромбом и указанием времени и дней недели?",
+    "options": [
+      "В указанные часы и дни полоса предназначена только для обозначенных видов транспорта",
+      "В указанные часы дорога полностью закрыта для движения",
+      "Полоса открыта для всех водителей только в указанные часы",
+      "В указанные часы на участке действует сниженное ограничение скорости"
+    ],
+    "correct": 0,
+    "explanation": "Чёрный ромб обозначает выделенную полосу (reserved lane). Если указаны дни и часы, ограничение действует именно в это время.",
+    "misconception": "Не проверять дни недели и часы действия ограничения.",
+    "source": "MTO Driver’s Handbook, «Regulatory signs»",
+    "v": 1,
+    "status": "VERIFIED",
+    "examSection": "signs",
+    "topicL1": "signs",
+    "topicL2": "hov",
+    "topicL3": "reg-reserved-lane-hours",
+    "conceptId": "sign.reg-reserved-lane-hours",
+    "signId": "reg-reserved-lane-hours",
+    "signFamily": "hov",
+    "licensingTag": false,
+    "examEligible": true,
+    "studyEligible": true,
+    "hideSignImage": false,
+    "needsReview": false,
+    "verificationStatus": "VERIFIED"
+  },
+  {
+    "id": "m1-v67-014",
+    "topic": "Дорожные знаки",
+    "difficulty": "easy",
+    "q": "Что указывает этот знак «MAXIMUM 100 km/h»?",
+    "options": [
+      "Минимально допустимую скорость движения на трассе",
+      "Максимальную разрешённую скорость на данном участке дороги в идеальных условиях",
+      "Рекомендуемую скорость для прохождения поворотов",
+      "Скорость, с которой разрешено ехать держателям лицензии M1"
+    ],
+    "correct": 1,
+    "explanation": "На этом участке в хороших условиях максимальная скорость составляет 100 км/ч. При плохой видимости или скользкой дороге выбирайте меньшую безопасную скорость. Для M1 важен установленный на дороге лимит. Дороги с лимитом выше 80 км/ч разрешены только в специально перечисленных исключениях.",
+    "misconception": "Ехать с указанной максимальной скоростью даже в условиях плохой видимости.",
+    "source": "MTO Driver’s Handbook, стр. 119–121, Regulatory signs · MTO Motorcycle Handbook, стр. 6 · O. Reg. 340/94",
+    "v": 1,
+    "status": "VERIFIED",
+    "examSection": "signs",
+    "topicL1": "signs",
+    "topicL2": "speed",
+    "topicL3": "reg-max-speed-highway",
+    "conceptId": "sign.reg-max-speed-highway",
+    "signId": "reg-max-speed-highway",
+    "signFamily": "speed",
+    "licensingTag": false,
+    "examEligible": true,
+    "studyEligible": true,
+    "hideSignImage": false,
+    "needsReview": false,
+    "verificationStatus": "VERIFIED"
+  },
+  {
+    "id": "m1-v67-015",
+    "topic": "Дорожные знаки",
+    "difficulty": "easy",
+    "q": "О чём предупреждает этот жёлтый ромбовидный знак?",
+    "options": [
+      "Впереди крутой спуск дороги",
+      "Впереди обрыв и окончание дороги",
+      "Впереди разводной мост",
+      "Впереди паромная переправа"
+    ],
+    "correct": 2,
+    "explanation": "Этот предупреждающий знак сообщает о приближении к разводному мосту (movable bridge), пролёт которого может подниматься. Будьте готовы остановиться и осторожно проезжайте возможные металлические решётки.",
+    "misconception": "Путать поднятый пролёт моста с крутым подъёмом.",
+    "source": "MTO Driver’s Handbook, «Warning signs»",
+    "v": 1,
+    "status": "VERIFIED",
+    "examSection": "signs",
+    "topicL1": "signs",
+    "topicL2": "structure-speed-grade",
+    "topicL3": "warn-movable-bridge",
+    "conceptId": "sign.warn-movable-bridge",
+    "signId": "warn-movable-bridge",
+    "signFamily": "structure-speed-grade",
+    "licensingTag": false,
+    "examEligible": true,
+    "studyEligible": true,
+    "hideSignImage": false,
+    "needsReview": false,
+    "verificationStatus": "VERIFIED"
+  },
+  {
+    "id": "m1-v67-016",
+    "topic": "Дорожные знаки",
+    "difficulty": "easy",
+    "q": "Что означает этот предупреждающий знак?",
+    "options": [
+      "Впереди автомойка или зона отдыха у озера",
+      "Впереди дорога становится грунтовой",
+      "Впереди мост с узкой проезжей частью",
+      "Через дорогу впереди может протекать вода"
+    ],
+    "correct": 3,
+    "explanation": "Знак предупреждает, что на проезжей части впереди может быть поток воды (water over road). Для мотоцикла это риск аквапланирования и скрытых ям — заранее снизьте скорость.",
+    "misconception": "Путать воду на проезжей части со знаком скользкой дороги, на котором показаны следы заноса.",
+    "source": "MTO Driver’s Handbook, «Warning signs»",
+    "v": 1,
+    "status": "VERIFIED",
+    "examSection": "signs",
+    "topicL1": "signs",
+    "topicL2": "road-surface-warning",
+    "topicL3": "warn-water-over-road",
+    "conceptId": "sign.warn-water-over-road",
+    "signId": "warn-water-over-road",
+    "signFamily": "road-surface-warning",
+    "licensingTag": false,
+    "examEligible": true,
+    "studyEligible": true,
+    "hideSignImage": false,
+    "needsReview": false,
+    "verificationStatus": "VERIFIED"
+  },
+  {
+    "id": "m1-v67-017",
+    "topic": "Дорожные знаки",
+    "difficulty": "easy",
+    "q": "О какой опасности предупреждает этот знак?",
+    "options": [
+      "У водителей на примыкающей справа дороге ограничен обзор",
+      "Впереди дорога поворачивает направо под прямым углом",
+      "Впереди начинается полоса разгона справа",
+      "Впереди тупик с правой стороны"
+    ],
+    "correct": 0,
+    "explanation": "Стрелка указывает основное направление. Водители справа могут поздно заметить ваш мотоцикл. Снизьте скорость и будьте готовы остановиться.",
+    "misconception": "Полагать, что если вы видите выезд, то и вас обязательно видят.",
+    "source": "MTO Driver’s Handbook, стр. 127, Warning signs",
+    "v": 2,
+    "status": "VERIFIED",
+    "examSection": "signs",
+    "topicL1": "signs",
+    "topicL2": "junction-warning",
+    "topicL3": "warn-concealed-road",
+    "conceptId": "sign.warn-concealed-road",
+    "signId": "warn-concealed-road",
+    "signFamily": "junction-warning",
+    "licensingTag": false,
+    "examEligible": true,
+    "studyEligible": true,
+    "hideSignImage": false,
+    "needsReview": false,
+    "verificationStatus": "VERIFIED",
+    "changed671": true
+  },
+  {
+    "id": "m1-v67-018",
+    "topic": "Дорожные знаки",
+    "difficulty": "easy",
+    "q": "Что означает этот жёлтый знак?",
+    "options": [
+      "Впереди участок, где запрещено курение и открытый огонь",
+      "Впереди справа выезд пожарных машин",
+      "Впереди стоянка спецтехники дорожных служб",
+      "Впереди железнодорожный переезд"
+    ],
+    "correct": 1,
+    "explanation": "Положение символа относительно линии дороги показывает сторону выезда. Снизьте скорость, следите за появлением пожарных машин и будьте готовы уступить дорогу.",
+    "misconception": "Считать, что пожарные машины могут появиться только слева.",
+    "source": "MTO Driver’s Handbook, стр. 134, Warning signs",
+    "v": 2,
+    "status": "VERIFIED",
+    "examSection": "signs",
+    "topicL1": "signs",
+    "topicL2": "junction-warning",
+    "topicL3": "warn-fire-truck-entrance",
+    "conceptId": "sign.warn-fire-truck-entrance",
+    "signId": "warn-fire-truck-entrance",
+    "signFamily": "junction-warning",
+    "licensingTag": false,
+    "examEligible": true,
+    "studyEligible": true,
+    "hideSignImage": false,
+    "needsReview": false,
+    "verificationStatus": "VERIFIED",
+    "changed671": true
+  },
+  {
+    "id": "m1-v67-019",
+    "topic": "Дорожные знаки",
+    "difficulty": "easy",
+    "q": "О чём предупреждает этот знак?",
+    "options": [
+      "Движение грузовых автомобилей по этой дороге запрещено",
+      "Впереди обязательный пункт взвешивания грузовиков",
+      "Впереди справа выезд грузовиков",
+      "Впереди выделенная полоса для грузовиков"
+    ],
+    "correct": 2,
+    "explanation": "Положение символа относительно линии дороги показывает сторону выезда. Снизьте скорость, следите за появлением грузовиков и будьте готовы уступить дорогу.",
+    "misconception": "Принимать предупреждение о выезде грузовиков за запрет их движения.",
+    "source": "MTO Driver’s Handbook, стр. 133, Warning signs",
+    "v": 2,
+    "status": "VERIFIED",
+    "examSection": "signs",
+    "topicL1": "signs",
+    "topicL2": "junction-warning",
+    "topicL3": "warn-truck-entrance",
+    "conceptId": "sign.warn-truck-entrance",
+    "signId": "warn-truck-entrance",
+    "signFamily": "junction-warning",
+    "licensingTag": false,
+    "examEligible": true,
+    "studyEligible": true,
+    "hideSignImage": false,
+    "needsReview": false,
+    "verificationStatus": "VERIFIED",
+    "changed671": true
+  },
+  {
+    "id": "m1-v67-020",
+    "topic": "Дорожные знаки",
+    "difficulty": "easy",
+    "q": "Что означает этот предупреждающий знак?",
+    "options": [
+      "Выделенная автобусная полоса справа",
+      "Остановка школьного автобуса с запретом обгона",
+      "Автовокзал находится на расстоянии 1 км",
+      "Впереди справа выезд автобусов"
+    ],
+    "correct": 3,
+    "explanation": "Положение символа относительно линии дороги показывает сторону выезда. Снизьте скорость, следите за появлением автобусов и будьте готовы уступить дорогу.",
+    "misconception": "Путать выезд автобусов с остановкой школьного автобуса.",
+    "source": "MTO Driver’s Handbook, стр. 134, Warning signs",
+    "v": 2,
+    "status": "VERIFIED",
+    "examSection": "signs",
+    "topicL1": "signs",
+    "topicL2": "junction-warning",
+    "topicL3": "warn-bus-entrance",
+    "conceptId": "sign.warn-bus-entrance",
+    "signId": "warn-bus-entrance",
+    "signFamily": "junction-warning",
+    "licensingTag": false,
+    "examEligible": true,
+    "studyEligible": true,
+    "hideSignImage": false,
+    "needsReview": false,
+    "verificationStatus": "VERIFIED",
+    "changed671": true
+  },
+  {
+    "id": "m1-v67-021",
+    "topic": "Дорожные знаки",
+    "difficulty": "easy",
+    "q": "Вы подъезжаете к школе. На учебной схеме дети пересекают дорогу между линиями разметки. О чём предупреждает рисунок?",
+    "options": [
+      "Впереди школьный пешеходный переход",
+      "Детская игровая площадка без пешеходного перехода",
+      "Пешеходам запрещено переходить дорогу в этом месте",
+      "Обязательное ограничение скорости 30 км/ч круглосуточно"
+    ],
+    "correct": 0,
+    "explanation": "Рисунок напоминает о школьном переходе. Снизьте скорость и следите за детьми. При поднятом знаке STOP у регулировщика остановитесь и ждите, пока все пешеходы и сам регулировщик полностью освободят проезжую часть.",
+    "misconception": "Считать, что этот рисунок сам по себе устанавливает постоянное ограничение 30 км/ч.",
+    "source": "Учебная схема · MTO Driver’s Handbook, School crossings и School zone signs · HTA s. 176",
+    "v": 2,
+    "status": "VERIFIED",
+    "examSection": "signs",
+    "topicL1": "signs",
+    "topicL2": "school",
+    "topicL3": "warn-school-crossing",
+    "conceptId": "sign.warn-school-crossing",
+    "signId": "warn-school-crossing",
+    "signFamily": "school",
+    "licensingTag": false,
+    "examEligible": false,
+    "studyEligible": true,
+    "hideSignImage": false,
+    "needsReview": false,
+    "verificationStatus": "VERIFIED",
+    "changed671": true
+  },
+  {
+    "id": "m1-v67-022",
+    "topic": "Дорожные знаки",
+    "difficulty": "easy",
+    "q": "О какой геометрии дороги предупреждает этот знак?",
+    "options": [
+      "Дорога извилистая на протяжении нескольких километров",
+      "Дорога впереди резко поворачивает направо, а затем налево",
+      "Впереди одностороннее движение с объездом препятствия справа",
+      "Дорога резко поворачивает налево, а затем направо"
+    ],
+    "correct": 1,
+    "explanation": "Стрелка читается снизу вверх: впереди дорога сначала резко поворачивает направо, а затем налево. Сбросьте скорость до входа в первый поворот.",
+    "misconception": "Читать стрелку сверху вниз, меняя местами первый и второй повороты.",
+    "source": "MTO Driver’s Handbook, «Warning signs»",
+    "v": 1,
+    "status": "VERIFIED",
+    "examSection": "signs",
+    "topicL1": "signs",
+    "topicL2": "curve-warning",
+    "topicL3": "warn-reverse-curve-right-left",
+    "conceptId": "sign.warn-reverse-curve-right-left",
+    "signId": "warn-reverse-curve-right-left",
+    "signFamily": "curve-warning",
+    "licensingTag": false,
+    "examEligible": true,
+    "studyEligible": true,
+    "hideSignImage": false,
+    "needsReview": false,
+    "verificationStatus": "VERIFIED"
+  },
+  {
+    "id": "m1-v67-023",
+    "topic": "Дорожные знаки",
+    "difficulty": "easy",
+    "q": "Что обозначает синий квадратный знак с белой буквой «H»?",
+    "options": [
+      "Въезд на скоростную автомагистраль (Highway)",
+      "Полоса для транспорта с пассажирами (HOV)",
+      "Больница (Hospital)",
+      "Гостиница или мотель для отдыха водителей"
+    ],
+    "correct": 2,
+    "explanation": "Синий информационный знак с белой буквой «H» указывает направление к больнице (Hospital).",
+    "misconception": "Принимать букву H за обозначение гостиницы.",
+    "source": "MTO Driver’s Handbook, «Information and direction signs»",
+    "v": 1,
+    "status": "VERIFIED",
+    "examSection": "signs",
+    "topicL1": "signs",
+    "topicL2": "facilities-routes",
+    "topicL3": "info-hospital",
+    "conceptId": "sign.info-hospital",
+    "signId": "info-hospital",
+    "signFamily": "facilities-routes",
+    "licensingTag": false,
+    "examEligible": true,
+    "studyEligible": true,
+    "hideSignImage": false,
+    "needsReview": false,
+    "verificationStatus": "VERIFIED"
+  },
+  {
+    "id": "m1-v67-024",
+    "topic": "Дорожные знаки",
+    "difficulty": "easy",
+    "q": "Водитель впереди вытянул левую руку прямо горизонтально в сторону. Что означает этот жест?",
+    "options": [
+      "Водитель намерен повернуть направо",
+      "Водитель замедляется или останавливается",
+      "Водитель приглашает вас обогнать его слева",
+      "Водитель намерен повернуть налево (или перестроиться влево)"
+    ],
+    "correct": 3,
+    "explanation": "Левая рука, вытянутая прямо в сторону, — официальный жест поворота налево (или перестроения влево) в Онтарио.",
+    "misconception": "Принимать вытянутую влево руку за приглашение обгонять.",
+    "source": "MTO Motorcycle Handbook, стр. 44 · MTO Driver’s Handbook, Signalling",
+    "v": 1,
+    "status": "VERIFIED",
+    "examSection": "signs",
+    "topicL1": "signs",
+    "topicL2": "hand-signals",
+    "topicL3": "hand-signal-left",
+    "conceptId": "sign.hand-signal-left",
+    "signId": "hand-signal-left",
+    "signFamily": "hand-signals",
+    "licensingTag": false,
+    "examEligible": true,
+    "studyEligible": true,
+    "hideSignImage": false,
+    "needsReview": false,
+    "verificationStatus": "VERIFIED"
+  },
+  {
+    "id": "m1-v67-025",
+    "topic": "Дорожные знаки",
+    "difficulty": "easy",
+    "q": "Водитель впереди поднял левую руку, согнув её в локте под углом 90° вверх. Какой манёвр он показывает?",
+    "options": [
+      "Поворот направо (или перестроение вправо)",
+      "Поворот налево",
+      "Экстренная остановка",
+      "Разворот на ближайшем перекрёстке"
+    ],
+    "correct": 0,
+    "explanation": "Левая рука согнута в локте, предплечье направлено вверх. Так водитель показывает поворот или перестроение направо.",
+    "misconception": "Принимать поднятое левое предплечье за сигнал поворота налево.",
+    "source": "MTO Motorcycle Handbook, стр. 44 · MTO Driver’s Handbook, Signalling",
+    "v": 1,
+    "status": "VERIFIED",
+    "examSection": "signs",
+    "topicL1": "signs",
+    "topicL2": "hand-signals",
+    "topicL3": "hand-signal-right",
+    "conceptId": "sign.hand-signal-right",
+    "signId": "hand-signal-right",
+    "signFamily": "hand-signals",
+    "licensingTag": false,
+    "examEligible": true,
+    "studyEligible": true,
+    "hideSignImage": false,
+    "needsReview": false,
+    "verificationStatus": "VERIFIED"
+  },
+  {
+    "id": "m1-v67-026",
+    "topic": "Дорожные знаки",
+    "difficulty": "easy",
+    "q": "Водитель впереди опустил левую руку, согнув её в локте под углом 90° вниз. Что означает этот жест?",
+    "options": [
+      "Поворот направо",
+      "Замедление или остановка",
+      "Поворот налево",
+      "Просьба уступить полосу"
+    ],
+    "correct": 1,
+    "explanation": "Опущенное левое предплечье предупреждает о замедлении или остановке. Оставьте запас дистанции. Если на мотоцикле не работают стоп-сигналы или указатели поворота, MTO рекомендует убрать его с дороги до ремонта.",
+    "misconception": "Путать опущенное предплечье с поднятым, которое обозначает поворот направо.",
+    "source": "MTO Motorcycle Handbook, стр. 44 · MTO Driver’s Handbook, Signalling",
+    "v": 1,
+    "status": "VERIFIED",
+    "examSection": "signs",
+    "topicL1": "signs",
+    "topicL2": "hand-signals",
+    "topicL3": "hand-signal-stop",
+    "conceptId": "sign.hand-signal-stop",
+    "signId": "hand-signal-stop",
+    "signFamily": "hand-signals",
+    "licensingTag": false,
+    "examEligible": true,
+    "studyEligible": true,
+    "hideSignImage": false,
+    "needsReview": false,
+    "verificationStatus": "VERIFIED"
+  },
+  {
+    "id": "m1-v67-027",
+    "topic": "Правила движения",
+    "difficulty": "medium",
+    "q": "Какой срок предусмотрен для уведомления MTO о смене адреса в водительском удостоверении или представления подтверждения смены имени?",
+    "options": [
+      "В течение 30 дней",
+      "При очередном продлении прав",
+      "В течение 6 дней",
+      "В течение 14 дней"
+    ],
+    "correct": 2,
+    "explanation": "В обоих случаях срок составляет шесть дней после изменения. Для адреса нужно подать уведомление, а для имени — представить подтверждающие документы.",
+    "misconception": "Ждать следующего планового продления водительского удостоверения.",
+    "source": "O. Reg. 340/94, Change of address or name · MTO Driver’s Handbook, Keeping your driver’s licence",
+    "v": 2,
+    "status": "VERIFIED",
+    "examSection": "rules",
+    "topicL1": "rules",
+    "topicL2": "admin",
+    "topicL3": "change-address-name-6-days",
+    "conceptId": "rules.admin.change-address-name-6-days",
+    "signId": "",
+    "signFamily": "",
+    "licensingTag": true,
+    "examEligible": true,
+    "studyEligible": true,
+    "hideSignImage": false,
+    "needsReview": false,
+    "verificationStatus": "VERIFIED",
+    "changed671": true
+  },
+  {
+    "id": "m1-v67-028",
+    "topic": "Правила движения",
+    "difficulty": "medium",
+    "q": "Вы купили подержанный мотоцикл у частного лица в Онтарио. В какой срок необходимо зарегистрировать его и переоформить право собственности (permit) в ServiceOntario?",
+    "options": [
+      "В течение 30 дней со дня покупки",
+      "В течение 15 дней со дня покупки",
+      "До начала следующего мотосезона",
+      "В течение 6 дней со дня покупки"
+    ],
+    "correct": 3,
+    "explanation": "В Онтарио покупатель подержанного автомобиля или мотоцикла обязан зарегистрировать его и переоформить permit в ServiceOntario в течение 6 дней после покупки.",
+    "misconception": "Отсчитывать срок от первой поездки вместо даты покупки.",
+    "source": "MTO Motorcycle Handbook, стр. 79–80 · Ontario.ca, Buy or sell a used vehicle in Ontario",
+    "v": 1,
+    "status": "VERIFIED",
+    "examSection": "rules",
+    "topicL1": "rules",
+    "topicL2": "admin",
+    "topicL3": "register-used-vehicle-6-days",
+    "conceptId": "rules.admin.register-used-vehicle-6-days",
+    "signId": "",
+    "signFamily": "",
+    "licensingTag": true,
+    "examEligible": true,
+    "studyEligible": true,
+    "hideSignImage": false,
+    "needsReview": false,
+    "verificationStatus": "VERIFIED"
+  },
+  {
+    "id": "m1-v67-029",
+    "topic": "Правила движения",
+    "difficulty": "medium",
+    "q": "Вы купили обычный подержанный мотоцикл у постороннего частного лица в Онтарио. Сколько действует требуемый для получения номеров сертификат Safety Standards Certificate?",
+    "options": [
+      "36 дней со дня осмотра",
+      "6 дней со дня регистрации",
+      "До следующей продажи мотоцикла",
+      "90 дней со дня покупки"
+    ],
+    "correct": 0,
+    "explanation": "Сертификат подтверждает соответствие минимальным требованиям в день осмотра. Для получения номеров в этой ситуации нужен действующий сертификат. Срок отсчитывают от проверки, а не от покупки.",
+    "misconception": "Считать, что сертификат гарантирует отсутствие неисправностей в будущем.",
+    "source": "MTO Motorcycle Handbook, стр. 79–80 · Ontario.ca, Safety standards certificate",
+    "v": 2,
+    "status": "VERIFIED",
+    "examSection": "rules",
+    "topicL1": "rules",
+    "topicL2": "admin",
+    "topicL3": "safety-standards-certificate-36-days",
+    "conceptId": "rules.admin.safety-standards-certificate-36-days",
+    "signId": "",
+    "signFamily": "",
+    "licensingTag": true,
+    "examEligible": true,
+    "studyEligible": true,
+    "hideSignImage": false,
+    "needsReview": false,
+    "verificationStatus": "VERIFIED",
+    "changed671": true
+  },
+  {
+    "id": "m1-v67-030",
+    "topic": "Правила движения",
+    "difficulty": "hard",
+    "q": "Мотоцикл застрахован, но водитель по требованию полицейского не предъявил подтверждение страховки. Каков максимальный штраф именно за непредъявление документа?",
+    "options": [
+      "Штрафа нет — достаточно устно назвать страховую компанию",
+      "400 долларов",
+      "От $5 000 до $25 000 и лишение прав на год",
+      "Автоматическая конфискация мотоцикла на 14 дней"
+    ],
+    "correct": 1,
+    "explanation": "Обязанность иметь и предъявить подтверждение установлена в ст. 3(1) Compulsory Automobile Insurance Act. Максимум в 400 долларов указан в ст. 3(3). Отдельно ст. 2 предусматривает для владельца или арендатора, допустившего езду без обязательной страховки, при первом осуждении штраф от 5 000 до 25 000 долларов.",
+    "misconception": "Переносить штраф за отсутствие страхования на случай, когда полис действует, но водитель не предъявил документ.",
+    "source": "Compulsory Automobile Insurance Act, ss. 3(1), 3(3), 2(1), 2(3) · MTO Motorcycle Handbook, стр. 79–81",
+    "v": 2,
+    "status": "VERIFIED",
+    "examSection": "rules",
+    "topicL1": "rules",
+    "topicL2": "insurance",
+    "topicL3": "fail-to-surrender-card-400",
+    "conceptId": "rules.insurance.fail-to-surrender-card-400",
+    "signId": "",
+    "signFamily": "",
+    "licensingTag": false,
+    "examEligible": true,
+    "studyEligible": true,
+    "hideSignImage": false,
+    "needsReview": false,
+    "verificationStatus": "VERIFIED",
+    "changed671": true
+  },
+  {
+    "id": "m1-v67-031",
+    "topic": "Штрафные баллы",
+    "difficulty": "medium",
+    "q": "Со скольких накопленных штрафных баллов начинается диапазон, при котором новичок M1 или M2 получает второе предупреждение?",
+    "options": [
+      "При 2 штрафных баллах",
+      "При 4 штрафных баллах",
+      "При 6 штрафных баллах",
+      "При 12 штрафных баллах"
+    ],
+    "correct": 2,
+    "explanation": "Первое письмо предусмотрено при 2–5 баллах, второе — при 6–8. С 9 баллов права новичка приостанавливают на 60 дней.",
+    "misconception": "Применять к новичкам шкалу для водителей с полными правами.",
+    "source": "MTO Driver’s Handbook, стр. 160 · Ontario.ca, Understanding demerit points",
+    "v": 2,
+    "status": "VERIFIED",
+    "examSection": "rules",
+    "topicL1": "rules",
+    "topicL2": "demerit",
+    "topicL3": "novice-second-warning-6",
+    "conceptId": "rules.demerit.novice-second-warning-6",
+    "signId": "",
+    "signFamily": "",
+    "licensingTag": true,
+    "examEligible": true,
+    "studyEligible": true,
+    "hideSignImage": false,
+    "needsReview": false,
+    "verificationStatus": "VERIFIED",
+    "changed671": true
+  },
+  {
+    "id": "m1-v67-032",
+    "topic": "Штрафные баллы",
+    "difficulty": "hard",
+    "q": "Мотоциклист с M1 впервые признан виновным в нарушении условий своей категории. Он вёз пассажира. Какое последствие предусмотрено для новичка?",
+    "options": [
+      "Только письменное предупреждение без приостановления прав",
+      "Штраф без влияния на действие лицензии до накопления 9 баллов",
+      "Приостановление прав на 7 дней",
+      "Автоматическое приостановление прав на 30 дней"
+    ],
+    "correct": 3,
+    "explanation": "На этапе M1 перевозить пассажиров нельзя. При первом осуждении за нарушение условий лицензии действие прав приостанавливают на 30 дней.",
+    "misconception": "Полагать, что пассажира разрешено перевозить днём или в сопровождении опытного мотоциклиста.",
+    "source": "MTO Driver’s Handbook, стр. 165 · MTO Motorcycle Handbook, Level One · O. Reg. 340/94",
+    "v": 2,
+    "status": "VERIFIED",
+    "examSection": "rules",
+    "topicL1": "rules",
+    "topicL2": "demerit",
+    "topicL3": "novice-30-day-4-points-or-condition",
+    "conceptId": "rules.demerit.novice-escalating-4pt",
+    "signId": "",
+    "signFamily": "",
+    "licensingTag": true,
+    "examEligible": true,
+    "studyEligible": true,
+    "hideSignImage": false,
+    "needsReview": false,
+    "verificationStatus": "VERIFIED",
+    "changed671": true
+  },
+  {
+    "id": "m1-v67-033",
+    "topic": "Правила движения",
+    "difficulty": "medium",
+    "q": "Вы едете на мотоцикле по двусторонней улице. Трамвай движется в том же направлении в центре проезжей части. С какой стороны его можно опередить, если манёвр безопасен и разрешён?",
+    "options": [
+      "Только справа",
+      "Только слева, как при обычном обгоне автомобиля",
+      "С любой стороны, если скорость мотоцикла не превышает 40 км/ч",
+      "Опережать движущийся трамвай на мотоцикле вообще запрещено"
+    ],
+    "correct": 0,
+    "explanation": "На такой улице водителю мотоцикла запрещено опережать трамвай слева. Если справа нет места, оставайтесь сзади. При посадке или высадке без выделенной зоны безопасности остановитесь минимум за 2 м до ближайшей пассажирской двери и дождитесь, пока пассажиры сядут или безопасно дойдут до края улицы.",
+    "misconception": "Считать, что перекрытая правая полоса даёт разрешение на объезд трамвая слева.",
+    "source": "HTA s. 166(1)–(2) · MTO Driver’s Handbook, стр. 78",
+    "v": 2,
+    "status": "VERIFIED",
+    "examSection": "rules",
+    "topicL1": "rules",
+    "topicL2": "streetcar",
+    "topicL3": "pass-right-side",
+    "conceptId": "rules.streetcar.pass-right-side",
+    "signId": "",
+    "signFamily": "",
+    "licensingTag": false,
+    "examEligible": true,
+    "studyEligible": true,
+    "hideSignImage": false,
+    "needsReview": false,
+    "verificationStatus": "VERIFIED",
+    "changed671": true
+  },
+  {
+    "id": "m1-v67-034",
+    "topic": "Железная дорога",
+    "difficulty": "medium",
+    "q": "Сколько штрафных баллов (demerit points) начисляется водителю в Онтарио за объезд опущенного шлагбаума железнодорожного переезда?",
+    "options": [
+      "2 штрафных балла",
+      "3 штрафных балла",
+      "6 штрафных баллов",
+      "Штрафные баллы не начисляются, выписывается только денежный штраф"
+    ],
+    "correct": 1,
+    "explanation": "За проезд через опущенный шлагбаум, под ним или в объезд предусмотрено три штрафных балла. Дождитесь, пока шлагбаум полностью поднимется, сигналы перестанут мигать и путь будет свободен.",
+    "misconception": "Считать объезд шлагбаума допустимым, пока поезд не виден.",
+    "source": "MTO Driver’s Handbook, стр. 57, 162 · Ontario.ca, Understanding demerit points · HTA s. 163",
+    "v": 1,
+    "status": "VERIFIED",
+    "examSection": "rules",
+    "topicL1": "rules",
+    "topicL2": "railway",
+    "topicL3": "barrier-3-demerits",
+    "conceptId": "rules.railway.barrier-3-demerits",
+    "signId": "",
+    "signFamily": "",
+    "licensingTag": false,
+    "examEligible": true,
+    "studyEligible": true,
+    "hideSignImage": false,
+    "needsReview": false,
+    "verificationStatus": "VERIFIED"
+  },
+  {
+    "id": "m1-v67-035",
+    "topic": "Повороты и обзор",
+    "difficulty": "hard",
+    "q": "На левом изгибе дороги обзор ограничен. Покрытие ровное, полоса свободна. Какой след колёс в своей полосе рекомендует выбрать MTO, чтобы видеть дальше?",
+    "options": [
+      "Левый, ближе к осевой линии",
+      "Середину полосы независимо от обзора",
+      "Правый след колёс",
+      "Участок за правой краевой линией"
+    ],
+    "correct": 2,
+    "explanation": "На левом изгибе правый след обычно открывает больший участок дороги впереди. Заранее снизьте скорость и смотрите вдоль поворота. При выборе траектории учитывайте покрытие и другие машины.",
+    "misconception": "Всегда прижиматься к внутреннему краю поворота. При ограниченном обзоре так можно поздно заметить опасность.",
+    "source": "MTO Motorcycle Handbook, стр. 103, Curve, Lane",
+    "v": 2,
+    "status": "VERIFIED",
+    "examSection": "motorcycle",
+    "topicL1": "cornering",
+    "topicL2": "short-sight-left",
+    "topicL3": "m1-v67-035",
+    "conceptId": "cornering.short-sight-left",
+    "signId": "",
+    "signFamily": "",
+    "licensingTag": false,
+    "examEligible": true,
+    "studyEligible": true,
+    "hideSignImage": false,
+    "needsReview": false,
+    "verificationStatus": "VERIFIED",
+    "changed671": true
+  },
+  {
+    "id": "m1-v67-036",
+    "topic": "Правила движения",
+    "difficulty": "medium",
+    "q": "Как мотоциклисту следует правильно выезжать на скоростную дорогу с полосой разгона?",
+    "options": [
+      "Остановиться в конце въезда и ждать полностью пустой дороги",
+      "Выезжать на минимально возможной скорости прямо в основную полосу",
+      "Сразу пересекать сплошную линию, не доезжая до полосы разгона",
+      "Подобрать безопасный промежуток и на полосе разгона приблизить скорость к скорости потока в пределах разрешённого"
+    ],
+    "correct": 3,
+    "explanation": "Осмотрите поток, проверьте зеркала и слепую зону, заранее подайте сигнал. Используйте полосу разгона, чтобы плавно влиться в свободный промежуток. Соблюдайте ограничение скорости. Проверьте заранее, разрешён ли вам выезд на эту дорогу с вашим классом прав.",
+    "misconception": "Останавливаться в конце свободной полосы разгона, когда можно безопасно влиться в поток.",
+    "source": "MTO Motorcycle Handbook, стр. 59–60 · MTO Driver’s Handbook, Freeway driving",
+    "v": 2,
+    "status": "VERIFIED",
+    "examSection": "motorcycle",
+    "topicL1": "highway",
+    "topicL2": "entering-ramp-acceleration-lane",
+    "topicL3": "m1-v67-036",
+    "conceptId": "highway.entering-ramp-acceleration-lane",
+    "signId": "",
+    "signFamily": "",
+    "licensingTag": false,
+    "examEligible": true,
+    "studyEligible": true,
+    "hideSignImage": false,
+    "needsReview": false,
+    "verificationStatus": "VERIFIED",
+    "changed671": true
+  },
+  {
+    "id": "m1-v67-037",
+    "topic": "Видимость и погода",
+    "difficulty": "medium",
+    "q": "У вас полные права класса M. Чем при ночной езде могут быть полезны задние фонари автомобиля впереди?",
+    "options": [
+      "По их колебаниям можно заранее заметить неровности дорожного покрытия",
+      "Они полностью заменяют собственный дальний свет мотоцикла",
+      "По ним можно определить точную скорость встречных автомобилей",
+      "Они позволяют сократить дистанцию до 1 секунды"
+    ],
+    "correct": 0,
+    "explanation": "Если задние фонари машины впереди резко движутся вверх-вниз, это может указывать на выбоину или кочку. Увеличьте дистанцию и снизьте скорость. Для M1 действует ограничение по времени суток.",
+    "misconception": "Смотреть только на задние фонари, перестав следить за самой дорогой.",
+    "source": "MTO Motorcycle Handbook, стр. 6, 58, Driving at night",
+    "v": 2,
+    "status": "VERIFIED",
+    "examSection": "motorcycle",
+    "topicL1": "night",
+    "topicL2": "taillights-reveal-bumps",
+    "topicL3": "m1-v67-037",
+    "conceptId": "night.taillights-reveal-bumps",
+    "signId": "",
+    "signFamily": "",
+    "licensingTag": false,
+    "examEligible": true,
+    "studyEligible": true,
+    "hideSignImage": false,
+    "needsReview": false,
+    "verificationStatus": "VERIFIED",
+    "changed671": true
+  },
+  {
+    "id": "m1-v67-038",
+    "topic": "Позиция в полосе",
+    "difficulty": "medium",
+    "q": "Вы едете мимо ряда припаркованных автомобилей, стоящих вдоль правого края дороги. Какую позицию в полосе рекомендуется выбрать?",
+    "options": [
+      "Правый след колёс, ближе к припаркованным машинам",
+      "Левый след колёс, если там безопасно, чтобы оставить больше места на случай открытия двери",
+      "Точно по центру полосы без смещения",
+      "Вплотную к разделительной линии встречного потока с выездом на неё"
+    ],
+    "correct": 1,
+    "explanation": "При проезде мимо ряда припаркованных справа автомобилей рекомендуется сместиться в левый след колёс: это даёт защитную подушку от внезапно открывающейся двери, выезжающей машины или пешехода, выходящего из-за авто.",
+    "misconception": "Прижиматься к припаркованным машинам, не оставляя места для открывающейся двери.",
+    "source": "MTO Motorcycle Handbook, стр. 48",
+    "v": 2,
+    "status": "VERIFIED",
+    "examSection": "motorcycle",
+    "topicL1": "position",
+    "topicL2": "parked-cars-left-track",
+    "topicL3": "m1-v67-038",
+    "conceptId": "position.parked-cars-left-track",
+    "signId": "",
+    "signFamily": "",
+    "licensingTag": false,
+    "examEligible": true,
+    "studyEligible": true,
+    "hideSignImage": false,
+    "needsReview": false,
+    "verificationStatus": "VERIFIED",
+    "changed671": true
+  },
+  {
+    "id": "m1-v67-039",
+    "topic": "Позиция в полосе",
+    "difficulty": "medium",
+    "q": "Вы остановились у обочины (или на парковке вдоль дороги) и готовитесь снова выехать в поток. Как MTO Motorcycle Handbook рекомендует расположить мотоцикл?",
+    "options": [
+      "Строго параллельно обочине, ориентируясь только по зеркалам",
+      "Задним колесом к проезжей части, чтобы выезжать задним ходом",
+      "Под углом к дороге, чтобы хорошо видеть движение в обоих направлениях и плавно выехать в полосу",
+      "Поперёк соседней полосы движения, перекрывая поток"
+    ],
+    "correct": 2,
+    "explanation": "Руководство MTO рекомендует расположить мотоцикл под углом к дороге, чтобы вы могли чётко видеть поток в обоих направлениях, выбрать безопасный разрыв и уверенно выехать без резкого манёвра.",
+    "misconception": "Полагаться при выезде только на зеркала.",
+    "source": "MTO Motorcycle Handbook, стр. 39",
+    "v": 1,
+    "status": "VERIFIED",
+    "examSection": "motorcycle",
+    "topicL1": "position",
+    "topicL2": "roadside-angle-joining-traffic",
+    "topicL3": "m1-v67-039",
+    "conceptId": "position.roadside-angle-joining-traffic",
+    "signId": "",
+    "signFamily": "",
+    "licensingTag": false,
+    "examEligible": true,
+    "studyEligible": true,
+    "hideSignImage": false,
+    "needsReview": false,
+    "verificationStatus": "VERIFIED"
+  },
+  {
+    "id": "m1-v67-040",
+    "topic": "Осмотр мотоцикла",
+    "difficulty": "medium",
+    "q": "Как часто официальное руководство MTO Motorcycle Handbook рекомендует проводить предвыездной осмотр мотоцикла (шины, тормоза, огни, управление, жидкости)?",
+    "options": [
+      "Один раз в месяц",
+      "Один раз в начале мотосезона",
+      "Только после дождя или дальней поездки",
+      "Каждый раз перед поездкой"
+    ],
+    "correct": 3,
+    "explanation": "MTO Motorcycle Handbook рекомендует осматривать мотоцикл каждый раз перед выездом (every time you ride): даже мелкая неисправность шины, тормоза, троса или фары на мотоцикле намного опаснее, чем на автомобиле.",
+    "misconception": "Пропускать осмотр, если мотоцикл недавно прошёл техническое обслуживание.",
+    "source": "MTO Motorcycle Handbook, стр. 28–29",
+    "v": 1,
+    "status": "VERIFIED",
+    "examSection": "motorcycle",
+    "topicL1": "inspection",
+    "topicL2": "every-time-you-ride",
+    "topicL3": "m1-v67-040",
+    "conceptId": "inspection.every-time-you-ride",
+    "signId": "",
+    "signFamily": "",
+    "licensingTag": false,
+    "examEligible": true,
+    "studyEligible": true,
+    "hideSignImage": false,
+    "needsReview": false,
+    "verificationStatus": "VERIFIED"
+  },
+  {
+    "id": "m1-v671-001",
+    "topic": "Обзор",
+    "difficulty": "medium",
+    "q": "Какое правило MTO советует соблюдать, когда вы осматриваете дорогу во время движения?",
+    "options": [
+      "Смотреть только на машину впереди",
+      "Не задерживать взгляд в одном месте дольше двух секунд",
+      "По пять секунд смотреть в каждое зеркало",
+      "Сосредоточиться только на разметке"
+    ],
+    "correct": 1,
+    "explanation": "Переводите взгляд с дороги впереди на обстановку по сторонам и позади. Пока вы смотрите в одну точку, опасность может появиться в другом месте.",
+    "misconception": "Путать время фиксации взгляда с интервалом проверки зеркал.",
+    "source": "MTO Motorcycle Handbook, стр. 38, Visibility",
+    "v": 1,
+    "status": "VERIFIED",
+    "examSection": "motorcycle",
+    "topicL1": "visibility",
+    "topicL2": "scan-interval",
+    "topicL3": "m1-v671-001",
+    "conceptId": "visibility.scan-interval",
+    "signId": "",
+    "signFamily": "",
+    "licensingTag": false,
+    "examEligible": true,
+    "studyEligible": true,
+    "hideSignImage": false,
+    "needsReview": false,
+    "verificationStatus": "VERIFIED"
+  },
+  {
+    "id": "m1-v671-002",
+    "topic": "Посадка",
+    "difficulty": "medium",
+    "q": "Как держать колени при обычной езде по ровной дороге на мотоцикле с топливным баком между ног?",
+    "options": [
+      "Развести как можно шире",
+      "Упираться коленями в руль",
+      "Держать одну ногу у земли",
+      "Плотно прижать колени к баку"
+    ],
+    "correct": 3,
+    "explanation": "Так легче контролировать мотоцикл и поддерживать устойчивую посадку. Держите обе стопы на подножках.",
+    "misconception": "Разводить колени в стороны для равновесия.",
+    "source": "MTO Motorcycle Handbook, стр. 33, Basic motorcycle and moped driving skills",
+    "v": 1,
+    "status": "VERIFIED",
+    "examSection": "motorcycle",
+    "topicL1": "controls",
+    "topicL2": "knees",
+    "topicL3": "m1-v671-002",
+    "conceptId": "controls.knees",
+    "signId": "",
+    "signFamily": "",
+    "licensingTag": false,
+    "examEligible": true,
+    "studyEligible": true,
+    "hideSignImage": false,
+    "needsReview": false,
+    "verificationStatus": "VERIFIED"
+  },
+  {
+    "id": "m1-v671-003",
+    "topic": "Остановка",
+    "difficulty": "medium",
+    "q": "Как MTO рекомендует удерживать обычный мотоцикл после полной остановки на ровной дороге?",
+    "options": [
+      "Оставить оба тормоза нажатыми и опереться на левую ногу",
+      "Отпустить оба тормоза и опустить обе ноги",
+      "Опираться на правую ногу и отпустить задний тормоз",
+      "Держать обе ноги на подножках до начала движения"
+    ],
+    "correct": 0,
+    "explanation": "Левая нога служит опорой. Правая остаётся у педали заднего тормоза, правая рука удерживает передний тормоз.",
+    "misconception": "Опускать ногу, пока мотоцикл ещё движется.",
+    "source": "MTO Motorcycle Handbook, стр. 36, 89, Stopping",
+    "v": 1,
+    "status": "VERIFIED",
+    "examSection": "motorcycle",
+    "topicL1": "braking",
+    "topicL2": "stopped-foot",
+    "topicL3": "m1-v671-003",
+    "conceptId": "braking.stopped-foot",
+    "signId": "",
+    "signFamily": "",
+    "licensingTag": false,
+    "examEligible": true,
+    "studyEligible": true,
+    "hideSignImage": false,
+    "needsReview": false,
+    "verificationStatus": "VERIFIED"
+  },
+  {
+    "id": "m1-v671-004",
+    "topic": "Пассажир",
+    "difficulty": "medium",
+    "q": "Вы опытный водитель с полным классом M. Когда лучше отрегулировать зеркала и фару перед поездкой с пассажиром?",
+    "options": [
+      "Только после первых километров",
+      "Пока пассажир стоит рядом",
+      "Пока пассажир сидит на неподвижном мотоцикле",
+      "Во время движения на прямой"
+    ],
+    "correct": 2,
+    "explanation": "Под весом пассажира меняется наклон мотоцикла. Проверьте настройки с пассажиром на месте до начала движения. На M1 пассажиров перевозить нельзя.",
+    "misconception": "Полагать, что регулировка для одиночной езды подходит с любой нагрузкой.",
+    "source": "MTO Motorcycle Handbook, стр. 69, Carrying passengers",
+    "v": 1,
+    "status": "VERIFIED",
+    "examSection": "motorcycle",
+    "topicL1": "passenger",
+    "topicL2": "adjust-angle",
+    "topicL3": "m1-v671-004",
+    "conceptId": "passenger.adjust-angle",
+    "signId": "",
+    "signFamily": "",
+    "licensingTag": false,
+    "examEligible": true,
+    "studyEligible": true,
+    "hideSignImage": false,
+    "needsReview": false,
+    "verificationStatus": "VERIFIED"
+  },
+  {
+    "id": "m1-v671-005",
+    "topic": "Парковка",
+    "difficulty": "medium",
+    "q": "Где по руководству MTO запрещена парковка около железнодорожного переезда?",
+    "options": [
+      "Только на самих путях",
+      "Ближе 5 м от знака с крестом",
+      "Ближе 9 м от шлагбаума",
+      "Ближе 15 м от ближайшего рельса"
+    ],
+    "correct": 3,
+    "explanation": "При парковке оставьте не менее 15 м до ближайшего рельса и проверьте остальные ограничения.",
+    "misconception": "Путать расстояние для парковки с местом вынужденной остановки перед поездом.",
+    "source": "MTO Driver’s Handbook, стр. 79, Parking",
+    "v": 1,
+    "status": "VERIFIED",
+    "examSection": "rules",
+    "topicL1": "rules",
+    "topicL2": "nearest-rail",
+    "topicL3": "m1-v671-005",
+    "conceptId": "rules.parking.nearest-rail",
+    "signId": "",
+    "signFamily": "",
+    "licensingTag": false,
+    "examEligible": true,
+    "studyEligible": true,
+    "hideSignImage": false,
+    "needsReview": false,
+    "verificationStatus": "VERIFIED"
+  },
+  {
+    "id": "m1-v671-006",
+    "topic": "Автомагистрали",
+    "difficulty": "medium",
+    "q": "На одной автомагистрали Онтарио съезды пронумерованы по расстоянию от её начала. Какое расстояние примерно между съездами 190 и 204?",
+    "options": [
+      "14 км",
+      "204 км",
+      "190 м",
+      "394 км"
+    ],
+    "correct": 0,
+    "explanation": "Вычтите меньший номер из большего. Разница в 14 единиц соответствует примерно 14 километрам пути.",
+    "misconception": "Считать разницу в номерах количеством развязок.",
+    "source": "MTO Driver’s Handbook, стр. 139, Information and direction signs",
+    "v": 1,
+    "status": "VERIFIED",
+    "examSection": "rules",
+    "topicL1": "rules",
+    "topicL2": "exit-distance",
+    "topicL3": "m1-v671-006",
+    "conceptId": "rules.freeway.exit-distance",
+    "signId": "",
+    "signFamily": "",
+    "licensingTag": false,
+    "examEligible": true,
+    "studyEligible": true,
+    "hideSignImage": false,
+    "needsReview": false,
+    "verificationStatus": "VERIFIED"
+  },
+  {
+    "id": "m1-v671-007",
+    "topic": "Скользкая дорога",
+    "difficulty": "medium",
+    "q": "Вопрос из общих правил для водителей. На скользкой дороге легковой автомобиль начало заносить. Как водителю работать рулём по рекомендации MTO?",
+    "options": [
+      "Удерживать руль в прежнем положении до полной остановки",
+      "Плавно направлять автомобиль туда, куда нужно ехать, избегая чрезмерного поворота руля",
+      "Резко повернуть руль до упора в сторону обочины",
+      "Быстро поворачивать руль поочерёдно в обе стороны"
+    ],
+    "correct": 1,
+    "explanation": "Ослабьте нажатие на педаль газа или тормоза. Плавно направляйте автомобиль по нужной траектории. После восстановления контроля при необходимости мягко затормозите. Речь о легковом автомобиле. Действия при блокировке колеса мотоцикла разбираются отдельно.",
+    "misconception": "Считать, что чем сильнее повернуть руль, тем быстрее вернётся сцепление. Слишком большой поворот руля мешает восстановить контроль.",
+    "source": "MTO Driver’s Handbook, стр. 106, Skids · стр. 185–187, Test yourself, вопрос 1",
+    "v": 1,
+    "status": "VERIFIED",
+    "examSection": "rules",
+    "topicL1": "rules",
+    "topicL2": "car-skid",
+    "topicL3": "m1-v671-007",
+    "conceptId": "rules.winter.car-skid",
+    "signId": "",
+    "signFamily": "",
+    "licensingTag": false,
+    "examEligible": true,
+    "studyEligible": true,
+    "hideSignImage": false,
     "needsReview": false,
     "verificationStatus": "VERIFIED"
   }

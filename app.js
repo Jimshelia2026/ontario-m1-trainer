@@ -1,4 +1,4 @@
-/* Ontario M1 Trainer v6.6.1 — ядро обучения, интервального повторения, прогресса и симуляции M1 */
+/* Ontario M1 Trainer v6.7.1 — ядро обучения, интервального повторения, трудных вопросов, прогресса и симуляции M1 */
 (function () {
   "use strict";
 
@@ -20,7 +20,7 @@
   const L = ["A", "B", "C", "D"];
   const DIFF = { easy: "Лёгкий", medium: "Средний", hard: "Сложный" };
   const INTERVALS = [0, 1, 3, 7, 14, 30];
-  const KEY = "m1trainer.v3", OLD = "m1trainer.v2", FORMAT = "m1-progress", BANK_VER = 661;
+  const KEY = "m1trainer.v3", OLD = "m1trainer.v2", FORMAT = "m1-progress", BANK_VER = 671;
   const VALID_MODES = ["learn", "practice", "exam", "exam64", "mistakes", "signs", "progress", "lessons"];
 
   // Детерминированный отпечаток банка (идентичен exam64.js; работает и при автономной загрузке app.js)
@@ -75,15 +75,80 @@
     return {
       v: 3, bankVersion: BANK_VER, _rev: 0, _updatedAt: Date.now(),
       log: [], roundDone: [], customDrill: [], lastMode: "learn", exam64Recorded: {},
-      ui: { mode: "learn", scope: "all", sscope: "all", idx: 0, learnIdx: {}, sidx: 0, lesson: 0, signSub: "learn", pracMode: "seq" },
-      stats: {}, sbm: {}, sstats: {}, lessonsDone: {}, signsSeen: {}, lorder: {},
+      ui: { mode: "learn", scope: "all", sscope: "all", idx: 0, learnIdx: {}, learnId: {}, sidx: 0, lesson: 0, signSub: "learn", pracMode: "seq" },
+      studyLog: [], drills: {}, stats: {}, sbm: {}, sstats: {}, lessonsDone: {}, signsSeen: {}, lorder: {},
       pr: null, exam: null, examHistory: [], sq: null, sqOk: 0, sqN: 0,
       session: { n: 0, ok: 0 }, fs: 18, dark: false, lastMistakeReview: null, notice: ""
     };
   }
 
+  const validOrder = p => Array.isArray(p) && p.length === 4 && [0,1,2,3].every(n => p.includes(n));
+  const objectMap = o => o && typeof o === "object" && !Array.isArray(o);
+  const currentId = id => Object.hasOwn(LEGACY_MAP, id) ? LEGACY_MAP[id] : id;
+  const cleanIds = ids => [...new Set((Array.isArray(ids) ? ids : []).map(currentId).filter(id => typeof id === "string" && Object.hasOwn(byId,id)))];
+  const markedReview = s => !!s.review || s.mark === "review";
+  const tick = t => Math.max(Date.now(), (Number(t)||0)+1);
+
+  // Выполняется после загрузки и импорта. Исторические баллы и перестановки экзаменов не меняем.
+  function normalizeState() {
+    const d = blank();
+    for (const key of Object.keys(d)) {
+      if (objectMap(d[key]) && !objectMap(S[key])) S[key] = d[key];
+      if (Array.isArray(d[key]) && !Array.isArray(S[key])) S[key] = [];
+    }
+    for (const k of ["scope","sscope"]) if (typeof S.ui[k] !== "string" || ["constructor","__proto__","prototype"].includes(S.ui[k])) S.ui[k] = "all";
+    for (const k of ["idx","lesson","sidx"]) if (!Number.isSafeInteger(S.ui[k]) || S.ui[k]<0) S.ui[k] = 0;
+    for (const k of ["learnIdx","learnId"]) if (!objectMap(S.ui[k])) S.ui[k] = {};
+    S.fs = Number.isFinite(S.fs) ? Math.max(14,Math.min(S.fs,26)) : 18;
+    S.ui.lesson=Math.min(S.ui.lesson, Math.max(0,LESSONS.length-1));
+    for(const [k,v] of Object.entries(S.ui.learnId)) S.ui.learnId[k]=currentId(v);
+    for(const [k,v] of Object.entries(S.sstats)) if(!objectMap(v)) delete S.sstats[k];
+    if (!VALID_MODES.includes(S.lastMode)) S.lastMode="learn";
+    if (!Number.isSafeInteger(S._rev) || S._rev < 0) S._rev=0;
+    for (const k of ["n","ok"]) if (!Number.isSafeInteger(S.session[k])) S.session[k]=0;
+    for (const k of ["customDrill","roundDone"]) S[k]=cleanIds(S[k]);
+    if (S.bankVersion!==BANK_VER) {
+      // В старой карточке проверялась другая ситуация. Не приписываем прежний ответ новой задаче.
+      for (const row of S.log) if (row?.id==="m1-v67-035") row.legacyTitle="Торможение в повороте (старая редакция)";
+    }
+    S.examHistory = S.examHistory.filter(objectMap).sort((a,b)=>String(a.date||"").localeCompare(String(b.date||"")));
+    for(const k of ["log","studyLog"]) S[k] = S[k].filter(objectMap).map(x=>({...x,id:currentId(x.id)})).sort((a,b)=>(a.time||0)-(b.time||0));
+    for(const [id,x] of Object.entries(S.stats)){
+      if(!objectMap(x) || !id.startsWith("m1-")) { delete S.stats[id]; continue; }
+      for(const k of ["c","w","streak","skipped","lvl"]) if(!Number.isSafeInteger(x[k]) || x[k]<0) x[k]=0;
+      x.lvl=Math.min(x.lvl,INTERVALS.length-1);
+      x.rightDays=[...new Set(Array.isArray(x.rightDays)?x.rightDays.filter(Number.isInteger):[])].sort((a,b)=>a-b);
+      if (x.mark==="review") { x.review=true; x.mark=null; }
+      if (x.lastWrong===undefined) x.lastWrong=x.w?0:null;
+    }
+    for(const [key,p] of Object.entries(S.drills)){
+      if (!objectMap(p)) { delete S.drills[key]; continue; }
+      p.done=cleanIds(p.done);
+      if (!validPractice(p.pr)) p.pr=null;
+    }
+    if (S.sq && (!objectMap(S.sq) || !Object.hasOwn(sigById,S.sq.id) || !Array.isArray(S.sq.opts) || S.sq.opts.length!==4 || S.sq.opts.some(v=>!objectMap(v)||typeof v.ru!=="string") || S.sq.opts.filter(v=>v.isCorrect).length!==1 || !S.sq.opts.some(v=>v.isCorrect && v.ru===sigById[S.sq.id].ru))) S.sq=null;
+  }
+  function validPractice(p) {
+    return p && typeof p.id==="string" && Object.hasOwn(byId,p.id) && validOrder(p.order) && (p.qv!==undefined ? p.qv===QV[p.id] : !(S.bankVersion!==BANK_VER && byId[p.id].changed671)) &&
+      (!p.done || (Number.isInteger(p.last) && p.last>=0 && p.last<4 && p.ok===(p.order[p.last]===byId[p.id].correct)));
+  }
+  function stashDrill(){
+    S.drills[S.ui.scope]={pr:S.pr, done:S.roundDone};
+  }
+  function switchScope(scope, restart=false) {
+    stashDrill();
+    const saved=restart?null:S.drills[scope];
+    S.ui.scope=scope; S.pr=saved?.pr||null; S.roundDone=saved?.done||[];
+  }
   function save() {
     if (suppressSave) return true;
+    if (storageOk && lastSavedRev) {
+      try {
+        const other=JSON.parse(localStorage.getItem(KEY)||"null");
+        if (other && other.bankVersion===BANK_VER && other._rev>lastSavedRev) mergeIncomingState(other);
+      } catch (_) {}
+    }
+    stashDrill();
     S._rev = (S._rev || 0) + 1;
     S._updatedAt = Date.now();
     lastSavedRev = S._rev;
@@ -105,7 +170,10 @@
     dst.w = (dst.w || 0) + (src.w || 0);
     dst.skipped = (dst.skipped || 0) + (src.skipped || 0);
     dst.bm = !!(dst.bm || src.bm);
-    if (!dst.mark && src.mark) dst.mark = src.mark;
+    if (src.mark==="difficult" || (!dst.mark && src.mark)) dst.mark = src.mark;
+    dst.review=markedReview(dst)||markedReview(src);
+    dst.lastWrongAt=Math.max(dst.lastWrongAt||0,src.lastWrongAt||0)||null;
+    if (src.difficultAt) dst.difficultAt = Math.max(dst.difficultAt || 0, src.difficultAt);
     if (src.lastWrong !== null && src.lastWrong !== undefined) {
       dst.lastWrong = dst.lastWrong === null || dst.lastWrong === undefined ? src.lastWrong : Math.max(dst.lastWrong, src.lastWrong);
     }
@@ -113,15 +181,17 @@
       dst.lastAttempt = Math.max(dst.lastAttempt || 0, src.lastAttempt);
     }
     const days = new Set([...(dst.rightDays || []), ...(src.rightDays || [])]);
-    dst.rightDays = [...days].sort((a, b) => a - b).slice(-6);
-    dst.streak = Math.max(dst.streak || 0, src.streak || 0);
-    dst.lvl = Math.max(dst.lvl || 0, src.lvl || 0);
+    dst.rightDays = [...days].sort((a, b) => a - b);
+    if (dst.lastWrong!=null) dst.rightDays=dst.rightDays.filter(d=>d>=dst.lastWrong);
+    dst.streak = dst.rightDays.length ? Math.max(dst.streak || 0, src.streak || 0) : 0;
+    dst.lvl = Math.min(dst.rightDays.length,Math.max(dst.lvl || 0, src.lvl || 0));
     if (dst.due === null || dst.due === undefined) dst.due = src.due ?? null;
     else if (src.due !== null && src.due !== undefined) dst.due = Math.min(dst.due, src.due);
     return dst;
   }
 
   function migrateLegacyIds() {
+    normalizeState();
     if (!S.stats || typeof S.stats !== "object") S.stats = {};
     Object.keys(LEGACY_MAP).forEach(oldId => {
       if (!S.stats[oldId]) return;
@@ -147,11 +217,15 @@
   function validateOrdinaryExam(ex, sourceBankVer) {
     const fail = reason => ({ ok: false, reason });
     if (!ex || typeof ex !== "object") return fail("структура симуляции повреждена");
-    if (ex.legacySubmitted) return { ok: true, legacySubmitted: true };
+    if (ex.legacySubmitted) { ex.submitted=true; ex.recorded=true; return { ok: true, legacySubmitted: true }; }
+    if (typeof ex.submitted!=="boolean" || (ex.recorded && !ex.submitted)) return fail("статус попытки не согласован");
     if (!Array.isArray(ex.ids) || !ex.ids.length) return fail("список вопросов отсутствует");
     if (!ex.order || typeof ex.order !== "object" || Array.isArray(ex.order)) return fail("отсутствует порядок вариантов");
     if (!ex.ans || typeof ex.ans !== "object" || Array.isArray(ex.ans)) return fail("отсутствует карта ответов");
     if (!Number.isInteger(ex.i) || ex.i < 0 || ex.i >= ex.ids.length) return fail("позиция курсора вне границ теста");
+    if(ex.bankFingerprint==="b448-ade6f32c339e6702" && ex.ids.every(id=>ex.qvs?.[id]===QV[id])) {
+      ex.bankFingerprint=BANK_FP; ex.bankVersion=BANK_VER;
+    }
     if (ex.bankFingerprint && ex.bankFingerprint !== BANK_FP) return fail("банк вопросов изменился");
 
     const seen = new Set();
@@ -159,16 +233,16 @@
     for (const id of ex.ids) {
       if (typeof id !== "string" || seen.has(id)) return fail("дубликат или неверный ID вопроса");
       seen.add(id);
-      if (!byId[id]) return fail("вопрос «" + id + "» отсутствует или объединён в новом банке");
+      if (!Object.hasOwn(byId,id)) return fail("вопрос «" + id + "» отсутствует или объединён в новом банке");
       const perm = ex.order[id];
-      if (!Array.isArray(perm) || perm.length !== 4 || perm.slice().sort().join("") !== "0123") {
+      if (!validOrder(perm)) {
         return fail("нарушена перестановка вариантов для «" + id + "»");
       }
       if (ex.qvs && ex.qvs[id] !== undefined && ex.qvs[id] !== (QV[id] || 1)) {
         return fail("изменилась версия вопроса «" + id + "»");
       }
       // Если попытка из более ранней версии банка без qvs/bankFingerprint, а вопрос обновлялся (v > 1), пересчёт/продолжение небезопасны
-      if (isOlderBank && !ex.qvs && (QV[id] || 1) > 1) {
+      if (isOlderBank && ex.qvs?.[id] === undefined && (QV[id] || 1) > 1) {
         return fail("формулировка или варианты вопроса «" + id + "» обновились в новой версии");
       }
     }
@@ -184,9 +258,12 @@
   function findHistoricalSummary(rawEx) {
     if (!rawEx || !Array.isArray(S.examHistory)) return null;
     const sz = Array.isArray(rawEx.ids) ? rawEx.ids.length : (rawEx.size || 0);
+    const options=S.examHistory.filter(h=>h && !h.abandoned && h.mode!=="exam64" && h.size===sz);
+    const match=rawEx.startedAt && options.find(h=>h.startedAt===rawEx.startedAt);
+    if (!match && (options.length!==1 || (rawEx.startedAt && options[0].startedAt))) return null;
     for (let k = S.examHistory.length - 1; k >= 0; k--) {
       const h = S.examHistory[k];
-      if (h && !h.abandoned && h.mode !== "exam64" && (h.size === sz || !sz)) {
+      if (h === (match||options[0])) {
         return {
           correct: h.correct, wrong: h.wrong, skipped: h.skipped,
           answered: h.answered, total: h.size || sz, percent: h.percent,
@@ -252,7 +329,7 @@
 
   function reconcilePractice() {
     if (!S.pr) return;
-    if (!S.pr.id || !byId[S.pr.id] || !Array.isArray(S.pr.order) || S.pr.order.length !== 4) {
+    if (!validPractice(S.pr)) {
       S.pr = null;
     }
   }
@@ -263,7 +340,7 @@
       reconcilePractice();
       return;
     }
-    if (oldVersion === 64 || oldVersion === 65 || oldVersion === 66) {
+    if (oldVersion === 64 || oldVersion === 65 || oldVersion === 66 || oldVersion === 661 || oldVersion === 670 || oldVersion === 652) {
       reconcilePractice();
       reconcileOrdinaryExam(oldVersion);
       S.bankVersion = BANK_VER;
@@ -295,15 +372,14 @@
     S = blank();
     if (!probeStorage()) {
       storageOk = false;
-      storageMsg = "Хранилище браузера (localStorage) недоступно: прогресс работает только до закрытия страницы.";
-      return;
+      storageMsg = "Не удалось записать данные. Попробуем прочитать прежний прогресс. Новые ответы сохраните через экспорт JSON до закрытия страницы.";
     }
     let raw = null;
     try { raw = localStorage.getItem(KEY); } catch (e) { storageOk = false; storageMsg = "Хранилище браузера недоступно: прогресс не сохраняется."; return; }
     if (raw) {
       try {
         const d = JSON.parse(raw);
-        if (!d || typeof d !== "object") throw new Error("not-object");
+        if (!objectMap(d)) throw new Error("not-object");
         S = Object.assign(blank(), d);
         S.ui = Object.assign(blank().ui, d.ui || {});
         if (!VALID_MODES.includes(S.ui.mode)) S.ui.mode = "learn";
@@ -315,9 +391,9 @@
         migrateLegacyIds();
         migrateBank(d.bankVersion);
       } catch (e) {
-        try { localStorage.setItem(KEY + ".broken." + Date.now(), raw); } catch (_) {}
+        try { localStorage.setItem(KEY + ".broken." + Date.now(), raw); } catch (_) {storageOk=false;}
         S = blank();
-        storageMsg = "Сохранённые данные повреждены. Резервная копия сохранена, начат чистый файл прогресса.";
+        storageMsg = !storageOk ? "Не удалось прочитать данные. Оригинал оставлен в хранилище. Новые ответы доступны до закрытия страницы." : "Сохранённые данные повреждены. Резервная копия сохранена, начат чистый файл прогресса.";
       }
     } else {
       try {
@@ -350,8 +426,8 @@
   function isSkipped(id) { const s = S.stats[id]; return !!s && (s.skipped || 0) > 0 && !mastered(id); }
   function isDue(id) {
     const s = S.stats[id];
-    if (!s || mastered(id)) return false;
-    if (s.mark === "review") return true;
+    if (!s) return false;
+    if (markedReview(s)) return true;
     const hasAttempt = (s.c + s.w) > 0 || (s.skipped || 0) > 0;
     return hasAttempt && typeof s.due === "number" && s.due <= dayNow();
   }
@@ -367,44 +443,48 @@
     const st = statusOf(id), s = rd(id);
     if (st === "new") return "Вопрос ещё не открывался.";
     if (st === "mastered") return "Освоен: 3 верных ответа подряд минимум в 2 разных дня. История ошибок сохранена.";
-    if (isMistake(id)) return "Ранее была ошибка (ошибок всего: " + s.w + ", попыток: " + (s.c + s.w) + "). Остаётся в очереди до 3 верных ответов подряд в разные дни.";
+    if (isMistake(id)) return "Ранее была ошибка (ошибок всего: " + s.w + ", попыток: " + (s.c + s.w) + "). Снимется после трёх верных ответов подряд как минимум в два разных дня.";
     if (isDue(id)) return "Пора повторить по интервальному расписанию (шаги: 1 → 3 → 7 → 14 → 30 дней).";
     return "Просмотрен или есть верные ответы, освоение продолжается.";
   }
 
-  function logAnswer(id, ok, mode, skipped = false) {
-    S.log.push({ time: Date.now(), id, ok: !!ok, skipped: !!skipped, mode });
-    if (S.log.length > 1000) S.log.splice(0, S.log.length - 1000);
+  function logAnswer(id, ok, mode, skipped = false, answeredAt) {
+    S.log.push({ qv:QV[id] || 1, uid: Date.now().toString(36)+"-"+Math.random().toString(36).slice(2), time: Date.now(), answeredAt: skipped ? null : Number.isSafeInteger(answeredAt) && answeredAt>0 && answeredAt<=Date.now() ? answeredAt : null, id, ok: !!ok, skipped: !!skipped, mode });
+
   }
 
-  function recordAnswer(id, ok, persist = true, modeOverride = null, skipped = false) {
+  function recordAnswer(id, ok, persist = true, modeOverride = null, skipped = false, answeredAt = null) {
     const s = wr(id), t = dayNow();
-    logAnswer(id, ok, modeOverride || (persist ? S.ui.mode : "exam64"), skipped);
+    logAnswer(id, ok, modeOverride || (persist ? S.ui.mode : "exam64"), skipped, answeredAt);
     s.seen = true;
-    s.lastAttempt = Date.now();
+    s.lastAttempt = S.log[S.log.length-1].time;
     if (skipped) {
       s.skipped = (s.skipped || 0) + 1;
       if (!mastered(id)) s.due = t;
     } else if (ok) {
       s.c++; s.streak++;
-      s.lvl = Math.min((s.lvl || 0) + 1, INTERVALS.length - 1);
-      s.due = t + INTERVALS[s.lvl];
       if (!Array.isArray(s.rightDays)) s.rightDays = [];
+      if (!s.rightDays.includes(t)) s.lvl = Math.min((s.lvl || 0) + 1, INTERVALS.length - 1);
+      s.due = t + INTERVALS[s.lvl];
       if (!s.rightDays.includes(t)) s.rightDays.push(t);
-      s.rightDays = s.rightDays.slice(-6);
     } else {
-      s.w++; s.rightDays = []; s.streak = 0; s.lvl = 0; s.due = t; s.lastWrong = t;
+      s.w++; s.rightDays = []; s.streak = 0; s.lvl = 0; s.due = t; s.lastWrong = t; s.lastWrongAt = s.lastAttempt;
     }
     if (persist) save();
   }
 
   window.M1Progress = {
+    mode(){return S.ui.mode;},
+    archive64(entry){
+      if (S.examHistory.some(h=>h.archiveKey===entry.archiveKey)) return;
+      S.examHistory.push(entry); save();
+    },
     recordExam64(ex, sc) {
       if (!ex || !ex.submitted || !sc || !Array.isArray(sc.rows) || sc.rows.length !== 64 || sc.rows.some(row => !byId[row.id])) return false;
       const key = [ex.previousBank || ex.bankFingerprint, ex.seed, ex.startedAt].join(":");
-      if (S.exam64Recorded[key]) return false;
+      if (S.exam64Recorded[key] || S.examHistory.some(h=>h.key===key)) return false;
       for (const row of sc.rows) {
-        recordAnswer(row.id, row.ok, false, "exam64", !!row.skipped);
+        recordAnswer(row.id, row.ok, false, "exam64", !!row.skipped, ex.answerTimes?.[row.id]);
       }
       S.exam64Recorded[key] = true;
       S.examHistory.push({
@@ -427,17 +507,51 @@
     startCustomDrill(ids) {
       const valid = (ids || []).filter(id => byId[id]);
       if (!valid.length) return;
-      S.customDrill = valid;
+      switchScope("custom",true); S.customDrill = valid;
       S.roundDone = [];
       S.ui.mode = "practice";
       S.ui.scope = "custom";
       S.ui.pracMode = "seq";
       S.pr = null;
-      save();
-      render();
+      pushModeHistory("practice"); save();
+      render(); scrollToStageIfNeeded();
     },
     importFromJsonText(jsonText) {
       return applyImportJson(jsonText);
+    },
+    isDifficult(id) {
+      return rd(id).mark === "difficult";
+    },
+    difficultCount() {
+      return difficultIds().length;
+    },
+    toggleDifficult(id) {
+      if (!Object.hasOwn(byId,id)) return false;
+      const s = wr(id);
+      s.mark = s.mark === "difficult" ? null : "difficult";
+      s.markChangedAt = tick(s.markChangedAt);
+      s.difficultAt = s.mark === "difficult" ? s.markChangedAt : null;
+      if (!s.difficultAt) {
+        const drill=S.drills.difficult;
+        if (drill) {
+          drill.done=drill.done.filter(x=>x!==id);
+          if(drill.pr?.id===id) drill.pr=null;
+        }
+        if (S.ui.scope==="difficult") {
+          S.roundDone=S.roundDone.filter(x=>x!==id);
+          if(S.pr?.id===id) S.pr=null;
+        }
+      }
+      save();
+      return s.mark === "difficult";
+    },
+    openDifficultPractice() {
+      switchScope("difficult"); S.ui.pracMode="seq"; S.ui.mode="practice";
+      pushModeHistory("practice"); save(); render(); scrollToStageIfNeeded();
+    },
+    openDifficultLearn() {
+      switchScope("difficult"); S.ui.mode="learn";
+      pushModeHistory("learn"); save(); render(); scrollToStageIfNeeded();
     }
   };
 
@@ -476,8 +590,8 @@
     else if (sc === "due") l = l.filter(isDue).sort(hardest);
     else if (sc === "skipped") l = l.filter(isSkipped).sort(hardest);
     else if (sc === "bookmark") l = l.filter(id => rd(id).bm);
-    else if (sc === "difficult") l = l.filter(id => rd(id).mark === "difficult").sort(hardest);
-    else if (sc === "review") l = l.filter(id => rd(id).mark === "review");
+    else if (sc === "difficult") l = difficultIds();
+    else if (sc === "review") l = l.filter(id => markedReview(rd(id)));
     else if (sc === "mistake") l = l.filter(isMistake).sort(hardest);
     else if (sc === "frequent") l = l.filter(frequent).sort(hardest);
     return l;
@@ -490,20 +604,31 @@
     return l;
   }
 
+  const difficultIds = () => Q.map(q => q.id).filter(id => rd(id).mark === "difficult")
+    .sort((a, b) => ((rd(b).difficultAt || 0) - (rd(a).difficultAt || 0)) || hardest(a, b));
+  const signImgSrc = signId => (sigById[signId] && sigById[signId].img) ? sigById[signId].img : ("assets/signs/" + signId + ".jpg");
+  function diffBtn(id) {
+    const isDiff = rd(id).mark === "difficult";
+    return `<button type="button" class="btn ${isDiff ? "diff-active" : ""}" data-act="mark" data-v="difficult" data-id="${esc(id)}" aria-pressed="${isDiff}">${isDiff ? "✓ Трудный вопрос" : "⚑ Трудный вопрос"}</button>`;
+  }
+
   // ---------- Общие фрагменты ----------
   function imgFor(q, reveal = false) {
     if (!q.signId) return "";
     if (q.hideSignImage && !reveal) return "";
-    return `<div class="signbox"><img src="assets/signs/${esc(q.signId)}.jpg" alt="Дорожный знак, изображённый в вопросе"></div>`;
+    return `<div class="signbox"><img src="${esc(signImgSrc(q.signId))}" alt="Дорожный знак, изображённый в вопросе"></div>`;
   }
   function meta(q, extra) {
     const s = rd(q.id), att = s.c + s.w;
     const attStr = att ? `<span>Попыток: ${att} (✓${s.c} / ✗${s.w}${s.skipped ? ` / ⏭${s.skipped}` : ""})</span>` : "";
     return `<div class="meta"><span class="badge">${esc(q.topic)}</span><span class="badge">${DIFF[q.difficulty] || ""}</span><span class="badge">${STATUS_LABEL[statusOf(q.id)]}</span>${extra ? `<span>${extra}</span>` : ""}${attStr}</div>`;
   }
-  function emptyCard(text) { return `<div class="card"><p>${esc(text || "В выбранном фильтре пока нет вопросов.")}</p></div>`; }
+  function emptyCard(text) {
+    const msg=S.ui.scope==="difficult" ? "Пока нет трудных вопросов. Нажмите «⚑ Трудный вопрос» на карточке, чтобы добавить её сюда." : "В выбранном фильтре пока нет вопросов.";
+    return `<div class="card"><p>${esc(text || msg)}</p><button type="button" class="btn" data-act="scope-all">Ко всем вопросам</button></div>`;
+  }
   function activeNote() {
-    return `<p class="note">Активный банк v6.6.1: ${Q.length} проверенных вопросов${QUAR ? ` (отключено: ${QUAR})` : ""}.</p>`;
+    return `<p class="note">Активный банк v6.7.1: ${Q.length} учебных вопросов · ${SIGNS.length} знаков и жестов${QUAR ? ` (отключено: ${QUAR})` : ""}.</p>`;
   }
 
   function preserveScroll(fn) {
@@ -532,13 +657,16 @@
   // ---------- Обучение ----------
   function getLearnIdx(l) {
     const sc = S.ui.scope;
-    const raw = (S.ui.learnIdx && typeof S.ui.learnIdx[sc] === "number") ? S.ui.learnIdx[sc] : S.ui.idx;
+    const pos=l.indexOf(S.ui.learnId?.[sc]);
+    if (pos>=0) return pos;
+    const raw = Number.isInteger(S.ui.learnIdx?.[sc]) ? S.ui.learnIdx[sc] : (sc==="all"?S.ui.idx:0);
     return Math.min(Math.max(0, raw || 0), Math.max(0, l.length - 1));
   }
   function setLearnIdx(val) {
     S.ui.idx = val;
     if (!S.ui.learnIdx || typeof S.ui.learnIdx !== "object") S.ui.learnIdx = {};
     S.ui.learnIdx[S.ui.scope] = val;
+    S.ui.learnId[S.ui.scope]=scopeIds()[val]||null;
   }
 
   function renderLearn() {
@@ -547,10 +675,14 @@
     const idx = getLearnIdx(l);
     setLearnIdx(idx);
     const id = l[idx], q = byId[id], s = rd(id);
-    if (!s.seen && !suppressSave) { wr(id).seen = true; save(); }
+    if (!suppressSave && (!s.seen || S.studyLog.at(-1)?.id!==id)) {
+      const time=Date.now(); wr(id).seen=true; wr(id).lastViewedAt=time;
+      S.studyLog.push({id,time}); save();
+    }
     const ord = learnOrder(id);
+    const diffCnt = difficultIds().length;
     el.innerHTML = `<div class="card">
-      ${meta(q, `<strong>Вопрос ${idx + 1} из ${l.length}</strong>`)}
+      <div class="study-head">${meta(q, `<strong>Вопрос ${idx + 1} из ${l.length}</strong>`)}${diffBtn(id)}</div>
       <div class="progress"><div style="width:${Math.round(100 * (idx + 1) / l.length)}%"></div></div>
       <div class="q">${esc(q.q)}</div>${imgFor(q, true)}
       ${ord.map((oi, i) => `<div class="opt ${oi === q.correct ? "correct" : ""}"><span class="letter">${L[i]}</span><span>${esc(q.options[oi])}</span>${oi === q.correct ? '<span class="mark">✓ Правильный ответ</span>' : ""}</div>`).join("")}
@@ -560,8 +692,8 @@
         <button type="button" class="btn" data-act="prev" ${idx === 0 ? "disabled" : ""}>← Назад</button>
         <div class="toolbar">
           <button type="button" class="btn ${s.bm ? "primary" : ""}" data-act="bm" data-id="${id}">⭐ Закладка</button>
-          <button type="button" class="btn ${s.mark === "difficult" ? "primary" : ""}" data-act="mark" data-v="difficult" data-id="${id}">Трудный</button>
-          <button type="button" class="btn ${s.mark === "review" ? "primary" : ""}" data-act="mark" data-v="review" data-id="${id}">Повторить</button>
+          <button type="button" class="btn ${markedReview(s) ? "primary" : ""}" data-act="mark" data-v="review" data-id="${id}">Повторить</button>
+          ${diffCnt && S.ui.scope !== "difficult" ? `<button type="button" class="btn subtle" data-act="difficult-practice">К трудным (${diffCnt})</button>` : ""}
         </div>
         <button type="button" class="btn primary" data-act="next" ${idx >= l.length - 1 ? "disabled" : ""}>Далее →</button>
       </div>
@@ -573,7 +705,7 @@
 
   function learnOrder(id) {
     if (!S.lorder) S.lorder = {};
-    if (!S.lorder[id] || S.lorder[id].length !== byId[id].options.length) {
+    if (!validOrder(S.lorder[id])) {
       S.lorder[id] = shuffle([...Array(byId[id].options.length).keys()]);
       if (!suppressSave) save();
     }
@@ -586,7 +718,7 @@
     const p = S.pr;
     if (p && l.includes(p.id)) return;
     const id = S.ui.pracMode === "seq" ? seqNext(l) : pickWeighted(l, p ? p.id : null);
-    S.pr = id ? { id, order: shuffle([...Array(byId[id].options.length).keys()]), done: false, last: null, ok: null } : null;
+    S.pr = id ? { id, qv:QV[id], order: shuffle([...Array(byId[id].options.length).keys()]), done: false, last: null, ok: null } : null;
     if (!suppressSave) save();
   }
   function pick(v) {
@@ -595,7 +727,7 @@
     const q = byId[p.id], ok = p.order[v] === q.correct;
     p.done = true; p.last = v; p.ok = ok;
     S.session.n++; if (ok) S.session.ok++;
-    recordAnswer(q.id, ok, true, "practice", false);
+    recordAnswer(q.id, ok, true, "practice", false, Date.now());
     preserveScroll(render);
   }
   function nextPractice() {
@@ -604,7 +736,7 @@
   }
   function renderPractice() {
     const l = scopeIds(), el = $("#stage");
-    if (S.pr?.done && byId[S.pr.id] && !l.includes(S.pr.id)) l.unshift(S.pr.id);
+    if (S.ui.scope!=="difficult" && S.pr?.done && byId[S.pr.id] && !l.includes(S.pr.id)) l.unshift(S.pr.id);
     if (reviewing() && !S.pr && S.ui.pracMode === "seq" && l.length && l.every(id => S.roundDone.includes(id))) {
       el.innerHTML = `<div class="card"><h2>Круг повторения завершён</h2>
         <p>Вы прошли все вопросы выбранной группы. Для полного освоения (статус «Освоен») нужны 3 верных ответа подряд минимум в 2 разных дня.</p>
@@ -621,10 +753,10 @@
       el.innerHTML = `<div class="card"><h2>Все вопросы этой группы уже отвечались</h2><p class="note">Переключитесь на умный повтор, чтобы закреплять трудные темы и интервальные повторы.</p>${modeBtn}</div>`;
       return;
     }
-    const p = S.pr, q = byId[p.id], s = rd(q.id);
+    const p = S.pr, q = byId[p.id], s = rd(q.id), diffCnt = difficultIds().length;
     el.innerHTML = `<div class="card">
-      <div class="meta"><span>Сессия: верно ${S.session.ok} из ${S.session.n}</span></div>${modeBtn}
-      ${meta(q, "")}<div class="q">${esc(q.q)}</div>${imgFor(q, p.done)}
+      <div class="meta"><span>Сессия: верно ${S.session.ok} из ${S.session.n}</span>${S.ui.scope === "difficult" ? '<span class="badge">Режим: Трудные вопросы</span>' : ""}</div>${modeBtn}
+      <div class="study-head">${meta(q, "")}${diffBtn(q.id)}</div><div class="q">${esc(q.q)}</div>${imgFor(q, p.done)}
       ${p.order.map((oi, i) => {
         let cls = "", mk = "";
         if (p.done) {
@@ -638,11 +770,16 @@
         <div class="row">
           <div class="toolbar">
             <button type="button" class="btn ${s.bm ? "primary" : ""}" data-act="bm" data-id="${q.id}">⭐ Закладка</button>
-            <button type="button" class="btn ${s.mark === "difficult" ? "primary" : ""}" data-act="mark" data-v="difficult" data-id="${q.id}">Трудный</button>
+            ${diffCnt && S.ui.scope !== "difficult" ? `<button type="button" class="btn subtle" data-act="difficult-practice">К трудным (${diffCnt})</button>` : ""}
           </div>
           <button type="button" class="btn primary" data-act="pnext">Далее →</button>
         </div>`
-        : `<p class="note">Выберите вариант ответа (клавиши 1–4; Enter после ответа — далее).</p>`}
+        : `<div class="row">
+          <div class="toolbar">
+            ${diffCnt && S.ui.scope !== "difficult" ? `<button type="button" class="btn subtle" data-act="difficult-practice">К трудным (${diffCnt})</button>` : ""}
+          </div>
+          <span class="note" style="margin:0">Клавиши 1–4 — выбор ответа, Enter — далее.</span>
+        </div>`}
       ${activeNote()}</div>`;
   }
 
@@ -755,7 +892,7 @@
         } else {
           const isOk = e.order[id][e.ans[id]] === q.correct;
           if (isOk) { ok++; if (bySec[q.examSection] !== undefined) bySec[q.examSection]++; } else wrong++;
-          recordAnswer(id, isOk, false, "exam", false);
+          recordAnswer(id, isOk, false, "exam", false, e.answerTimes?.[id]);
         }
       });
       e.recorded = true;
@@ -763,7 +900,7 @@
     const pct = Math.round(ok * 1000 / n) / 10;
     e.summary = { correct: ok, wrong, skipped, answered, total: n, percent: pct, bySection: bySec };
     S.examHistory.push({
-      mode: "exam", date: new Date().toISOString(), size: n,
+      mode: "exam", startedAt:e.startedAt, date: new Date().toISOString(), size: n,
       correct: ok, wrong, skipped, answered, percent: pct,
       bySection: bySec, abandoned: false
     });
@@ -840,7 +977,8 @@
         <div class="q">${esc(r.q.q)}</div>${imgFor(r.q, true)}
         <p>Ваш ответ: <strong>${r.isSkip ? "пропущено (не выбран)" : esc(r.q.options[e.order[r.id][r.a]])}</strong></p>
         <div class="opt correct"><span class="letter">✓</span><span>Правильно: ${esc(r.q.options[r.q.correct])}</span></div>
-        <div class="expl">${esc(r.q.explanation)}</div><div class="src">Источник: ${esc(r.q.source)} · ID: ${esc(r.id)}</div></div>`;
+        <div class="expl">${esc(r.q.explanation)}${r.q.misconception ? `<br><strong>Частое заблуждение:</strong> ${esc(r.q.misconception)}` : ""}</div>
+        <div class="row" style="margin-top:10px"><div class="src" style="margin:0">Источник: ${esc(r.q.source)} · ID: ${esc(r.id)}</div>${diffBtn(r.id)}</div></div>`;
     }).join("");
 
     $("#stage").innerHTML = `<div class="card"><h2>Результаты: практическая симуляция M1</h2>
@@ -867,35 +1005,52 @@
       ${review || "<p class=\"note\">В этом фильтре вопросов нет.</p>"}</div>`;
   }
 
-  // ---------- Ошибки ----------
+  // ---------- Ошибки и трудные вопросы ----------
   function renderMistakes() {
     const l = Q.map(q => q.id).filter(isMistake).sort(hardest), el = $("#stage");
+    const diffList = difficultIds();
     const nFreq = l.filter(frequent).length;
     const nSkip = Q.map(q => q.id).filter(isSkipped).length;
-    const nDiff = Q.map(q => q.id).filter(id => rd(id).mark === "difficult").length;
+    const nDiff = diffList.length;
     const z = SIGNS.filter(x => signMistake(x.id)).length;
-    const drills = `<div class="card"><h2>Работа над ошибками</h2>
-      <p class="note" style="margin-top:0">Вопросы отсортированы от самых частых ошибок к одиночным. Ошибка снимается после 3 верных ответов подряд минимум в 2 разных дня.</p>
+    const drills = `<div class="card"><h2>Ошибки и трудные вопросы</h2>
+      <p class="note" style="margin-top:0">Здесь собраны все ваши ошибки (от частых к одиночным) и вопросы, отмеченные кнопкой «⚑ Трудный вопрос». Любой блок можно пройти заново с полными объяснениями.</p>
       <div class="toolbar" style="margin-top:12px">
+        ${nDiff ? `<button type="button" class="btn diff-active" data-act="difficult-practice">⚑ Пройти трудные вопросы (практика) · ${nDiff}</button>` : ""}
+        ${nDiff ? `<button type="button" class="btn" data-act="difficult-learn">⚑ Изучить трудные с объяснениями · ${nDiff}</button>` : ""}
         ${nFreq ? `<button type="button" class="btn primary" data-act="frequent">Частые ошибки (2+) · ${nFreq}</button>` : ""}
         ${l.length ? `<button type="button" class="btn ${nFreq ? "" : "primary"}" data-act="mistake-practice">Все ошибки · ${l.length}</button>` : ""}
         ${nSkip ? `<button type="button" class="btn" data-act="skipped-practice">Пропущенные · ${nSkip}</button>` : ""}
-        ${nDiff ? `<button type="button" class="btn" data-act="difficult-practice">Трудные · ${nDiff}</button>` : ""}
         ${z ? `<button type="button" class="btn" data-act="signwrong">Ошибки знаков · ${z}</button>` : ""}
       </div></div>`;
-    if (!l.length) {
-      el.innerHTML = drills + `<div class="card"><p>Активных ошибок для закрепления нет.</p><p class="note">Неверные ответы из «Практики» и обеих симуляций автоматически появляются здесь.</p></div>`;
-      return;
-    }
-    el.innerHTML = drills + `<div class="card"><div class="row" style="margin-top:0"><span class="note" style="margin:0">К проработке: ${l.length} (частых: ${nFreq}). Последний просмотр: ${esc(S.lastMistakeReview || "—")}</span>
-      <button type="button" class="btn" data-act="mistake-reviewed">Отметить просмотр</button></div></div>` +
-      l.map(id => {
-        const q = byId[id], s = rd(id);
-        return `<div class="card"><p class="note" style="margin-top:0">${esc(statusReason(id))}</p>
-          <div class="meta"><span class="badge">${esc(q.topic)}</span><span class="badge err">Ошибок: ${s.w}</span><span>Верно: ${s.c}</span><span>Последняя попытка: ${esc(tsStr(s.lastAttempt))}</span></div>
-          <div class="q">${esc(q.q)}</div>${imgFor(q, true)}<div class="opt correct"><span class="letter">✓</span><span>${esc(q.options[q.correct])}</span></div>
-          <div class="expl">${esc(q.explanation)}</div><div class="src">Источник: ${esc(q.source)} · ID: ${esc(q.id)}</div></div>`;
-      }).join("");
+
+    const diffSection = nDiff
+      ? `<div class="card"><h3>Отмеченные как «Трудный вопрос» (${nDiff})</h3>
+          <p class="note" style="margin-top:0">Вы можете вернуться к этим вопросам в любой момент, пройти их заново в «Практике» или «Обучении», а после закрепления снять отметку.</p></div>`
+        + diffList.map(id => {
+            const q = byId[id], s = rd(id);
+            return `<div class="card">
+              <div class="meta"><span class="badge">${esc(q.topic)}</span><span class="badge" style="background:var(--amberbg);color:var(--amber)">⚑ Трудный вопрос</span><span>Верно: ${s.c} / Ошибок: ${s.w}</span><span>Отмечен: ${esc(tsStr(s.difficultAt || s.lastAttempt))}</span></div>
+              <div class="q">${esc(q.q)}</div>${imgFor(q, true)}<div class="opt correct"><span class="letter">✓</span><span>${esc(q.options[q.correct])}</span></div>
+              <div class="expl"><strong>Почему:</strong> ${esc(q.explanation)}${q.misconception ? `<br><strong>Частое заблуждение:</strong> ${esc(q.misconception)}` : ""}</div>
+              <div class="row" style="margin-top:10px"><div class="src" style="margin:0">Источник: ${esc(q.source)} · ID: ${esc(q.id)}</div>${diffBtn(id)}</div></div>`;
+          }).join("")
+      : "";
+
+    const mistSection = l.length
+      ? `<div class="card"><div class="row" style="margin-top:0"><span class="note" style="margin:0">Активных ошибок: ${l.length} (частых: ${nFreq}). Последний просмотр: ${esc(S.lastMistakeReview || "—")}</span>
+          <button type="button" class="btn" data-act="mistake-reviewed">Отметить просмотр</button></div></div>`
+        + l.map(id => {
+            const q = byId[id], s = rd(id);
+            return `<div class="card"><p class="note" style="margin-top:0">${esc(statusReason(id))}</p>
+              <div class="meta"><span class="badge">${esc(q.topic)}</span><span class="badge err">Ошибок: ${s.w}</span><span>Верно: ${s.c}</span><span>Последняя попытка: ${esc(tsStr(s.lastAttempt))}</span></div>
+              <div class="q">${esc(q.q)}</div>${imgFor(q, true)}<div class="opt correct"><span class="letter">✓</span><span>${esc(q.options[q.correct])}</span></div>
+              <div class="expl"><strong>Почему:</strong> ${esc(q.explanation)}${q.misconception ? `<br><strong>Частое заблуждение:</strong> ${esc(q.misconception)}` : ""}</div>
+              <div class="row" style="margin-top:10px"><div class="src" style="margin:0">Источник: ${esc(q.source)} · ID: ${esc(q.id)}</div>${diffBtn(id)}</div></div>`;
+          }).join("")
+      : `<div class="card"><p>Активных ошибок для закрепления нет.</p><p class="note">Неверные ответы из «Практики» и обеих симуляций автоматически появляются здесь, а любой сложный вопрос вы можете вручную отметить кнопкой «⚑ Трудный вопрос» во время тренировки.</p></div>`;
+
+    el.innerHTML = drills + diffSection + mistSection;
   }
 
   // ---------- Уроки ----------
@@ -933,7 +1088,7 @@
     if (!S.signsSeen[s.id] && !suppressSave) { S.signsSeen[s.id] = true; save(); }
     el.innerHTML = `<div class="card">
       <div class="meta"><span class="badge">${esc(CATS[s.category])}</span><span><strong>Знак ${S.ui.sidx + 1} из ${l.length}</strong></span></div>
-      <div class="signbox"><img src="assets/signs/${esc(s.id)}.jpg" alt="${esc(s.en)}"></div>
+      <div class="signbox"><img src="${esc(signImgSrc(s.id))}" alt="${esc(s.en)}"></div>
       <div class="sign-ru">✓ ${esc(s.ru)}</div><div class="sign-en">${esc(s.en)}</div>
       <div class="expl"><strong>Реакция водителя:</strong> ${esc(s.response)}</div>
       ${s.note ? `<div class="expl plain"><strong>Пояснение:</strong> ${esc(s.note)}</div>` : ""}
@@ -960,7 +1115,7 @@
     const sq = S.sq, s = sigById[sq.id];
     el.innerHTML = `<div class="card">
       <div class="meta"><span>Викторина: верно ${S.sqOk} из ${S.sqN}</span><span class="badge">${esc(CATS[s.category])}</span></div>
-      <div class="signbox"><img src="assets/signs/${esc(s.id)}.jpg" alt="Дорожный знак для викторины"></div>
+      <div class="signbox"><img src="${esc(signImgSrc(s.id))}" alt="Дорожный знак для викторины"></div>
       <div class="q">Что означает этот знак?</div>
       ${sq.opts.map((o, i) => {
         let cls = "", mk = "";
@@ -989,17 +1144,19 @@
     const answered = Q.filter(q => answeredOnce(q.id)).length;
     const unseen = Q.length - answered;
     const mast = Q.filter(q => mastered(q.id)).length;
-    const due = Q.filter(isDue).length;
-    const mist = Q.filter(isMistake).length;
-    const freq = Q.filter(frequent).length;
-    const skipQ = Q.filter(isSkipped).length;
+    const due = Q.filter(q=>isDue(q.id)).length;
+    const mist = Q.filter(q=>isMistake(q.id)).length;
+    const freq = Q.filter(q=>frequent(q.id)).length;
+    const skipQ = Q.filter(q=>isSkipped(q.id)).length;
+    const diffQ = difficultIds().length;
     const hist = Object.values(S.stats).reduce((a, x) => a + (x.w || 0), 0);
     const lessonsDone = Object.keys(S.lessonsDone).filter(k => S.lessonsDone[k]).length;
     const examsDone = S.examHistory.filter(e => !e.abandoned).length;
     const examsAb = S.examHistory.filter(e => e.abandoned).length;
-    return { seen, answered, unseen, mast, due, mist, freq, skipQ, hist, lessonsDone, examsDone, examsAb };
+    return { seen, answered, unseen, mast, due, mist, freq, skipQ, diffQ, hist, lessonsDone, examsDone, examsAb };
   }
 
+  let logLimit=100;
   function renderProgress() {
     const s = summary();
     const secRows = SECTIONS.map(sec => {
@@ -1018,20 +1175,21 @@
 
     const names = { learn: "Обучение", practice: "Практика", signs: "Знаки", lessons: "Уроки", exam: "Симуляция M1", exam64: "Симуляция 64" };
     const cont = names[S.lastMode] || names.learn;
-    const history = S.examHistory.slice(-40).reverse().map(x => {
+    const history = S.examHistory.slice().reverse().map(x => {
       const date = x.date ? new Date(x.date).toLocaleString("ru-RU") : x.started ? dayStr(x.started) : "Ранее";
       const label = x.mode === "exam64" ? "Симуляция 64" : "Симуляция M1";
       if (x.abandoned) return `<li>${esc(date)} · ${label} · <strong>прервана</strong> · ответов ${Number(x.answered ?? Object.keys(x.ans || {}).length)} из ${esc(x.ids?.length ?? x.size)}</li>`;
       const total = x.ids?.length ?? x.size ?? 0;
-      const score = x.correct ?? x.ids?.filter(id => byId[id] && x.order[id][x.ans[id]] === byId[id].correct).length;
-      const pct = total ? ` (${fmtPct(score, total)})` : "";
+      const score = x.correct ?? x.summary?.correct;
+      const pct = total && Number.isFinite(score) ? ` (${fmtPct(score, total)})` : "";
       const skipTxt = typeof x.skipped === "number" && x.skipped > 0 ? `, пропущено ${x.skipped}` : "";
       return `<li>${esc(date)} · ${label} · <strong>${esc(score ?? "—")}/${esc(total)}</strong>${pct}${skipTxt}${x.bySection ? ` · знаки ${Number(x.bySection.signs)}, правила ${Number(x.bySection.rules)}, мотоцикл ${Number(x.bySection.motorcycle)}` : ""}</li>`;
     }).join("");
 
-    const recent = S.log.slice(-100).reverse().map(x => {
+    const at = x => Number.isSafeInteger(x.answeredAt) && x.answeredAt>0 ? x.answeredAt : x.time;
+    const recent = S.log.slice().sort((a,b)=>at(a)-at(b)).slice(-logLimit).reverse().map(x => {
       const outcome = x.skipped ? "Пропущено" : (x.ok ? "Верно" : "Ошибка");
-      return `<li>${new Date(x.time).toLocaleString("ru-RU")} · ${esc(names[x.mode] || x.mode)} · ${outcome} · ${esc(byId[x.id]?.q || sigById[x.id]?.ru || x.id)}</li>`;
+      return `<li>${new Date(at(x)).toLocaleString("ru-RU")} · ${esc(names[x.mode] || x.mode)} · ${outcome} · ${esc(x.legacyTitle || byId[x.id]?.q || sigById[x.id]?.ru || x.id)}</li>`;
     }).join("");
 
     $("#stage").innerHTML = `<div class="card"><h2>Прогресс и резервное копирование</h2>
@@ -1044,10 +1202,12 @@
         <div class="stat"><span>Пропущено вопросов</span><strong>${s.skipQ}</strong><small>учтены отдельно от ошибок</small></div>
         <div class="stat"><span>Уроков пройдено</span><strong>${s.lessonsDone} / ${LESSONS.length}</strong><small>знаков: ${Object.keys(S.signsSeen).length} / ${SIGNS.length}</small></div>
         <div class="stat"><span>Симуляций завершено</span><strong>${s.examsDone}</strong><small>прервано: ${s.examsAb}</small></div>
+        <div class="stat"><span>Трудных вопросов</span><strong>${s.diffQ}</strong><small>отмечено вручную («⚑ Трудный»)</small></div>
         <div class="stat"><span>Всего ошибок (история)</span><strong>${s.hist}</strong><small>сохраняется после освоения</small></div>
       </div>
       <div class="toolbar">
         <button type="button" class="btn primary" data-act="continue">Продолжить: ${esc(cont)}</button>
+        ${s.diffQ ? `<button type="button" class="btn diff-active" data-act="difficult-practice">⚑ Трудные вопросы (${s.diffQ})</button>` : ""}
         <button type="button" class="btn" data-act="start-due">Повтор на сегодня (${s.due})</button>
         <button type="button" class="btn" data-act="export">Экспорт JSON</button>
         <label class="btn" style="cursor:pointer;display:inline-flex;align-items:center">Импорт JSON<input type="file" id="importFile" accept="application/json,.json" style="display:none"></label>
@@ -1056,8 +1216,11 @@
       <p class="note"><strong>Перенос между iPhone и MacBook:</strong> автоматической облачной синхронизации нет. Нажмите «Экспорт JSON», перешлите файл себе (например, через AirDrop / iCloud Drive / почту) и откройте через «Импорт JSON» на другом устройстве. Экспорт включает весь прогресс, историю симуляций и текущую активную сессию «Симуляция 64» (даже при работе во временной памяти).</p>
       <h3>По разделам экзамена</h3>
       <div class="table-wrap"><table><tr><th>Раздел</th><th>Всего</th><th>Отвечено</th><th>Освоено</th><th>Ошибки</th><th>Точность</th></tr>${secRows}</table></div>
-      <details><summary>История симуляций (завершённые и прерванные) · последние 40</summary><ol>${history || "<li>Пока нет попыток</li>"}</ol></details>
-      <details><summary>Последние ответы · до 100</summary><ol>${recent || "<li>Ответов пока нет</li>"}</ol></details>
+      <details><summary>История симуляций (завершённые и прерванные) · ${S.examHistory.length}</summary><ol>${history || "<li>Пока нет попыток</li>"}</ol></details>
+      ${Math.max(S.studyLog.length,S.log.length)>100 ? '<button class="btn" data-act="logs">'+(logLimit===100?'Показать все записи журналов':'Оставить последние 100 записей')+'</button>' : ''}
+      <details><summary>Ответы · ${Math.min(logLimit,S.log.length)} из ${S.log.length}</summary><ol>${recent || "<li>Ответов пока нет</li>"}</ol></details>
+      <details><summary>Обучение · ${Math.min(logLimit,S.studyLog.length)} просмотров из ${S.studyLog.length}</summary><ol>${S.studyLog.slice(-logLimit).reverse().map(x=>`<li>${new Date(x.time).toLocaleString("ru-RU")} · ${esc(byId[x.id]?.q || x.id)}</li>`).join("")}</ol></details>
+      <p class="note">Полные журналы ответов и просмотров входят в экспорт JSON. В симуляциях ответы попадают в статистику при отправке теста.</p>
       <h3>По темам</h3>
       <div class="table-wrap"><table><tr><th>Тема</th><th>Всего</th><th>Отвечено</th><th>Освоено</th><th>Точность</th><th>Посл. попытка</th></tr>${topicRows}</table></div></div>`;
   }
@@ -1075,7 +1238,7 @@
         else if (storageOk) exam64History = E.readHistory(localStorage);
       } catch (e) {}
     }
-    return { format: FORMAT, version: 3, appVersion: "6.6.1", savedAt: new Date().toISOString(), data: S, exam64, exam64History };
+    return { format: FORMAT, version: 3, appVersion: "6.7.1", savedAt: new Date().toISOString(), data: S, exam64, exam64History };
   }
 
   function exportProgress() {
@@ -1083,8 +1246,9 @@
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = "ontario-m1-progress-v661-" + new Date().toISOString().slice(0, 10) + ".json";
+    a.download = "ontario-m1-progress-v671-" + new Date().toISOString().slice(0, 10) + ".json";
     document.body.appendChild(a); a.click(); a.remove();
+    if(typeof setTimeout==="function") setTimeout(()=>URL.revokeObjectURL(a.href),60000);
   }
 
   function captureFullSnapshot() {
@@ -1108,21 +1272,41 @@
   function rollbackSnapshot(snap) {
     const E = window.M1Exam64;
     S = snap.memS;
-    if (E) {
+    lastSavedRev=S._rev;
+    if (E && (!storageOk || !E.isStoragePersistent?.())) {
       if (typeof E.setActiveSession === "function") E.setActiveSession(snap.memE64);
       if (typeof E.setActiveHistory === "function") E.setActiveHistory(snap.memE64Hist);
     }
-    if (storageOk) {
+    if (!storageOk) return true;
+    const entries=[[KEY,snap.rawMain]];
+    if (E) entries.push([E.KEY,snap.rawE64],[E.HIST,snap.rawE64Hist]);
+    // Освободить место до восстановления более длинных значений.
+    const delta=([k,v])=>(v||"").length-(localStorage.getItem(k)||"").length;
+    let ok=true;
+    for(const [key,value] of entries.sort((a,b)=>delta(a)-delta(b))) {
       try {
-        if (snap.rawMain !== null) localStorage.setItem(KEY, snap.rawMain);
-        if (E) {
-          if (snap.rawE64 !== null) localStorage.setItem(E.KEY, snap.rawE64);
-          else if (typeof localStorage.removeItem === "function") localStorage.removeItem(E.KEY);
-          if (snap.rawE64Hist !== null) localStorage.setItem(E.HIST, snap.rawE64Hist);
-          else if (typeof localStorage.removeItem === "function") localStorage.removeItem(E.HIST);
-        }
-      } catch (e) {}
+        if(localStorage.getItem(key)===value) continue;
+        if(value===null) localStorage.removeItem(key); else localStorage.setItem(key,value);
+      } catch (_) { ok=false; }
     }
+    return ok;
+  }
+  function replaceProgress(snap,session,hist){
+    const E=window.M1Exam64;
+    S._rev=Math.max(S._rev||0,snap.memS._rev||0)+1;
+    S._updatedAt=Date.now();
+    S.epoch=String(S._updatedAt)+"-"+Math.random().toString(36).slice(2);
+    if(E && storageOk){
+      if(!E.writeHistory(localStorage,hist)) throw new Error("Ошибка записи истории.");
+      if(!(session ? E.writeSession(localStorage,session) : E.clearSession(localStorage))) throw new Error("Ошибка записи симуляции.");
+    }
+    if(storageOk) localStorage.setItem(KEY,JSON.stringify(S));
+    if(E && (!storageOk || !E.isStoragePersistent?.())) {
+      E.useMemory?.();
+      E.setActiveSession(session); E.setActiveHistory(hist);
+    }
+    lastSavedRev=S._rev;
+    try { if (typeof history!=="undefined" && history.replaceState) history.replaceState({mode:"progress"},"","#progress"); } catch(_){}
   }
 
   function applyImportJson(jsonText) {
@@ -1132,16 +1316,24 @@
     if (!d || d.format !== FORMAT || d.version !== 3 || !d.data || typeof d.data !== "object") {
       throw new Error("Неверный формат файла: нужен JSON-экспорт тренажёра Ontario M1.");
     }
-    if (!d.data.stats || typeof d.data.stats !== "object" || !Array.isArray(d.data.examHistory) || !Array.isArray(d.data.log || []) || !Array.isArray(d.data.roundDone || [])) {
+    if (!objectMap(d.data.stats) || (d.exam64History!==undefined && !Array.isArray(d.exam64History)) || !Array.isArray(d.data.examHistory) || !Array.isArray(d.data.log || []) || !Array.isArray(d.data.roundDone || [])) {
       throw new Error("Структура данных прогресса внутри файла повреждена.");
     }
     let importExam64 = null, exam64DroppedMsg = "";
+    d.exam64History=(d.exam64History||[]).filter(objectMap);
     if (d.exam64 && E) {
+      E.upgradeSession?.(d.exam64,ALL);
       const valid = E.validateSession(d.exam64, ALL).ok && d.exam64.bankFingerprint === E.bankFingerprint(ALL);
       if (valid) importExam64 = d.exam64;
-      else exam64DroppedMsg = " Незавершённая сессия «Симуляция 64» относилась к другой версии банка и была пропущена; вся статистика и история перенесены.";
+      else {
+        if (!d.exam64.submitted && Array.isArray(d.exam64.order)) {
+          const entry=E.staleEntry(d.exam64);
+          for(const hist of [d.data.examHistory,d.exam64History]) if(!hist.some(h=>h?.archiveKey===entry.archiveKey)) hist.push(entry);
+        }
+        exam64DroppedMsg=" Несовместимая попытка «Симуляции 64» не пересчитывалась. Проверьте историю.";
+      }
     }
-    if (!window.confirm("Заменить текущий прогресс данными из файла? Текущие данные будут предварительно сохранены в резервный ключ.")) return false;
+    if (!window.confirm(!storageOk ? "Заменить прогресс во временной памяти? Локальной копии не будет." : "Заменить текущий прогресс данными из файла? Текущие данные будут предварительно сохранены в резервный ключ.")) return false;
 
     const snap = captureFullSnapshot();
 
@@ -1149,7 +1341,7 @@
     let backupSaved = false;
     if (storageOk) {
       try {
-        const backupObj = { data: snap.memS, session: snap.rawE64, exam64History: snap.rawE64Hist };
+        const backupObj = { data: snap.memS, session: snap.rawE64, exam64History: snap.rawE64Hist, liveSession:snap.memE64, liveHistory:snap.memE64Hist };
         localStorage.setItem(KEY + ".beforeImport", JSON.stringify(backupObj));
         backupSaved = true;
       } catch (e) {
@@ -1173,31 +1365,13 @@
         + exam64DroppedMsg + extraNotice;
       S.ui.mode = "progress";
 
-      if (storageOk) {
-        S._rev = (S._rev || 0) + 1;
-        S._updatedAt = Date.now();
-        lastSavedRev = S._rev;
-        localStorage.setItem(KEY, JSON.stringify(S));
-        if (E) {
-          if (importExam64) {
-            if (!E.writeSession(localStorage, importExam64)) throw new Error("Не удалось записать сессию Симуляции 64.");
-          } else if (d.exam64 === null || exam64DroppedMsg) {
-            E.clearSession(localStorage);
-          }
-          if (Array.isArray(d.exam64History)) {
-            if (!E.writeHistory(localStorage, d.exam64History)) throw new Error("Не удалось записать историю Симуляции 64.");
-          }
-        }
-      } else if (E) {
-        if (importExam64 && typeof E.setActiveSession === "function") E.setActiveSession(importExam64);
-        else if ((d.exam64 === null || exam64DroppedMsg) && typeof E.clearActiveSession === "function") E.clearActiveSession();
-        if (Array.isArray(d.exam64History) && typeof E.setActiveHistory === "function") E.setActiveHistory(d.exam64History);
-      }
+      replaceProgress(snap,importExam64,d.exam64History.sort((a,b)=>String(b.date||"").localeCompare(String(a.date||""))));
       applyTheme();
       render();
       return true;
     } catch (e) {
-      rollbackSnapshot(snap);
+      const rolled=rollbackSnapshot(snap);
+      if(!rolled) throw new Error("Автоматический откат неполный. Прежние данные доступны в beforeImport.");
       applyTheme();
       render();
       throw new Error("Импорт не завершён из-за ошибки записи хранилища; прежние данные восстановлены. " + (e && e.message ? e.message : ""));
@@ -1218,14 +1392,14 @@
 
   function resetAllProgress() {
     if (!window.confirm("Сбросить весь прогресс обучения, статистику ошибок и историю симуляций?")) return;
-    if (!window.confirm("Подтвердите повторно: вы уверены, что хотите очистить прогресс? Перед сбросом будет создана локальная резервная копия.")) return;
+    if (!window.confirm(!storageOk ? "Очистить временную память без резервной копии?" : "Подтвердите повторно: вы уверены, что хотите очистить прогресс? Перед сбросом будет создана локальная резервная копия.")) return;
     const E = window.M1Exam64;
     const snap = captureFullSnapshot();
 
     if (storageOk) {
       // Сначала создаём ПОЛНУЮ резервную копию (data + session + exam64History). Если запись не удалась — ОТМЕНЯЕМ сброс!
       try {
-        const backupObj = { data: snap.memS, session: snap.rawE64, exam64History: snap.rawE64Hist };
+        const backupObj = { data: snap.memS, session: snap.rawE64, exam64History: snap.rawE64Hist, liveSession:snap.memE64, liveHistory:snap.memE64Hist };
         localStorage.setItem(KEY + ".beforeReset", JSON.stringify(backupObj));
       } catch (e) {
         S.notice = "Сброс отменён: не удалось сохранить резервную копию beforeReset (недостаточно места в хранилище). Все ваши данные сохранены.";
@@ -1239,19 +1413,12 @@
         S.fs = keepFs; S.dark = keepDark;
         S.ui.mode = "progress";
         S.notice = "Прогресс очищен. Полная резервная копия (включая Симуляцию 64 и её историю) сохранена в локальном ключе beforeReset.";
-        S._rev = (snap.memS._rev || 0) + 1;
-        S._updatedAt = Date.now();
-        lastSavedRev = S._rev;
-        localStorage.setItem(KEY, JSON.stringify(S));
-        if (E) {
-          E.clearSession(localStorage);
-          if (!E.writeHistory(localStorage, [])) throw new Error("Не удалось очистить историю Симуляции 64.");
-        }
+        replaceProgress(snap,null,[]);
         render();
         return;
       } catch (e) {
-        rollbackSnapshot(snap);
-        S.notice = "Сброс отменён из-за ошибки записи хранилища; прежний прогресс восстановлен.";
+        const rolled=rollbackSnapshot(snap);
+        S.notice = !rolled ? "Откат неполный. Прежние данные доступны в beforeReset." : "Сброс отменён из-за ошибки записи хранилища; прежний прогресс восстановлен.";
         window.alert(S.notice);
         render();
         return;
@@ -1264,9 +1431,11 @@
     S.fs = keepFs; S.dark = keepDark;
     S.ui.mode = "progress";
     if (E) {
+      E.useMemory?.();
       if (typeof E.clearActiveSession === "function") E.clearActiveSession();
       if (typeof E.setActiveHistory === "function") E.setActiveHistory([]);
     }
+    try {history.replaceState({},"","#progress");} catch(_){}
     S.notice = "Прогресс этой вкладки очищен. Хранилище браузера недоступно, поэтому локальная резервная копия не создавалась.";
     render();
   }
@@ -1277,16 +1446,23 @@
     switch (a) {
       case "prev": setLearnIdx(Math.max(0, getLearnIdx(scopeIds()) - 1)); break;
       case "next": setLearnIdx(Math.min(scopeIds().length - 1, getLearnIdx(scopeIds()) + 1)); break;
-      case "bm": { const s = wr(id); s.bm = !s.bm; save(); preserveScroll(render); return; }
-      case "mark": { const s = wr(id); s.mark = s.mark === v ? null : v; save(); preserveScroll(render); return; }
+      case "bm": { const s = wr(id); s.bm = !s.bm; s.bmAt=tick(s.bmAt); save(); preserveScroll(render); return; }
+      case "mark": {
+        const s = wr(id);
+        if (v === "difficult") window.M1Progress.toggleDifficult(id);
+        else { s.review=!markedReview(s); s.reviewAt=tick(s.reviewAt); save(); }
+        preserveScroll(render); return;
+      }
       case "pick": pick(+v); return;
       case "pnext": nextPractice(); return;
       case "pracmode": ui.pracMode = ui.pracMode === "seq" ? "rand" : "seq"; S.pr = null; break;
-      case "scope-all": ui.scope = "all"; S.roundDone = []; S.pr = null; break;
+      case "scope-all": switchScope("all"); break;
       case "exam-start": startExam(v); return;
       case "exam-pick":
         if (S.exam && !S.exam.submitted && !S.exam.legacySubmitted) {
           S.exam.ans[S.exam.ids[S.exam.i]] = +v;
+          if (!objectMap(S.exam.answerTimes)) S.exam.answerTimes={};
+          S.exam.answerTimes[S.exam.ids[S.exam.i]]=Date.now();
           save();
           preserveScroll(render);
         }
@@ -1323,16 +1499,18 @@
         return;
       case "again": S.roundDone = []; S.pr = null; break;
       case "signwrong": ui.mode = "signs"; ui.signSub = "quiz"; ui.sscope = "wrong"; S.sq = null; break;
-      case "frequent": S.roundDone = []; ui.pracMode = "seq"; ui.mode = "practice"; ui.scope = "frequent"; S.pr = null; break;
-      case "mistake-practice": S.roundDone = []; ui.pracMode = "seq"; ui.scope = "mistake"; ui.mode = "practice"; S.pr = null; break;
-      case "skipped-practice": S.roundDone = []; ui.pracMode = "seq"; ui.scope = "skipped"; ui.mode = "practice"; S.pr = null; break;
-      case "difficult-practice": S.roundDone = []; ui.pracMode = "seq"; ui.scope = "difficult"; ui.mode = "practice"; S.pr = null; break;
+      case "frequent": switchScope("frequent"); ui.pracMode="seq"; ui.mode="practice"; break;
+      case "mistake-practice": switchScope("mistake"); ui.pracMode="seq"; ui.mode="practice"; break;
+      case "skipped-practice": switchScope("skipped"); ui.pracMode="seq"; ui.mode="practice"; break;
+      case "difficult-practice": return window.M1Progress.openDifficultPractice();
+      case "difficult-learn": return window.M1Progress.openDifficultLearn();
       case "mistake-reviewed": S.lastMistakeReview = dayStr(dayNow()); break;
-      case "start-due": S.roundDone = []; ui.pracMode = "seq"; ui.scope = "due"; ui.mode = "practice"; S.pr = null; break;
+      case "start-due": switchScope("due"); ui.pracMode="seq"; ui.mode="practice"; break;
       case "continue":
         ui.mode = S.lastMode || "learn";
-        if (ui.mode === "exam64") { save(); render(); if (window.resume64) window.resume64(); return; }
+        if (ui.mode === "exam64") { pushModeHistory(ui.mode); save(); render(); if (window.resume64) window.resume64(); return; }
         break;
+      case "logs": logLimit=logLimit===100?Number.MAX_SAFE_INTEGER:100; preserveScroll(render); return;
       case "export": exportProgress(); return;
       case "reset-all": resetAllProgress(); return;
       case "lprev": ui.lesson = Math.max(0, ui.lesson - 1); break;
@@ -1347,7 +1525,8 @@
       case "fs": S.fs = Math.min(26, Math.max(14, S.fs + 2 * (+v))); applyTheme(); save(); return;
       case "dark": S.dark = !S.dark; applyTheme(); save(); return;
     }
-    save(); render();
+    pushModeHistory(ui.mode); save(); render();
+    if (["next","prev","again","scope-all"].includes(a)) scrollToStageIfNeeded();
     if (a.startsWith("exam-") && a !== "exam-pick") scrollToStageIfNeeded();
   }
 
@@ -1369,6 +1548,7 @@
 
   function pushModeHistory(mode) {
     try {
+      if (mode!=="exam64") window.leave64?.();
       if (typeof history !== "undefined" && typeof history.pushState === "function" && typeof location !== "undefined") {
         if (location.hash !== "#" + mode) {
           history.pushState({ mode }, "", "#" + mode);
@@ -1379,6 +1559,7 @@
 
   function render() {
     if (S.ui.mode !== "exam") { pendingSize = null; examMenu = false; }
+    if(S.ui.mode!=="exam64") window.leave64?.();
     if (!suppressSave && !["mistakes", "progress"].includes(S.ui.mode) && S.lastMode !== S.ui.mode) {
       S.lastMode = S.ui.mode;
       save();
@@ -1408,7 +1589,7 @@
       ["due", `Повтор сегодня (${Q.filter(q => isDue(q.id)).length})`],
       ["skipped", `Пропущенные (${Q.filter(q => isSkipped(q.id)).length})`],
       ["difficult", `Трудные (${Q.filter(q => rd(q.id).mark === "difficult").length})`],
-      ["review", `Отмечены для повтора (${Q.filter(q => rd(q.id).mark === "review").length})`],
+      ["review", `Отмечены для повтора (${Q.filter(q => markedReview(rd(q.id))).length})`],
       ["bookmark", `Закладки (${Q.filter(q => rd(q.id).bm).length})`]
     ];
     if (S.customDrill && S.customDrill.length) {
@@ -1439,7 +1620,7 @@
 
   document.addEventListener("change", e => {
     if (e.target.id === "scope") {
-      S.roundDone = []; S.ui.scope = e.target.value; S.pr = null; save(); render();
+      switchScope(e.target.value); save(); render();
     } else if (e.target.id === "sscope") {
       S.ui.sscope = e.target.value; S.ui.sidx = 0; S.sq = null; save(); render();
     } else if (e.target.id === "signSub") {
@@ -1490,10 +1671,27 @@
 
   // Безопасная синхронизация между вкладками БЕЗ обратной записи (нулевое эхо / zero ping-pong)
   function mergeIncomingState(incoming) {
+    if (incoming.bankVersion!==BANK_VER || incoming._rev<S._rev) return false;
+    if(incoming.epoch!==S.epoch && incoming._rev>S._rev){
+      S=incoming; lastSavedRev=S._rev;
+      return false;
+    }
     const localUi = S.ui;
+    for (const [sc,v] of Object.entries(incoming.ui?.learnIdx||{})) {
+      if (sc!==localUi.scope || localUi.mode!=="learn") {
+        localUi.learnIdx[sc]=v;
+        localUi.learnId[sc]=incoming.ui?.learnId?.[sc]||null;
+      }
+    }
+    const localActive=localUi.mode==="practice";
+    S.drills={...S.drills,...incoming.drills};
+    if(!localActive && incoming.drills?.[localUi.scope]) {
+      const drill=incoming.drills[localUi.scope];
+      S.pr=drill.pr; S.roundDone=drill.done;
+    }
     const localLastMode = S.lastMode;
     const localPr = S.pr;
-    const localExam = S.exam;
+    const localExam = incoming._rev>S._rev || incoming._updatedAt>=S._updatedAt ? incoming.exam : S.exam;
     let conflictDetected = false;
 
     // Объединение статистики по каждому вопросу без потери локальных и внешних попыток
@@ -1506,7 +1704,7 @@
       } else {
         const locTot = (loc.c || 0) + (loc.w || 0) + (loc.skipped || 0);
         const incTot = (inc.c || 0) + (inc.w || 0) + (inc.skipped || 0);
-        if (locTot > 0 && incTot > 0 && loc.lastAttempt !== inc.lastAttempt) {
+        if (locTot > 0 && incTot > 0 && loc.lastAttempt !== inc.lastAttempt && (locTot>=incTot || loc.c>inc.c || loc.w>inc.w)) {
           conflictDetected = true;
         }
         // Берём более свежую карточку, сохраняя максимум попыток и закладки
@@ -1514,7 +1712,11 @@
         const base = JSON.parse(JSON.stringify(pickInc ? inc : loc));
         const other = pickInc ? loc : inc;
         base.seen = !!(base.seen || other.seen);
-        base.bm = !!(base.bm || other.bm);
+        for(const [clock,fields] of [["bmAt",["bm"]],["markChangedAt",["mark","difficultAt"]],["reviewAt",["review"]]]) {
+          const last=(inc[clock]||0)>=(loc[clock]||0)?inc:loc;
+          for(const f of [clock,...fields]) base[f]=last[f];
+        }
+        base.lastViewedAt=Math.max(loc.lastViewedAt||0,inc.lastViewedAt||0)||null;
         base.c = Math.max(base.c || 0, other.c || 0);
         base.w = Math.max(base.w || 0, other.w || 0);
         base.skipped = Math.max(base.skipped || 0, other.skipped || 0);
@@ -1523,9 +1725,9 @@
     });
 
     // Объединение уроков, знаков, закладок и истории симуляций
-    const mergedLessons = Object.assign({}, S.lessonsDone, incoming.lessonsDone || {});
+    const mergedLessons = incoming.lessonsDone || S.lessonsDone;
     const mergedSignsSeen = Object.assign({}, S.signsSeen, incoming.signsSeen || {});
-    const mergedSbm = Object.assign({}, S.sbm, incoming.sbm || {});
+    const mergedSbm = incoming.sbm || S.sbm;
     const mergedSstats = Object.assign({}, S.sstats, incoming.sstats || {});
     const mergedE64Rec = Object.assign({}, S.exam64Recorded, incoming.exam64Recorded || {});
 
@@ -1535,11 +1737,11 @@
     (incoming.examHistory || []).forEach(h => histMap.set(histSig(h), h));
     const mergedHist = [...histMap.values()].sort((a, b) => String(a.date || "").localeCompare(String(b.date || "")));
 
-    const logSig = x => [x.time, x.id, x.mode, x.ok, x.skipped].join("|");
+    const logSig = x => x.uid || [x.time, x.id, x.mode, x.ok, x.skipped].join("|");
     const logMap = new Map();
     (S.log || []).forEach(x => logMap.set(logSig(x), x));
     (incoming.log || []).forEach(x => logMap.set(logSig(x), x));
-    const mergedLog = [...logMap.values()].sort((a, b) => (a.time || 0) - (b.time || 0)).slice(-1000);
+    const mergedLog = [...logMap.values()].sort((a, b) => (a.time || 0) - (b.time || 0));
 
     S.stats = mergedStats;
     S.lessonsDone = mergedLessons;
@@ -1549,6 +1751,19 @@
     S.exam64Recorded = mergedE64Rec;
     S.examHistory = mergedHist;
     S.log = mergedLog;
+    // Счётчик практики не должен откатиться при записи из вкладки с открытым уроком.
+    const practised = mergedLog.filter(x=>x.mode==="practice" && !x.skipped);
+    S.session.n = Math.max(S.session.n,incoming.session?.n||0,practised.length);
+    S.session.ok = Math.max(S.session.ok,incoming.session?.ok||0,practised.filter(x=>x.ok).length);
+    const counters=new Map();
+    for(const entry of mergedLog){
+      if(!mergedStats[entry.id]) continue;
+      const counts=counters.get(entry.id)||{c:0,w:0,skipped:0};
+      counts[entry.skipped?"skipped":entry.ok?"c":"w"]++;
+      counters.set(entry.id,counts);
+    }
+    for(const [id,c] of counters) for(const k of ["c","w","skipped"]) mergedStats[id][k]=Math.max(mergedStats[id][k]||0,c[k]);
+    S.studyLog=[...new Map([...S.studyLog,...(incoming.studyLog||[])].map(x=>[x.id+"|"+x.time,x])).values()].sort((a,b)=>a.time-b.time);
     if (typeof incoming.fs === "number") S.fs = incoming.fs;
     if (typeof incoming.dark === "boolean") S.dark = incoming.dark;
     if (incoming.lastMistakeReview) S.lastMistakeReview = incoming.lastMistakeReview;
@@ -1571,15 +1786,19 @@
       try {
         const incoming = JSON.parse(e.newValue);
         if (!incoming || typeof incoming !== "object") return;
+        if (incoming._rev<lastSavedRev || incoming.bankVersion!==BANK_VER) return;
         if ((incoming._rev || 0) === lastSavedRev && (incoming._updatedAt || 0) === (S._updatedAt || 0)) return;
+        const replacing=incoming.epoch!==S.epoch && incoming._rev>S._rev;
         const hadConflict = mergeIncomingState(incoming);
+        if(replacing && typeof history!=="undefined" && history.replaceState) history.replaceState({mode:S.ui.mode},"","#"+S.ui.mode);
         tabNotice = hadConflict
-          ? "Обнаружены одновременные изменения в другой вкладке: прогресс объединён без потери ответов."
+          ? "Обнаружены одновременные изменения в другой вкладке: проверьте последние ответы в журнале."
           : "Прогресс обновлён из другой открытой вкладки (режим текущей вкладки сохранён).";
         suppressSave = true;
         try {
           applyTheme();
-          render();
+          preserveScroll(render);
+          window.refresh64Marks?.();
         } finally {
           suppressSave = false;
         }
@@ -1593,6 +1812,7 @@
           S.ui.mode = h;
           save();
           render();
+          if (h !== "exam64") window.leave64?.();
           if (h === "exam64" && window.renderExam64Home) window.renderExam64Home();
         }
       } catch (err) {}

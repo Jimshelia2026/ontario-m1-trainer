@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-label="Правая полоса уходит на съезд">
+<rect x="3" y="3" rx="12" width="314" height="194" stroke="white" stroke-width="6" fill="#007747"/>
+<path fill="none" stroke="white" stroke-width="14" d="M82 132V42 M218 132V103Q218 51 267 51"/>
+<path fill="white" d="M54 57L82 19L110 57Z M250 26L290 51L250 76Z"/>
+<rect x="155" y="141" width="146" height="46" fill="#ffcf00"/><text x="228" y="175" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="31">EXIT</text>
+</svg>

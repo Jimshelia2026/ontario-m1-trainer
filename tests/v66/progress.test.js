@@ -63,7 +63,7 @@ function run(initial = {}, opts = {}) {
     document: doc
   };
   const ctx = {
-    window: w, document: doc, localStorage, console, Date, Math, Set, Map, JSON, Array, Object, Number, String,
+    window: w, document: doc, localStorage, console, Date: opts.clock || Date, Math, Set, Map, JSON, Array, Object, Number, String,
     URL: { createObjectURL: () => 'blob:mock', revokeObjectURL() {} },
     Blob: class { constructor(parts) { ctx._lastBlobText = parts.join(''); } }
   };
@@ -118,7 +118,7 @@ test('Realistic v6.5.2 -> v6.6.1 migration preserves all progress, merges legacy
   };
   const t = run({ 'm1trainer.v3': JSON.stringify(v652State) });
   const x = t.get();
-  assert.equal(x.bankVersion, 661);
+  assert.equal(x.bankVersion, 671);
   assert.equal(x.ui.lesson, 7);
   assert.equal(x.stats['m1-extra-001'], undefined);
   assert.equal(x.stats['m1-018'].c, 3);
@@ -351,4 +351,160 @@ test('exam64 records correct, wrong, and skipped SEPARATELY, idempotent on reloa
   assert.equal(Object.values(s.stats).reduce((n, x) => n + (x.skipped || 0), 0), 6);
   t.w.M1Progress.recordExam64Abandoned({ date: '2026-12-27T12:00:00Z', answered: 19, size: 64 });
   assert.equal(t.get().examHistory.length, 2);
+});
+
+test('v6.7 Difficult Questions («Трудный вопрос»): mark during training, review with explanations, persist chronology across reload & JSON export/import', () => {
+  const t = run({}, { loadExam64: true });
+  nav(t, 'practice');
+  // Before answering, Practice MUST already show the «⚑ Трудный вопрос» toggle button
+  const pracBefore = t.els.get('#stage').innerHTML;
+  assert.match(pracBefore, /⚑ Трудный вопрос/);
+  const curId = t.get().pr.id;
+  // Mark current question as Difficult BEFORE answering
+  act(t, 'mark', 'difficult', curId);
+  assert.equal(t.get().stats[curId].mark, 'difficult');
+  assert(typeof t.get().stats[curId].difficultAt === 'number' && t.get().stats[curId].difficultAt > 0);
+  assert.match(t.els.get('#stage').innerHTML, /✓ Трудный вопрос/);
+
+  // Mark a second question via M1Progress.toggleDifficult (as used in exam64 review)
+  assert.equal(t.w.M1Progress.toggleDifficult('m1-v67-024'), true);
+  assert.equal(t.w.M1Progress.difficultCount(), 2);
+
+  // Open Mistakes & Difficult screen -> BOTH marked difficult questions appear with full explanations
+  nav(t, 'mistakes');
+  const mHtml = t.els.get('#stage').innerHTML;
+  assert.match(mHtml, /Отмеченные как «Трудный вопрос» \(2\)/);
+  assert.match(mHtml, /Пройти трудные вопросы \(практика\) · 2/);
+  assert.match(mHtml, /Изучить трудные с объяснениями · 2/);
+  assert.match(mHtml, /Почему:/);
+
+  // Start difficult-practice & difficult-learn flows
+  act(t, 'difficult-practice');
+  assert.equal(t.get().ui.mode, 'practice');
+  assert.equal(t.get().ui.scope, 'difficult');
+  assert.match(t.els.get('#stage').innerHTML, /Режим: Трудные вопросы/);
+  act(t, 'difficult-learn');
+  assert.equal(t.get().ui.mode, 'learn');
+  assert.equal(t.get().ui.scope, 'difficult');
+  assert.match(t.els.get('#stage').innerHTML, /Почему:/);
+
+  // Export -> Import into fresh instance preserves difficult marks & difficultAt timestamps
+  act(t, 'export');
+  const exported = t.ctx._lastBlobText;
+  const t2 = run({}, { loadExam64: true });
+  assert.equal(t2.w.M1Progress.importFromJsonText(exported), true);
+  assert.equal(t2.w.M1Progress.difficultCount(), 2);
+  assert.equal(t2.w.M1Progress.isDifficult(curId), true);
+  assert.equal(t2.w.M1Progress.isDifficult('m1-v67-024'), true);
+  assert.equal(t2.get().stats[curId].difficultAt, t.get().stats[curId].difficultAt);
+
+  // Unmark removes from difficult list cleanly
+  assert.equal(t2.w.M1Progress.toggleDifficult('m1-v67-024'), false);
+  assert.equal(t2.w.M1Progress.difficultCount(), 1);
+});
+
+const mainKey = 'm1trainer.v3';
+test('671: migration matrix for all aliases, active/incompatible/submitted sessions, malformed partial stats and JSON', () => {
+  const witness = run().w, id = 'm1-001', q = witness.M1_QUESTIONS.find(x=>x.id===id);
+  for(const version of [65,652,66,661,670,671]) {
+    for (const submitted of [true,false]) {
+      const stats = {'m1-v67-024': {c:1,w:1,mark:'difficult',difficultAt:999,rightDays:'bad'}, 'm1-006':null};
+      for(const [old,target] of Object.entries(witness.M1_LEGACY_ID_MAP)) {
+        stats[old]={c:4,w:0,mark:'difficult',difficultAt:98};
+        stats[target]={c:1,w:1,lastWrong:3};
+      }
+      const bad = {size:'short',ids:['m1-055'],i:0,order:{'m1-055':[2,1,0,3]},ans:{'m1-055':2},submitted,startedAt:789,summary:submitted?{correct:1,total:1}:undefined};
+      const data={v:3,bankVersion:version,ui:{mode:'exam',lesson:500},stats,exam:bad,log:[{id:'m1-201',time:789,ok:true,mode:'exam'}],examHistory:submitted?[{mode:'exam',startedAt:789,size:1,correct:1}]:[],pr:{id,order:[0,1,1,3]}};
+      const a=run({[mainKey]:JSON.stringify(data)},{loadExam64:true});
+      act(a,'export');
+      const b=run({}, {loadExam64:true});
+      b.w.M1Progress.importFromJsonText(a.ctx._lastBlobText);
+      const c=run(Object.fromEntries(b.map));
+      for (const t of [a,b,c]) {
+        const s=t.get();
+        assert.equal(s.examHistory.length,1);
+        assert.equal(s.log.length,1);
+        assert.equal(s.log[0].id,'m1-199');
+        assert.equal(s.stats['m1-v67-024'].difficultAt,999);
+        assert.equal(s.pr,null);
+        for(const [old,target] of Object.entries(witness.M1_LEGACY_ID_MAP)){
+          assert(!s.stats[old]);assert.equal(s.stats[target].c,5);
+          assert(t.w.M1Progress.isDifficult(target));
+        }
+        if(submitted){assert(s.exam.legacySubmitted);assert.equal(s.exam.summary.correct,1);}
+        else {assert(s.examHistory[0].abandoned);assert.equal(s.exam,null);}
+      }
+    }
+    const exam={size:'short',ids:[id],order:{[id]:[3,0,1,2]},ans:{[id]:0},qvs:{[id]:q.v},i:0,submitted:false,startedAt:500};
+    if(version===670)exam.bankFingerprint='b448-ade6f32c339e6702';
+    const s=run({[mainKey]:JSON.stringify({v:3,bankVersion:version,exam,ui:{mode:'exam'}})}).get();
+    assert.deepEqual(s.exam.ans,exam.ans);
+    assert.deepEqual(s.exam.order,exam.order);
+    assert.equal(s.log.length,0);
+  }
+});
+test('671: mastery, same-day repeats, five due intervals, lastWrong, lastAttempt and all counters',()=>{
+  let now=new Date(2026,0,5,12).getTime();
+  class Clock extends Date {constructor(...a){super(...(a.length?a:[now]))}static now(){return now}}
+  const today=()=>Math.floor((now-new Clock().getTimezoneOffset()*60000)/864e5);
+  const t=run({},{clock:Clock}),id='m1-001',q=t.w.M1_QUESTIONS.find(x=>x.id===id);
+  t.w.M1Progress.toggleDifficult(id);
+  t.w.M1Progress.openDifficultPractice();
+  function answer(ok){
+    act(t,'again');
+    const pr=t.get().pr;
+    assert.equal(pr.id,id);
+    act(t,'pick',pr.order.indexOf(ok?q.correct:(q.correct+1)%4));
+    const x=t.get().stats[id];assert.equal(x.lastAttempt,now);
+    assert.equal(t.get().log.at(-1).time,now);
+    return x;
+  }
+  answer(false);now+=1000;const wrong=answer(false);
+  assert.equal(wrong.lastWrong,today());assert.equal(wrong.lastWrongAt,now);
+  nav(t,'progress');
+  assert.match(t.els.get('#stage').innerHTML,/Активных ошибок<\/span><strong>1<\/strong><small>частых \(2\+\): 1/);
+  nav(t,'practice');
+  for(let j=0;j<3;j++){now+=1000;const x=answer(true);assert.equal(x.due,today()+1);assert.deepEqual(x.rightDays,[today()]);}
+  nav(t,'progress');assert.match(t.els.get('#stage').innerHTML,/Освоено<\/span><strong>0/);
+  let last=1;
+  for(const interval of [3,7,14,30,30,30,30]){
+    now+=last*864e5;nav(t,'progress');
+    assert.match(t.els.get('#stage').innerHTML,/Повторить сегодня<\/span><strong>1/);
+    nav(t,'practice');const x=answer(true);
+    assert.equal(x.due,today()+interval);assert.equal(x.lastWrongAt,wrong.lastWrongAt);
+    nav(t,'progress');assert.match(t.els.get('#stage').innerHTML,/Освоено<\/span><strong>1/);
+    last=interval;
+  }
+  assert.equal(t.get().stats[id].rightDays.length,8);
+  nav(t,'practice'); const r=answer(false);
+  assert.equal(r.streak,0);assert.deepEqual(r.rightDays,[]);assert.equal(r.due,today());
+});
+test('671: history longer than 1,000 answers and 30 exams survives save, import and reload',()=>{
+  const id='m1-001',log=Array.from({length:1200},(_,i)=>({time:10000+i,mode:'practice',id,ok:true}));
+  const hist=Array.from({length:62},(_,i)=>({date:new Date(1000000+i*1000).toISOString(),mode:'exam64',abandoned:!!(i%2),size:64,answered:i}));
+  const a=run({[mainKey]:JSON.stringify({v:3,bankVersion:670,ui:{mode:'progress'},stats:{[id]:{c:1200}},log,examHistory:hist}),[E.HIST]:JSON.stringify(hist.slice().reverse())},{loadExam64:true});
+  nav(a,'practice'); act(a,'pick',0);act(a,'export');
+  const b=run({}, {loadExam64:true});b.w.M1Progress.importFromJsonText(a.ctx._lastBlobText);
+  const t=run(Object.fromEntries(b.map),{loadExam64:true});
+  assert.equal(t.get().log.length,1201);
+  assert.deepEqual(t.get().log.slice(0,1200),log);
+  assert.deepEqual(t.get().examHistory,hist);
+  assert.deepEqual(JSON.parse(t.map.get(E.HIST)),hist.reverse());
+});
+test('671: importing an incompatible Exam64 twice retains one interruption and no phantom answers',()=>{
+ const t=run({},{loadExam64:true});
+ const ex=E.generateExam(t.w.M1_QUESTIONS,199);
+ Object.assign(ex,{schema:1,bankFingerprint:'old',cursor:2,startedAt:1234567890,submitted:false,answers:{[ex.order[0]]:1}});
+ act(t,'export');
+ const input=JSON.parse(t.ctx._lastBlobText); input.exam64=ex;
+ for(let n=0;n<2;n++){
+   t.w.M1Progress.importFromJsonText(JSON.stringify(input));
+   act(t,'export');
+   const saved=JSON.parse(t.ctx._lastBlobText);
+   assert.equal(saved.data.log.length,0);
+   assert.equal(saved.exam64History.length,1);assert.equal(saved.data.examHistory.length,1);
+   assert.equal(saved.exam64History[0].answered,1);
+   assert.equal(saved.exam64History[0].archiveKey,saved.data.examHistory[0].archiveKey);
+   input.data=saved.data;input.exam64History=saved.exam64History;
+ }
 });

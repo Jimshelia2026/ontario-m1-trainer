@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Ontario M1 Trainer v6.6.1 — Real Google Chrome Browser, Responsive, SVG, Scroll & Persistence Test Suite.
+Ontario M1 Trainer v6.7.1 — Chromium Browser, Responsive, SVG, Scroll, Difficult Questions & Persistence Test Suite.
 Drives real Google Chrome via Chrome DevTools Protocol (CDP) using pure Python stdlib (zero external packages).
 """
 import base64
@@ -290,8 +290,8 @@ def main():
         cdp.eval_js('localStorage.clear()')
         navigate_wait(cdp, base_url)
 
-        loaded_ok = cdp.eval_js('window.M1_QUESTIONS.length===408 && window.M1_SIGNS.length===74 && window.M1_LESSONS.length===18')
-        chk('functional', 'v6.6.1 bank loaded (408/74/18)', loaded_ok)
+        loaded_ok = cdp.eval_js('window.M1_QUESTIONS.length===455 && window.M1_SIGNS.length===100 && window.M1_LESSONS.length===18')
+        chk('functional', 'v6.7.1 bank loaded (455/100/18)', loaded_ok)
 
         # 2a. All 18 lessons load valid SVG diagrams
         click_mode(cdp, 'lessons')
@@ -311,9 +311,10 @@ def main():
                 cdp.screenshot(SHOT_DIR / f'after_390x844_lesson_{idx+1}.png')
         chk('svg', 'all 18 lessons render valid SVG diagrams', len(bad_lessons) == 0, f'bad={bad_lessons}')
 
-        # 2b. Real Chrome getBBox() check for ZERO text clipping across all 17 SVG diagrams
+        # 2b. Real Chrome getBBox() check for ZERO text clipping across ALL 17 diagram SVGs + 26 new sign/hand-signal SVGs (43 total)
         clipped = []
-        for sf in sorted((BASE / 'assets/diagrams').glob('*.svg')):
+        all_svgs = sorted((BASE / 'assets/diagrams').glob('*.svg')) + sorted((BASE / 'assets/signs').glob('*.svg'))
+        for sf in all_svgs:
             svg_json = json.dumps(sf.read_text(encoding='utf-8'))
             issues = cdp.eval_js(f"""(() => {{
                 const host = document.createElement('div');
@@ -333,8 +334,8 @@ def main():
                 return bad;
             }})()""")
             if issues:
-                clipped.append({'file': sf.name, 'issues': issues})
-        chk('svg', 'zero SVG text clipping across all 17 diagrams (Chrome getBBox)', len(clipped) == 0, json.dumps(clipped, ensure_ascii=False)[:300])
+                clipped.append({'file': str(sf.relative_to(BASE)), 'issues': issues})
+        chk('svg', f'zero SVG text clipping across all {len(all_svgs)} SVGs (Chrome getBBox)', len(clipped) == 0, json.dumps(clipped, ensure_ascii=False)[:300])
 
         # 2c. GENUINE NON-ZERO SCROLL PRESERVATION TEST (Practice + Exam64 + M1 Exam)
         # Bump font size to 26px so card strictly overflows viewport height
@@ -410,16 +411,31 @@ def main():
         hist_cnt = cdp.eval_js("JSON.parse(localStorage.getItem('m1trainer.v3')).examHistory.filter(e=>e.mode==='exam64'&&!e.abandoned).length")
         chk('exam64', 'Reload review is idempotent (recorded once)', hist_cnt == 1, f'cnt={hist_cnt}')
 
-        # 2e. Full-bank M1 simulation (408 questions) compact strip + jump to 408
+        # 2e. Full-bank M1 simulation (455 questions) compact strip + jump to 455
         click_mode(cdp, 'exam')
         cdp.eval_js('document.querySelector(\'[data-act="exam-start"][data-v="full"]\').click()')
         time.sleep(0.1)
         full_h = cdp.eval_js('Math.round(document.querySelector("#stage .exam-strip-wrap").getBoundingClientRect().height)')
-        chk('exam-full', 'Full-bank (408) strip stays compact (<74px)', full_h < 74, f'{full_h}px')
-        cdp.eval_js('document.getElementById("examNumber").value = "408"; document.getElementById("examJump").dispatchEvent(new Event("submit", {cancelable:true, bubbles:true}))')
+        chk('exam-full', 'Full-bank (455) strip stays compact (<74px)', full_h < 74, f'{full_h}px')
+        cdp.eval_js('document.getElementById("examNumber").value = "455"; document.getElementById("examJump").dispatchEvent(new Event("submit", {cancelable:true, bubbles:true}))')
         time.sleep(0.06)
-        txt408 = cdp.eval_js('document.getElementById("stage").innerText')
-        chk('exam-full', 'Jump to question 408 works', 'Вопрос 408 из 408' in txt408)
+        txt455 = cdp.eval_js('document.getElementById("stage").innerText')
+        chk('exam-full', 'Jump to question 455 works', 'Вопрос 455 из 455' in txt455)
+
+        # 2e2. v6.7 Difficult Question («⚑ Трудный вопрос») end-to-end flow + reload persistence
+        click_mode(cdp, 'practice')
+        diff_btn_ok = cdp.eval_js('!!document.querySelector(\'[data-act="mark"][data-v="difficult"]\')')
+        cdp.eval_js('document.querySelector(\'[data-act="mark"][data-v="difficult"]\').click()')
+        time.sleep(0.06)
+        diff_marked = cdp.eval_js('document.getElementById("stage").innerText.includes("✓ Трудный вопрос")')
+        click_mode(cdp, 'mistakes')
+        diff_listed = cdp.eval_js('const t=document.getElementById("stage").innerText; t.includes("Отмеченные как «Трудный вопрос» (1)") && t.includes("Почему:")')
+        navigate_wait(cdp, base_url)
+        click_mode(cdp, 'mistakes')
+        diff_persisted = cdp.eval_js('document.getElementById("stage").innerText.includes("Отмеченные как «Трудный вопрос» (1)")')
+        chk('difficult', 'Difficult Question button marks in Practice, displays with explanations & persists after reload',
+            bool(diff_btn_ok and diff_marked and diff_listed and diff_persisted),
+            f'btn={diff_btn_ok} marked={diff_marked} listed={diff_listed} persisted={diff_persisted}')
 
         # 2f. Browser Back navigation
         click_mode(cdp, 'progress')
@@ -461,6 +477,20 @@ def main():
             time.sleep(0.08)
             cdp.screenshot(SHOT_DIR / 'after_1440x900_exam64_results.png')
 
+        # 2h2. v6.7 DriveTest section-by-section mode in Exam64 (1-20 signs, 21-40 rules, 41-64 motorcycle)
+        click_mode(cdp, 'exam64')
+        cdp.eval_js('window.confirm=()=>true; document.querySelector(\'[data-e64="new"]\').click()')
+        time.sleep(0.08)
+        sec1_ok = cdp.eval_js('document.getElementById("stage").innerText.includes("Раздел 1 из 3: Дорожные знаки")')
+        cdp.eval_js('document.getElementById("e64Num").value="21"; document.getElementById("e64Jump").dispatchEvent(new Event("submit",{cancelable:true,bubbles:true}))')
+        time.sleep(0.05)
+        sec2_ok = cdp.eval_js('document.getElementById("stage").innerText.includes("Раздел 2 из 3: Правила движения")')
+        cdp.eval_js('document.getElementById("e64Num").value="41"; document.getElementById("e64Jump").dispatchEvent(new Event("submit",{cancelable:true,bubbles:true}))')
+        time.sleep(0.05)
+        sec3_ok = cdp.eval_js('document.getElementById("stage").innerText.includes("Раздел 3 из 3: Управление мотоциклом")')
+        chk('exam64-sections', 'DriveTest section-by-section order (1-20 Signs -> 21-40 Rules -> 41-64 Motorcycle)',
+            bool(sec1_ok and sec2_ok and sec3_ok), f's1={sec1_ok} s2={sec2_ok} s3={sec3_ok}')
+
         # 2i. Disabled localStorage in real Chrome (3rd tab with SecurityError injected before scripts run)
         tab3 = open_new_tab(debug_port)
         cdp3 = CDPClient(tab3['webSocketDebuggerUrl'])
@@ -485,8 +515,8 @@ def main():
             const q0 = live.order[0];
             const ans0 = live.answers[q0];
             const payload = JSON.stringify({
-                format: 'm1-progress', version: 3, appVersion: '6.6.1',
-                data: { v: 3, bankVersion: 661, stats: {}, lessonsDone: {}, examHistory: [], dailyLog: {} },
+                format: 'm1-progress', version: 3, appVersion: '6.7',
+                data: { v: 3, bankVersion: 670, stats: {}, lessonsDone: {}, examHistory: [], dailyLog: {} },
                 exam64: live,
                 exam64History: window.M1Exam64.getActiveHistory()
             });

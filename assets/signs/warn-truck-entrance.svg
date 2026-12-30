@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Truck entrance ahead">
+<g transform="rotate(45 120 120)">
+  <rect x="38" y="38" width="164" height="164" rx="14" fill="#facc15" stroke="#111827" stroke-width="6"/>
+  <rect x="46" y="46" width="148" height="148" rx="9" fill="none" stroke="#111827" stroke-width="3"/>
+</g>
+<g fill="#111827"><path d="M83 63V177 M98 51V189 M113 71V105H130 M113 171V135H130" fill="none" stroke="#111827" stroke-width="5"/>
+<path d="M98 51V189" stroke="#facc15" stroke-width="6"/><path d="M98 51V189" stroke="#111827" stroke-width="5" stroke-dasharray="16 10"/>
+<circle cx="137" cy="133" r="7"/><circle cx="183" cy="133" r="7"/><path d="M121 101H167V127H171V108H185L193 120H199V132H121Z"/><path fill="#facc15" d="M175 112H183L188 120H175Z"/></g>
+</svg>

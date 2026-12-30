@@ -1,10 +1,11 @@
-// Ontario M1 Trainer v6.6 — Verified Road Signs
+// Ontario M1 Trainer v6.7.1 · 100
 window.M1_CATEGORIES = {
   "general": "Общие знаки (Key signs)",
   "regulatory": "Регулирующие знаки (Regulatory signs)",
   "warning": "Предупреждающие знаки (Warning signs)",
   "temporary": "Временные знаки (Temporary condition signs)",
-  "information": "Информационные и указательные знаки (Information and direction signs)"
+  "information": "Информационные и указательные знаки (Information and direction signs)",
+  "signals": "Жесты рукой (Hand signals)"
 };
 window.M1_SIGNS = [
   {
@@ -33,7 +34,7 @@ window.M1_SIGNS = [
     "en": "Yield",
     "nameRu": "Уступите дорогу",
     "ru": "Уступите дорогу транспорту на перекрёстке или около него",
-    "response": "Пропустите транспорт в перекрёстке или рядом с ним. При необходимости остановитесь и двигайтесь только при свободной дороге.",
+    "response": "Пропустите транспорт на перекрёстке или рядом с ним. При необходимости остановитесь и двигайтесь только при свободной дороге.",
     "note": "Треугольник белого цвета с красной каймой, вершиной вниз.",
     "source": "Driver's Handbook, «Traffic signs», стр. 118"
   },
@@ -151,7 +152,7 @@ window.M1_SIGNS = [
     "id": "reg-community-safety-zone",
     "category": "regulatory",
     "en": "Community safety zone",
-    "nameRu": "Зона безопасности сообщества",
+    "nameRu": "Зона повышенной безопасности (Community Safety Zone)",
     "ru": "Зона повышенной безопасности: штрафы за нарушения в зоне увеличены",
     "response": "Соблюдайте правила движения: нарушения в этой зоне наказываются повышенными штрафами.",
     "note": "Отмечает участки, где сообщество выявило особый риск для пешеходов.",
@@ -163,7 +164,7 @@ window.M1_SIGNS = [
     "en": "School zone speed limit when yellow lights are flashing",
     "nameRu": "Ограничение 40 км/ч в школьной зоне при мигающих жёлтых огнях",
     "ru": "В школьной зоне при мигающих жёлтых огнях максимальная скорость 40 км/ч",
-    "response": "Во время школы, при мигающих жёлтых огнях, не превышайте скорость, указанную на знаке (40 км/ч).",
+    "response": "Когда мигают жёлтые огни, не превышайте скорость, указанную на знаке (40 км/ч).",
     "note": "Ограничение действует в часы школьных занятий при мигающих жёлтых огнях.",
     "source": "Driver's Handbook, «Regulatory signs», стр. 123"
   },
@@ -746,5 +747,291 @@ window.M1_SIGNS = [
     "response": "Соблюдайте ограничение скорости и безопасно перестройтесь в открытую полосу.",
     "note": "Оранжевый временный знак: заблаговременно перестройтесь из закрытой полосы и соблюдайте сниженную скорость.",
     "source": "MTO Driver’s Handbook, стр. 137"
+  },
+  {
+    "id": "reg-no-idling",
+    "category": "regulatory",
+    "img": "assets/signs/reg-no-idling.svg",
+    "en": "No idling for more than 3 minutes",
+    "nameRu": "Холостой ход более 3 минут запрещён",
+    "ru": "Запрещено оставлять двигатель работающим на холостом ходу более 3 минут",
+    "response": "Прочтите ограничение и соблюдайте местные правила при стоянке.",
+    "note": "Пример местной таблички. Время зависит от места.",
+    "source": "Учебный пример чтения таблички · MTO Driver’s Handbook, стр. 119, Regulatory signs"
+  },
+  {
+    "id": "reg-do-not-block-intersection",
+    "category": "regulatory",
+    "img": "assets/signs/reg-do-not-block-intersection.svg",
+    "en": "Do not block intersection",
+    "nameRu": "Не блокируйте перекрёсток",
+    "ru": "Не въезжайте на перекрёсток, если за ним затор и вы не сможете его освободить",
+    "response": "Остановитесь до перекрёстка, даже если горит зелёный, пока впереди не появится место.",
+    "note": "Белый регулирующий знак с чёрным текстом DO NOT BLOCK INTERSECTION.",
+    "source": "MTO Driver’s Handbook, «Regulatory signs»"
+  },
+  {
+    "id": "reg-bicycle-lane",
+    "category": "regulatory",
+    "img": "assets/signs/reg-bicycle-lane.svg",
+    "en": "Reserved bicycle lane",
+    "nameRu": "Полоса только для велосипедов",
+    "ru": "Эта полоса выделена только для движения велосипедистов",
+    "response": "Не двигайтесь по велосипедной полосе на мотоцикле и уступайте велосипедистам при повороте.",
+    "note": "Чёрный ромб обозначает выделенную полосу (reserved lane); символ велосипеда и слово ONLY уточняют пользователя.",
+    "source": "MTO Driver’s Handbook, «Regulatory signs»"
+  },
+  {
+    "id": "reg-bicycle-route",
+    "category": "regulatory",
+    "img": "assets/signs/reg-bicycle-route.svg",
+    "en": "Official bicycle route",
+    "nameRu": "Официальный велосипедный маршрут",
+    "ru": "Дорога является официальным велосипедным маршрутом",
+    "response": "Ожидайте велосипедистов. При обгоне оставляйте не менее метра там, где это практически возможно.",
+    "note": "Зелёный знак с белым символом велосипеда и надписью BICYCLE ROUTE.",
+    "source": "MTO Driver’s Handbook, Sharing the road · HTA s. 148(6.1)"
+  },
+  {
+    "id": "reg-passing-lane-ahead",
+    "category": "regulatory",
+    "img": "assets/signs/reg-passing-lane-ahead.svg",
+    "en": "Passing lane ahead",
+    "nameRu": "Впереди полоса для обгона",
+    "ru": "Впереди начинается дополнительная полоса для обгона",
+    "response": "Держитесь правой полосы, если не обгоняете; используйте левую полосу для безопасного обгона медленного транспорта.",
+    "note": "Белый регулирующий знак со схемой расширения полосы.",
+    "source": "Учебная схема PASSING LANE AHEAD · MTO Driver’s Handbook, стр. 125, Passing lanes"
+  },
+  {
+    "id": "reg-exit-only",
+    "category": "regulatory",
+    "img": "assets/signs/reg-exit-only.svg",
+    "en": "Right lane must exit",
+    "nameRu": "Правая полоса — только съезд",
+    "ru": "Если вы остаётесь в правой полосе, вы обязаны съехать с дороги",
+    "response": "Заранее перестройтесь левее, если планируете ехать прямо, или оставайтесь справа для съезда.",
+    "note": "Жёлтая панель EXIT относится к стрелке над ней.",
+    "source": "MTO Driver’s Handbook, стр. 138–139, Information and direction signs"
+  },
+  {
+    "id": "reg-passenger-loading-only",
+    "category": "regulatory",
+    "img": "assets/signs/reg-passenger-loading-only.svg",
+    "en": "Passenger loading zone (no merchandise)",
+    "nameRu": "Остановка только для посадки/высадки пассажиров",
+    "ru": "Разрешена кратковременная остановка только для посадки или высадки пассажиров, но не для погрузки груза",
+    "response": "Не оставляйте транспорт без присмотра и не используйте зону для разгрузки товаров.",
+    "note": "Регулирующий знак зоны посадки/высадки пассажиров.",
+    "source": "Учебный пример чтения таблички · MTO Driver’s Handbook, стр. 120, No standing"
+  },
+  {
+    "id": "reg-red-light-camera",
+    "category": "regulatory",
+    "img": "assets/signs/reg-red-light-camera.svg",
+    "en": "Red light camera",
+    "nameRu": "Камера фиксации проезда на красный",
+    "ru": "На перекрёстке камера фиксирует проезд на красный свет",
+    "response": "Всегда полностью останавливайтесь перед стоп-линией на красный сигнал.",
+    "note": "Изображение светофора с красным сигналом и фотокамеры.",
+    "source": "MTO Driver’s Handbook, Traffic lights · HTA, Red light camera system"
+  },
+  {
+    "id": "reg-turn-right-only",
+    "category": "regulatory",
+    "img": "assets/signs/reg-turn-right-only.svg",
+    "en": "Must turn right",
+    "nameRu": "Движение только направо",
+    "ru": "Из этой полосы следует повернуть направо",
+    "response": "Поверните направо; движение прямо или налево запрещено.",
+    "note": "Зелёный круг означает обязательное/разрешённое действие, показанное стрелкой.",
+    "source": "MTO Driver’s Handbook, стр. 119, 123 · Reg. 615, Signs"
+  },
+  {
+    "id": "reg-permissive-green-circle",
+    "category": "regulatory",
+    "img": "assets/signs/reg-permissive-green-circle.svg",
+    "en": "Permissive sign symbol (green circle)",
+    "nameRu": "Зелёный круг (разрешающий символ)",
+    "ru": "Действие внутри круга разрешено или обязательно в зависимости от знака",
+    "response": "Посмотрите на символ внутри круга и уточните, к какой полосе относится знак.",
+    "note": "Разрешение или предписание зависит от изображения и условий.",
+    "source": "MTO Driver’s Handbook, стр. 119, Regulatory signs"
+  },
+  {
+    "id": "reg-prohibitive-red-circle",
+    "category": "regulatory",
+    "img": "assets/signs/reg-prohibitive-red-circle.svg",
+    "en": "Prohibition symbol (red circle with slash)",
+    "nameRu": "Красный перечёркнутый круг (запрет)",
+    "ru": "Красный круг с диагональной полосой означает запрет изображённого внутри действия",
+    "response": "Не выполняйте манёвр или действие, показанное внутри красного круга.",
+    "note": "Ключевое цветовое правило знаков Онтарио: красный перечёркнутый круг — запрещено.",
+    "source": "MTO Driver’s Handbook, «Regulatory signs»"
+  },
+  {
+    "id": "reg-accessible-parking-permit",
+    "category": "regulatory",
+    "img": "assets/signs/reg-accessible-parking-permit.svg",
+    "en": "Accessible parking permit only",
+    "nameRu": "Парковка только по разрешению для людей с инвалидностью",
+    "ru": "Парковка для владельцев действующего разрешения на доступную парковку, размещённого на виду",
+    "response": "Разместите разрешение так, чтобы снаружи были видны номер и срок действия.",
+    "note": "Разрешение принадлежит человеку, который пользуется транспортом.",
+    "source": "Ontario.ca, Get an accessible parking permit · MTO Driver’s Handbook, стр. 124"
+  },
+  {
+    "id": "reg-reserved-lane-hours",
+    "category": "regulatory",
+    "img": "assets/signs/reg-reserved-lane-hours.svg",
+    "en": "Reserved lane during posted times",
+    "nameRu": "Выделенная полоса в указанные часы и дни",
+    "ru": "В указанные на знаке дни и часы полоса выделена только для обозначенных видов транспорта",
+    "response": "Проверяйте дни и часы действия выделенной полосы прежде чем перестраиваться в неё.",
+    "note": "Чёрный ромб указывает на выделенную полосу; табличка снизу задаёт расписание.",
+    "source": "MTO Driver’s Handbook, «Regulatory signs»"
+  },
+  {
+    "id": "reg-max-speed-highway",
+    "category": "regulatory",
+    "img": "assets/signs/reg-max-speed-highway.svg",
+    "en": "Maximum speed limit (100 km/h)",
+    "nameRu": "Максимальная разрешённая скорость (100 км/ч)",
+    "ru": "Максимальная разрешённая скорость движения на данном участке дороги в идеальных условиях",
+    "response": "Не превышайте указанный лимит; помните, что держателям M1 запрещены дороги со скоростью выше 80 км/ч (кроме перечисленных исключений).",
+    "note": "Белый прямоугольный знак MAXIMUM с числом в км/ч.",
+    "source": "MTO Driver’s Handbook, стр. 119–121, Regulatory signs · MTO Motorcycle Handbook, стр. 6 · O. Reg. 340/94"
+  },
+  {
+    "id": "warn-movable-bridge",
+    "category": "warning",
+    "img": "assets/signs/warn-movable-bridge.svg",
+    "en": "Movable bridge ahead",
+    "nameRu": "Впереди разводной мост",
+    "ru": "Впереди разводной мост, который может быть поднят для прохода судов",
+    "response": "Снизьте скорость и будьте готовы остановиться перед светофором или шлагбаумом моста; остерегайтесь металлических решёток на настиле.",
+    "note": "Жёлтый ромб с изображением поднятого пролёта моста.",
+    "source": "MTO Driver’s Handbook, «Warning signs»"
+  },
+  {
+    "id": "warn-water-over-road",
+    "category": "warning",
+    "img": "assets/signs/warn-water-over-road.svg",
+    "en": "Water flowing over road",
+    "nameRu": "Возможен поток воды через дорогу",
+    "ru": "Впереди через проезжую часть может течь вода или скапливаться глубокая лужа",
+    "response": "Снизьте скорость заранее во избежание аквапланирования и потери сцепления.",
+    "note": "Жёлтый ромб с изображением автомобиля и волн воды.",
+    "source": "MTO Driver’s Handbook, «Warning signs»"
+  },
+  {
+    "id": "warn-concealed-road",
+    "category": "warning",
+    "img": "assets/signs/warn-concealed-road.svg",
+    "en": "Concealed side road ahead",
+    "nameRu": "Ограниченный обзор с боковой дороги справа",
+    "ru": "У водителей на примыкающей справа дороге ограничен обзор",
+    "response": "Снизьте скорость, следите за выезжающими справа.",
+    "note": "Обзор ограничен со стороны боковой дороги.",
+    "source": "MTO Driver’s Handbook, стр. 127, Warning signs"
+  },
+  {
+    "id": "warn-fire-truck-entrance",
+    "category": "warning",
+    "img": "assets/signs/warn-fire-truck-entrance.svg",
+    "en": "Fire truck entrance ahead",
+    "nameRu": "Впереди выезд пожарных машин",
+    "ru": "Впереди справа выезд пожарных машин",
+    "response": "Снизьте скорость, будьте внимательны к сиренам и мигающим огням, не блокируйте выезд.",
+    "note": "Значок справа от линии обозначает выезд с правой стороны.",
+    "source": "MTO Driver’s Handbook, стр. 134, Warning signs"
+  },
+  {
+    "id": "warn-truck-entrance",
+    "category": "warning",
+    "img": "assets/signs/warn-truck-entrance.svg",
+    "en": "Truck entrance ahead",
+    "nameRu": "Впереди выезд грузовых автомобилей",
+    "ru": "Впереди справа выезд грузовиков",
+    "response": "Снизьте скорость и оставьте запас пространства для крупногабаритного транспорта.",
+    "note": "Значок справа от линии обозначает выезд с правой стороны.",
+    "source": "MTO Driver’s Handbook, стр. 133, Warning signs"
+  },
+  {
+    "id": "warn-bus-entrance",
+    "category": "warning",
+    "img": "assets/signs/warn-bus-entrance.svg",
+    "en": "Bus entrance ahead",
+    "nameRu": "Впереди выезд автобусов",
+    "ru": "Впереди справа выезд автобусов",
+    "response": "Будьте готовы уступить или снизить скорость при выезде автобуса.",
+    "note": "Значок справа от линии обозначает выезд с правой стороны.",
+    "source": "MTO Driver’s Handbook, стр. 134, Warning signs"
+  },
+  {
+    "id": "warn-school-crossing",
+    "category": "warning",
+    "img": "assets/signs/warn-school-crossing.svg",
+    "en": "School crossing ahead",
+    "nameRu": "Впереди школьный переход",
+    "ru": "Впереди обозначенный школьный пешеходный переход",
+    "response": "Снизьте скорость, следите за детьми и регулировщиком (crossing guard); при поднятом знаке STOP остановитесь полностью.",
+    "note": "Учебная иллюстрация перехода у школы. Обратите внимание на детей и линии разметки.",
+    "source": "Учебная схема · MTO Driver’s Handbook, School crossings и School zone signs · HTA s. 176"
+  },
+  {
+    "id": "warn-reverse-curve-right-left",
+    "category": "warning",
+    "img": "assets/signs/warn-reverse-curve-right-left.svg",
+    "en": "Road turns right then left",
+    "nameRu": "Поворот направо, затем налево",
+    "ru": "Впереди дорога резко поворачивает направо, а затем налево",
+    "response": "Заранее снизьте скорость до входа в первый поворот и выберите безопасную передачу.",
+    "note": "Жёлтый ромб с двойной ломаной стрелкой: сначала направо, потом налево.",
+    "source": "MTO Driver’s Handbook, «Warning signs»"
+  },
+  {
+    "id": "info-hospital",
+    "category": "information",
+    "img": "assets/signs/info-hospital.svg",
+    "en": "Hospital",
+    "nameRu": "Больница",
+    "ru": "Указывает направление или близость больницы",
+    "response": "Информационный знак сервиса; будьте внимательны к автомобилям скорой помощи.",
+    "note": "Синий квадрат с белой буквой H.",
+    "source": "MTO Driver’s Handbook, «Information and direction signs»"
+  },
+  {
+    "id": "hand-signal-left",
+    "category": "signals",
+    "img": "assets/signs/hand-signal-left.svg",
+    "en": "Hand signal: Left turn",
+    "nameRu": "Жест рукой: поворот налево",
+    "ru": "Левая рука вытянута горизонтально влево — водитель намерен повернуть налево (или перестроиться влево)",
+    "response": "Учитывайте предстоящий левый поворот или перестроение влево; используйте этот жест, если не работают поворотники.",
+    "note": "На мотоцикле все жесты подаются левой рукой, чтобы правая оставалась на ручке газа и переднем тормозе.",
+    "source": "MTO Motorcycle Handbook, стр. 44 · MTO Driver’s Handbook, Signalling"
+  },
+  {
+    "id": "hand-signal-right",
+    "category": "signals",
+    "img": "assets/signs/hand-signal-right.svg",
+    "en": "Hand signal: Right turn",
+    "nameRu": "Жест рукой: поворот направо",
+    "ru": "Левая рука согнута в локте под углом 90° вверх — водитель намерен повернуть направо (или перестроиться вправо)",
+    "response": "Учитывайте предстоящий правый поворот или перестроение вправо.",
+    "note": "Если левое предплечье направлено вверх, водитель собирается повернуть или перестроиться направо.",
+    "source": "MTO Motorcycle Handbook, стр. 44 · MTO Driver’s Handbook, Signalling"
+  },
+  {
+    "id": "hand-signal-stop",
+    "category": "signals",
+    "img": "assets/signs/hand-signal-stop.svg",
+    "en": "Hand signal: Slowing down or stopping",
+    "nameRu": "Жест рукой: замедление или остановка",
+    "ru": "Левая рука согнута в локте под углом 90° вниз — водитель замедляется или останавливается",
+    "response": "Увеличьте дистанцию и приготовьтесь к снижению скорости или остановке.",
+    "note": "Левая рука вниз = замедление или остановка.",
+    "source": "MTO Motorcycle Handbook, стр. 44 · MTO Driver’s Handbook, Signalling"
   }
 ];
